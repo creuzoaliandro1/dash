@@ -4807,6 +4807,116 @@ export const vincularRetPorCaptRegistrado = async () => {
   return { total: pend.length, atualizados, semMatch, ambiguos, falhas, error: null }
 }
 
+// Realinha o NUM_LANCA dos registros de um mesmo boleto (NOSSO_NUMERO + CONTA_CEDENTE).
+// Caso típico: a 1ª remessa do título foi rejeitada (ex.: 03/95 saldo insuficiente) e ficou
+// vinculada ao lançamento A; o título foi refeito no E-Factor como lançamento B e A virou DC.
+// As novas tentativas (03/97, 02 Entrada confirmada) e a liquidação (06) vêm com o MESMO nosso
+// número, mas os registros antigos continuavam apontando para A (DC).
+// Regra:
+//  - registro cujo lançamento está DO, IN ou PR na OPEITE → PERMANECE como está;
+//  - demais (DC, CO...) → passam para o lançamento ATIVO (DO/IN/PR) do mesmo boleto:
+//      1º o num_lanca da Conta Capt (capt_registrado) para esse nosso número;
+//      2º senão, o lançamento ativo do registro mais recente do próprio grupo.
+//    Exige um único lançamento ativo candidato e o mesmo valor (VR_TITULO = VR_FACE).
+const _LANC_ATIVO = new Set(['DO', 'IN', 'PR'])
+export const realinharLancaPorNossoNumero = async () => {
+  const vazio = { grupos: 0, atualizados: 0, ambiguos: 0, falhas: 0, error: null }
+  // 1) registros com nosso número e lançamento
+  const rows = []
+  { let from = 0; const ps = 1000
+    while (true) {
+      const { data, error } = await supabase.from('RET_CONTACAPT')
+        .select('hash_dedup, NOSSO_NUMERO, CONTA_CEDENTE, NUM_LANCA, VR_TITULO, DT_OCORRENCIA, created_at')
+        .not('NUM_LANCA', 'is', null)
+        .range(from, from + ps - 1)
+      if (error) { console.warn('[realinharLanca] RET:', error.message); return { ...vazio, error } }
+      if (!data || !data.length) break
+      rows.push(...data)
+      if (data.length < ps) break
+      from += ps
+    }
+  }
+  const lk = (v) => String(v == null ? '' : v).trim()
+  const grupos = {}
+  for (const r of rows) {
+    const nn = _normNum(r.NOSSO_NUMERO); const ln = lk(r.NUM_LANCA)
+    if (!nn || !ln || !r.hash_dedup) continue
+    const k = nn + '|' + lk(r.CONTA_CEDENTE)
+    ;(grupos[k] = grupos[k] || []).push(r)
+  }
+
+  // 2) capt_registrado: nosso número -> lançamentos (para o candidato preferencial)
+  const captPorNosso = {}
+  { let from = 0; const ps = 1000
+    while (true) {
+      const { data, error } = await supabase.from('capt_registrado')
+        .select('identd_nosso_num, num_lanca')
+        .not('num_lanca', 'is', null)
+        .order('id')
+        .range(from, from + ps - 1)
+      if (error) { console.warn('[realinharLanca] capt_registrado:', error.message); return { ...vazio, error } }
+      if (!data || !data.length) break
+      data.forEach(c => { const k = _normNum(c.identd_nosso_num); if (k) (captPorNosso[k] = captPorNosso[k] || new Set()).add(lk(c.num_lanca)) })
+      if (data.length < ps) break
+      from += ps
+    }
+  }
+
+  // 3) STATUS/valor na OPEITE de todos os lançamentos envolvidos
+  const lancs = new Set()
+  Object.values(grupos).forEach(g => g.forEach(r => lancs.add(lk(r.NUM_LANCA))))
+  Object.values(captPorNosso).forEach(s => s.forEach(l => lancs.add(l)))
+  const op = {}   // lanca -> { st, cents }
+  for (const c of _cnabChunk([...lancs].filter(Boolean), 300)) {
+    const { data, error } = await supabase.from('OPEITE').select('NUM_LANCAMENTO, STATUS, VR_FACE').in('NUM_LANCAMENTO', c)
+    if (error) { console.warn('[realinharLanca] OPEITE:', error.message); return { ...vazio, error } }
+    ;(data || []).forEach(o => { op[lk(o.NUM_LANCAMENTO)] = { st: String(o.STATUS || '').trim().toUpperCase(), cents: Math.round((parseFloat(o.VR_FACE) || 0) * 100) } })
+  }
+  const ativo = (l) => !!(op[l] && _LANC_ATIVO.has(op[l].st))
+
+  // 4) resolve cada grupo
+  let ambiguos = 0, nGrupos = 0
+  const gravar = []
+  for (const k of Object.keys(grupos)) {
+    const g = grupos[k]
+    // só mexe em registros com lançamento CONHECIDO na OPEITE e fora de DO/IN/PR
+    const alvos = g.filter(r => { const l = lk(r.NUM_LANCA); return op[l] && !ativo(l) })
+    if (!alvos.length) continue
+    const nn = k.split('|')[0]
+    let destino = null
+    const captAtivos = [...(captPorNosso[nn] || [])].filter(ativo)
+    if (captAtivos.length === 1) destino = captAtivos[0]
+    else if (captAtivos.length > 1) { ambiguos++; continue }
+    else {
+      const ativosGrupo = [...new Set(g.map(r => lk(r.NUM_LANCA)).filter(ativo))]
+      if (ativosGrupo.length > 1) { ambiguos++; continue }
+      if (ativosGrupo.length === 1) destino = ativosGrupo[0]
+    }
+    if (!destino) continue
+    let mudou = false
+    for (const r of alvos) {
+      const atual = lk(r.NUM_LANCA)
+      if (atual === destino) continue
+      const cents = Math.round((Number(r.VR_TITULO) || 0) * 100)
+      if (cents && op[destino].cents && cents !== op[destino].cents) continue   // valor diferente: não é o mesmo boleto
+      gravar.push({ hash: r.hash_dedup, de: atual, para: destino })
+      mudou = true
+    }
+    if (mudou) nGrupos++
+  }
+
+  let atualizados = 0, falhas = 0
+  for (const c of _cnabChunk(gravar, 20)) {
+    const res = await Promise.all(c.map(x => supabase.from('RET_CONTACAPT')
+      .update({ NUM_LANCA: x.para, link_metodo: 'realinhado_nosso_numero', link_score: 95 })
+      .eq('hash_dedup', x.hash)
+      .eq('NUM_LANCA', x.de)))
+    res.forEach(({ error }) => { if (error) { falhas++; console.warn('[realinharLanca] update:', error.message) } else atualizados++ })
+  }
+  if (gravar.length) console.log('[realinharLanca]', gravar.map(x => `${x.de}->${x.para}`).join(', '))
+  return { grupos: nGrupos, atualizados, ambiguos, falhas, error: null }
+}
+
 // Ajusta RET_CONTACAPT.TROCA_CEDENTE conforme capt_registrado.status, casando pelo nosso
 // número normalizado: 'ativo' -> 'true'; 'devolvido' -> 'false'. Só mexe nos registros cujo
 // nosso número existe em capt_registrado; se o mesmo nosso número tiver os dois status, NÃO altera.

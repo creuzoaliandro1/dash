@@ -5,7 +5,7 @@ import RetDownloadModal from '../components/Retorno/RetDownloadModal'
 import { prepararNovasRemessas, gerarNovasRemessas } from '../services/novasRemessasRet'
 import autoTable from 'jspdf-autotable'
 import { supabase } from '../lib/supabase'
-import { vincularRetornoOpeite, gravarRetContacapt, getRetContacapt, vincularRetPorTituloValor, vincularRetPorVencTitulo, vincularRetPorCaptRegistrado, syncTrocaCedentePorCaptRegistrado, getAllContas, resolverCorrentistaRet, backfillCorrentistaRet, uploadRetFiles, getDownloadUrlRet, retFileStorageKey, getOpeiteStatusMap, recomputarStatusRet, getContaInfo } from '../services/boletoService'
+import { vincularRetornoOpeite, gravarRetContacapt, getRetContacapt, vincularRetPorTituloValor, vincularRetPorVencTitulo, vincularRetPorCaptRegistrado, realinharLancaPorNossoNumero, syncTrocaCedentePorCaptRegistrado, getAllContas, resolverCorrentistaRet, backfillCorrentistaRet, uploadRetFiles, getDownloadUrlRet, retFileStorageKey, getOpeiteStatusMap, recomputarStatusRet, getContaInfo } from '../services/boletoService'
 
 // ─── CNAB400 BMP — posições 1-indexed ────────────────────────────────────────
 // Retorno Tipo 1 (registro de transação):
@@ -569,6 +569,7 @@ export default function RetornoPage() {
       if (r0.error) throw r0.error
       const r1 = await vincularRetPorTituloValor()
       const r2 = await vincularRetPorVencTitulo()
+      const ra = await realinharLancaPorNossoNumero()
       const bf = await backfillCorrentistaRet()
       const st = await recomputarStatusRet()
       const tc = await syncTrocaCedentePorCaptRegistrado()
@@ -577,9 +578,10 @@ export default function RetornoPage() {
 Registros sem lançamento: ${r0.total}
 Vinculados via Conta Capt (capt_registrado): ${r0.atualizados}${r0.ambiguos ? ` · ambíguos (nosso número com mais de um lançamento): ${r0.ambiguos}` : ''}
 Nº Título+Valor: ${r1.atualizados} · Vencimento+Nº Título: ${r2.atualizados}
+Realinhados ao lançamento ativo do mesmo nosso número (antes DC/CO): ${ra.atualizados}${ra.ambiguos ? ` · ambíguos (mais de um lançamento ativo): ${ra.ambiguos}` : ''}
 Correntista / Linha digitável preenchidos: ${bf.atualizados}. STATUS atualizado: ${st.atualizados}.
-Troca de Cedente — marcados (ativo): ${tc.marcados} · desmarcados (devolvido): ${tc.desmarcados}${tc.conflitos ? ` · não alterados (nosso número com ativo e devolvido): ${tc.conflitos}` : ''}${tc.error ? ` · erro: ${tc.error.message}` : ''}.${(r0.falhas || r1.falhas || r2.falhas || bf.falhas || tc.falhas) ? `
-Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (bf.falhas || 0) + (tc.falhas || 0)}` : ''}`)
+Troca de Cedente — marcados (ativo): ${tc.marcados} · desmarcados (devolvido): ${tc.desmarcados}${tc.conflitos ? ` · não alterados (nosso número com ativo e devolvido): ${tc.conflitos}` : ''}${tc.error ? ` · erro: ${tc.error.message}` : ''}.${(r0.falhas || r1.falhas || r2.falhas || ra.falhas || bf.falhas || tc.falhas) ? `
+Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas || 0) + (bf.falhas || 0) + (tc.falhas || 0)}` : ''}`)
     } catch (e) {
       alert('Erro em Num Lançamento + Digitável: ' + (e?.message || e))
     } finally {
@@ -1052,9 +1054,10 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (bf.falhas ||
         try {
           const r1 = await vincularRetPorTituloValor()
           const r2 = await vincularRetPorVencTitulo()
+          const ra = await realinharLancaPorNossoNumero()
           const bf = await backfillCorrentistaRet()
           const st = await recomputarStatusRet()
-          syncMsg = `\nSincronização Nº Lançamento — Nº Título+Valor: ${r1.atualizados} vinculado(s); Vencimento+Nº Título: ${r2.atualizados} vinculado(s).\nCorrentista preenchido (nome/CIC): ${bf.atualizados}. STATUS atualizado: ${st.atualizados}.`
+          syncMsg = `\nSincronização Nº Lançamento — Nº Título+Valor: ${r1.atualizados} vinculado(s); Vencimento+Nº Título: ${r2.atualizados} vinculado(s).${ra.atualizados ? `\nRealinhados ao lançamento ativo do mesmo nosso número (antes DC/CO): ${ra.atualizados} registro(s) em ${ra.grupos} boleto(s).` : ''}\nCorrentista preenchido (nome/CIC): ${bf.atualizados}. STATUS atualizado: ${st.atualizados}.`
         } catch (e) { console.warn('[RetornoPage] sync NUM_LANCA:', e?.message) }
       }
       loadSalvos()
