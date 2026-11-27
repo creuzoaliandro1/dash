@@ -5,7 +5,8 @@ import BoletoTable, { getAntecipaStatus, getContaStatus, getAssinaStatus, getCed
 import FileUpload from '../components/Boletos/FileUpload'
 import ImportPreview from '../components/Boletos/ImportPreview'
 import { processFilesForPreview } from '../services/importService'
-import { createBoleto, updateBoleto, updateBoletosByLancamentos, getBoletos, deleteBoleto, deletarBoletosJaRegistrados, createRemessa, uploadRemessaCNAB400, getContaInfo, incrementContaCnab400, getContaRemessaCount, getAllContas, getOPEITEByCedente, criarAntecipacao, importOpeiteToBoletos, retornarAntecipacao, getBoletosDoBordero, getBorderoData, getBoletosImportadosUnificados, markBoletosRemessa, checkBoletosJaRegistrados, checkBoletosJaGerados, regenerarNumeracaoBoletos, autoImportarParaCapt, insertCaptAssina, uploadAnexoBoleto, getRetContacaptFiltro, getContaCaptCapital } from '../services/boletoService'
+import { createBoleto, updateBoleto, updateBoletosByLancamentos, getBoletos, deleteBoleto, deletarBoletosJaRegistrados, createRemessa, uploadRemessaCNAB400, getContaInfo, incrementContaCnab400, getContaRemessaCount, getAllContas, getOPEITEByCedente, criarAntecipacao, importOpeiteToBoletos, retornarAntecipacao, getBoletosDoBordero, getBorderoData, getBoletosImportadosUnificados, markBoletosRemessa, checkBoletosJaRegistrados, checkBoletosJaGerados, regenerarNumeracaoBoletos, autoImportarParaCapt, insertCaptAssina, uploadAnexoBoleto, getRetContacaptFiltro, getContaCaptCapital, vincularRetPorCaptRegistrado, vincularRetPorTituloValor, vincularRetPorVencTitulo, realinharLancaPorNossoNumero, backfillCorrentistaRet, recomputarStatusRet, syncTrocaCedentePorCaptRegistrado } from '../services/boletoService'
+import { supabase } from '../lib/supabase'
 import { generateMultipleBoletoPDFs, generateCNAB400RemittanceFile, generateCNAB400TrocaCedenteFile, linhaDigitavelParaCodigoBarras } from '../utils/boleto'
 import { buscarRegistradosDasLinhas, codSacadoPorLancamento, carregarSacadosEndereco, carregarSacadosPorCic, captParaBoletoRemessa, faltasEnderecoBoleto, gerarRemessaCaptCapital } from '../services/remessaCaptCapital'
 import { validarDadosSacado, completarSacadoPeloPerfil, perfilParaSacado } from '../utils/validarSacado'
@@ -326,11 +327,40 @@ export default function BoletosPage() {
         msgs.push(`${excluidos} boleto(s) migrado(s) para Registrado`)
       }
 
-      // 3. Recarrega tudo (atualiza Antecipa, Registro, Assina)
+      // 3. Clique manual: roda em sequência as rotinas de capt_registrado e RET_CONTACAPT
+      //    (no carregamento silencioso da página fica só o passo rápido acima).
+      if (!silent) {
+        const passo = async (nome, fn) => {
+          try {
+            const r = await fn()
+            if (r?.error) { msgs.push(`${nome}: erro (${r.error.message || r.error})`); return null }
+            return r
+          } catch (e) {
+            msgs.push(`${nome}: erro (${e?.message || e})`)
+            return null
+          }
+        }
+        // 3a. capt_registrado.num_lanca a partir da OPEITE
+        const nl = await passo('Nº Lançamento Conta Capt', () => supabase.rpc('sync_num_lanca_capt_registrado'))
+        if (nl) msgs.push(`Conta Capt — Nº Lançamento preenchido: ${nl.data ?? 0}`)
+        // 3b. RET_CONTACAPT — vínculo de NUM_LANCA
+        const r0 = await passo('Vínculo via Conta Capt', vincularRetPorCaptRegistrado)
+        const r1 = await passo('Vínculo Nº Título+Valor', vincularRetPorTituloValor)
+        const r2 = await passo('Vínculo Vencimento+Nº Título', vincularRetPorVencTitulo)
+        const ra = await passo('Realinhar lançamento', realinharLancaPorNossoNumero)
+        msgs.push(`RET — lançamentos vinculados: Conta Capt ${r0?.atualizados ?? 0} · Título+Valor ${r1?.atualizados ?? 0} · Venc+Título ${r2?.atualizados ?? 0} · realinhados ${ra?.atualizados ?? 0}`)
+        // 3c. RET_CONTACAPT — correntista, STATUS e Troca de Cedente
+        const bf = await passo('Correntista', backfillCorrentistaRet)
+        const st = await passo('STATUS', recomputarStatusRet)
+        const tc = await passo('Troca de Cedente', syncTrocaCedentePorCaptRegistrado)
+        msgs.push(`RET — correntista ${bf?.atualizados ?? 0} · STATUS ${st?.atualizados ?? 0} · Troca de Cedente +${tc?.marcados ?? 0}/-${tc?.desmarcados ?? 0}`)
+      }
+
+      // 4. Recarrega tudo (atualiza Antecipa, Registro, Assina)
       await loadBoletos()
 
       if (!silent) {
-        alert(msgs.length > 0 ? `✅ ${msgs.join(' | ')}` : 'Nenhuma atualização encontrada.')
+        alert(msgs.length > 0 ? `✅ Sincronização concluída\n${msgs.join('\n')}` : 'Nenhuma atualização encontrada.')
       }
     } finally {
       setSyncingZap(false)
@@ -2426,7 +2456,7 @@ export default function BoletosPage() {
               disabled={syncingZap}
               style={{ height: '36px', width: '36px' }}
               className="flex items-center justify-center bg-[#1a1a1a] text-white border border-[#2a2a2a] rounded hover:bg-[#222222] transition disabled:opacity-50"
-              title={syncingZap ? 'Sincronizando...' : 'Sincronizar (Assina · Registro · Antecipa)'}
+              title={syncingZap ? 'Sincronizando...' : 'Sincronizar (Assina · Registro · Nº Lançamento · RET_CONTACAPT: status e troca de cedente)'}
             >
               <svg
                 className={`w-4 h-4 ${syncingZap ? 'animate-spin' : ''}`}
