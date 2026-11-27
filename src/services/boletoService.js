@@ -580,11 +580,21 @@ export const importContaCaptToRegistrado = async (boletosData) => {
     const NUM_COLS = new Set(['vlr_tit','valor_multa','vlr_perc_juros_tit','vlr_perc_desct_tit_1','vlr_perc_desct_tit_2','vlr_perc_desct_tit_3','vlr_abatt_tit','vlr_baixa_operac_tit','benef1_percentual','benef2_percentual','benef3_percentual','benef4_percentual','benef5_percentual'])
     const DIGIT_COLS = new Set(['cnpj_cpf_pagdr','cep_pagdr','num_linha_digtvl'])
 
-    // Mapeia a linha do Excel -> capt_registrado (todas as 84 colunas do relatório)
+    // Cabeçalhos que existem NESTE arquivo. Só essas colunas são gravadas: o relatório
+    // "Todos" e o "Negociados" têm colunas diferentes e um não pode apagar (null) o que o
+    // outro trouxe. (Antes, no "Todos", 'Status da negociação' ausente zerava status_negociacao.)
+    const headersPresentes = new Set()
+    for (const b of boletosData) for (const h of Object.keys(b?.__raw || {})) headersPresentes.add(h)
+    // O relatório de Boletos Negociados é a fonte principal do Status da negociação
+    // (é o único que traz "Devolvida para o cedente anterior").
+    const isNegociados = headersPresentes.has('Status da negociação')
+
+    // Mapeia a linha do Excel -> capt_registrado (colunas presentes no relatório)
     const toRegistradoRow = (b) => {
       const src = b.__raw || {}
       const row = {}
       for (const [header, col] of Object.entries(HEADER_TO_COL)) {
+        if (!headersPresentes.has(header)) continue
         const raw = src[header]
         if (DATE_COLS.has(col)) row[col] = toISO(raw)
         else if (NUM_COLS.has(col)) row[col] = toNum(raw)
@@ -638,7 +648,7 @@ export const importContaCaptToRegistrado = async (boletosData) => {
 
     // capt_registrado e capt_boletos são independentes: lidas ao mesmo tempo.
     const [regRows, bolRows] = await Promise.all([
-      lerTudo('capt_registrado', 'id, num_linha_digtvl, status').catch(e => {
+      lerTudo('capt_registrado', 'id, num_linha_digtvl, status, status_negociacao').catch(e => {
         console.warn('[importContaCaptToRegistrado] Erro ao ler capt_registrado:', e.message); return null
       }),
       lerTudo('capt_boletos', 'id, codigo_barras').catch(e => {
@@ -652,7 +662,7 @@ export const importContaCaptToRegistrado = async (boletosData) => {
     // ex.: por pagamento, não é devolução).
     regRows.forEach(r => {
       const norm = String(r.num_linha_digtvl || '').replace(/\D/g, '')
-      if (norm && linhasSet.has(norm)) existingMap.set(norm, r.id)
+      if (norm && linhasSet.has(norm)) existingMap.set(norm, r)
     })
     console.log(`[importContaCaptToRegistrado] ${existingMap.size} registro(s) já existente(s) em capt_registrado`)
 
@@ -681,9 +691,17 @@ export const importContaCaptToRegistrado = async (boletosData) => {
     const toUpdate = [] // [{id, row}]
     for (const row of rows) {
       const norm = String(row.num_linha_digtvl || '').replace(/\D/g, '')
-      const existingId = norm ? existingMap.get(norm) : null
-      if (existingId) {
-        toUpdate.push({ id: existingId, row })
+      const existing = norm ? existingMap.get(norm) : null
+      if (existing) {
+        // Relatório que não é o de Negociados (ex.: "Todos") não sobrescreve o Status da
+        // negociação / status (ativo|devolvido) que já veio do Negociados. Repete o valor
+        // atual em vez de omitir a coluna: no upsert em lote, coluna ausente em só algumas
+        // linhas vira NULL.
+        if (!isNegociados && existing.status_negociacao) {
+          row.status_negociacao = existing.status_negociacao
+          row.status = existing.status || row.status
+        }
+        toUpdate.push({ id: existing.id, row })
       } else {
         toInsert.push(row)
       }
