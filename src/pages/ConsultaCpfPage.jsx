@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
-import { testarAcessoSerpro, consultarLote } from '../services/consultaCpfService'
+import { consultarLote } from '../services/consultaCpfService'
 import {
-  normalizarCpf, normalizarNascimento, fmtCpf,
+  normalizarCpf, fmtCpf,
   lerPlanilha, sugerirCabecalho, analisarColunas, montarLinhas,
   linhaResultado, colunasResultado, filtrarLinhas,
   exportarConsultaExcel, exportarConsultaPdf,
@@ -16,8 +16,8 @@ const btnSecCls = 'px-4 py-2 bg-[#1a1a1a] border border-[#2a2a2a] text-white tex
 const COR_TIPO = { ok: 'text-green-400', erro: 'text-red-400', invalido: 'text-yellow-400', pendente: 'text-[#888]' }
 const PAGINA = 300
 
-// Resposta que não muda repetindo a consulta (encontrado, ou recusa definitiva; 404 é cobrada)
-const definitiva = (r) => !!r && (r.ok || [400, 404, 422, 451].includes(r.status))
+// Resposta que não muda repetindo a consulta. Exemplo da chave de teste não conta.
+const definitiva = (r) => !!r && !r.exemplo && (r.ok || [400, 404, 451].includes(r.status))
 
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`
 
@@ -27,17 +27,14 @@ export default function ConsultaCpfPage() {
   const [abaIdx, setAbaIdx] = useState(0)
   const [cabecalho, setCabecalho] = useState(-1)
   const [colCpf, setColCpf] = useState('')
-  const [colNasc, setColNasc] = useState('')
   const [erro, setErro] = useState('')
   const [aviso, setAviso] = useState('')
-  const [testando, setTestando] = useState(false)
 
-  // "cpf|nasc" -> resposta. Vale para planilhas e consultas individuais e não é
+  // cpf -> resposta. Vale para planilhas e consultas individuais e não é
   // apagado ao trocar de planilha: o que já foi pago não é consultado de novo.
   const [resultados, setResultados] = useState(new Map())
   const [individuais, setIndividuais] = useState([]) // linhas das consultas individuais
   const [cpfInd, setCpfInd] = useState('')
-  const [nascInd, setNascInd] = useState('')
   const [repetir, setRepetir] = useState(null) // chave já consultada, se o usuário quiser pagar de novo
   const [iniciado, setIniciado] = useState(false)
   const [confirmar, setConfirmar] = useState(null) // chaves aguardando confirmação
@@ -60,8 +57,8 @@ export default function ConsultaCpfPage() {
   const aba = abas[abaIdx]
   const analise = useMemo(() => (aba ? analisarColunas(aba, cabecalho) : null), [aba, cabecalho])
   const dados = useMemo(
-    () => (aba && colCpf !== '' ? montarLinhas(aba, cabecalho, colCpf, colNasc) : null),
-    [aba, cabecalho, colCpf, colNasc]
+    () => (aba && colCpf !== '' ? montarLinhas(aba, cabecalho, colCpf) : null),
+    [aba, cabecalho, colCpf]
   )
 
   const rows = useMemo(
@@ -91,8 +88,7 @@ export default function ConsultaCpfPage() {
   }
 
   const prepararAba = (a, cab) => {
-    const { colCpf: c, colNasc: n } = analisarColunas(a, cab)
-    setCabecalho(cab); setColCpf(c); setColNasc(n)
+    setCabecalho(cab); setColCpf(analisarColunas(a, cab).colCpf)
     limparResultado()
   }
 
@@ -111,24 +107,9 @@ export default function ConsultaCpfPage() {
     }
   }
 
-  const trocarColuna = (setter, outra) => (e) => {
-    const v = e.target.value === '' ? '' : Number(e.target.value)
-    if (v !== '' && v === outra) { setErro('A coluna do CPF e a da data de nascimento não podem ser a mesma.'); return }
+  const trocarColuna = (e) => {
     limparResultado()
-    setter(v)
-  }
-
-  const testar = async () => {
-    setTestando(true); setErro(''); setAviso('')
-    try {
-      const r = await testarAcessoSerpro()
-      if (r.ok) setAviso(`Acesso à API Consulta CPF confirmado${r.demo ? ' (ambiente de demonstração)' : ''}.`)
-      else setErro(r.error)
-    } catch (err) {
-      setErro(err?.message || String(err))
-    } finally {
-      setTestando(false)
-    }
+    setColCpf(e.target.value === '' ? '' : Number(e.target.value))
   }
 
   const executar = async (chaves, pagarDeNovo) => {
@@ -159,15 +140,14 @@ export default function ConsultaCpfPage() {
 
   // ---- consulta individual
   const cpfNorm = normalizarCpf(cpfInd)
-  const nascNorm = normalizarNascimento(nascInd)
 
   const executarIndividual = async (chave, pagarDeNovo) => {
     const { fatal, ultima } = await executar([chave], pagarDeNovo)
     if (fatal) return
     if (ultima?.ok || definitiva(ultima)) {
-      setAviso(ultima.cache ? 'CPF já consultado antes: resultado salvo, sem nova cobrança.' : 'Consulta concluída.')
+      setAviso(ultima.exemplo ? 'A chave cadastrada é de teste: o resultado é só um exemplo da Dabra.' : ultima.cache ? 'CPF já consultado antes: resultado salvo, sem nova cobrança.' : 'Consulta concluída.')
       if (ultima.cache) setRepetir(chave)
-      setCpfInd(''); setNascInd('')
+      setCpfInd('')
     } else {
       setAviso('')
       setErro(ultima?.error || 'Falha na consulta.')
@@ -178,19 +158,18 @@ export default function ConsultaCpfPage() {
     e.preventDefault()
     setErro(''); setAviso(''); setRepetir(null)
     if (cpfNorm.erro) { setErro(cpfNorm.vazio ? 'Informe o CPF.' : cpfNorm.erro); return }
-    if (nascNorm.erro) { setErro(nascNorm.vazio ? 'Informe a data de nascimento (exigida pelo Serpro).' : `${nascNorm.erro}: use dd/mm/aaaa.`); return }
-    const chave = `${cpfNorm.cpf}|${nascNorm.nasc}`
+    const chave = cpfNorm.cpf
     const id = `ind:${chave}`
     setBusca('')
     // A mais recente fica no topo; a mesma consulta não vira outra linha
     setIndividuais((prev) => [
-      { id, linha: 'Individual', original: cpfInd.trim(), cpf: cpfNorm.cpf, nasc: nascNorm.nasc, erro: null, chave, duplicado: false },
+      { id, linha: 'Individual', original: cpfInd.trim(), cpf: cpfNorm.cpf, erro: null, chave, duplicado: false },
       ...prev.filter((r) => r.id !== id),
     ])
     if (definitiva(resultados.get(chave))) {
       setAviso('CPF já consultado nesta tela: resultado na tabela, sem nova cobrança.')
       setRepetir(chave)
-      setCpfInd(''); setNascInd('')
+      setCpfInd('')
       return
     }
     executarIndividual(chave, false)
@@ -226,18 +205,14 @@ export default function ConsultaCpfPage() {
     </option>
   ))
   const infoCpf = analise?.colunas.find((c) => c.idx === colCpf)
-  const infoNasc = analise?.colunas.find((c) => c.idx === colNasc)
 
   return (
     <div className="flex flex-col gap-4 flex-1 min-h-0">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-white">Consulta CPF</h1>
-          <p className="text-sm text-[#666666] mt-1">Situação cadastral na Receita Federal via Serpro — a API exige CPF e data de nascimento</p>
+          <p className="text-sm text-[#666666] mt-1">Situação cadastral do CPF na Receita Federal, via Dabra — basta o número do CPF</p>
         </div>
-        <button onClick={testar} disabled={testando || consultando} className={btnSecCls} title="Confere a credencial e o contrato da API no Serpro, sem cobrança">
-          {testando ? 'Testando...' : 'Testar acesso'}
-        </button>
       </div>
 
       {/* Consulta individual */}
@@ -246,13 +221,9 @@ export default function ConsultaCpfPage() {
           <span className={labelCls}>CPF</span>
           <input value={cpfInd} onChange={(e) => setCpfInd(e.target.value)} disabled={consultando} autoComplete="off" placeholder="Com ou sem pontuação" className={inputCls} />
         </label>
-        <label className="flex flex-col gap-1.5 w-44">
-          <span className={labelCls}>Nascimento</span>
-          <input value={nascInd} onChange={(e) => setNascInd(e.target.value)} disabled={consultando} autoComplete="off" placeholder="dd/mm/aaaa" className={inputCls} />
-        </label>
-        <button type="submit" disabled={consultando || cpfInd.trim() === '' || nascInd.trim() === ''} className={btnCls}>{consultando ? 'Consultando...' : 'Consultar'}</button>
+        <button type="submit" disabled={consultando || cpfInd.trim() === ''} className={btnCls}>{consultando ? 'Consultando...' : 'Consultar'}</button>
         <span className="text-[11px] text-[#888] pb-2.5">
-          {cpfInd.trim() && cpfNorm.erro && cpfInd.replace(/D/g, '').length >= 11
+          {cpfInd.trim() && cpfNorm.erro && cpfInd.replace(/\D/g, '').length >= 11
             ? <span className="text-yellow-400">{cpfNorm.erro}</span>
             : !cpfNorm.erro ? `${fmtCpf(cpfNorm.cpf)} — CPF válido. Consulta paga.` : 'Consulta individual. Cada consulta nova é paga; CPF já consultado não é cobrado de novo.'}
         </span>
@@ -265,12 +236,12 @@ export default function ConsultaCpfPage() {
           <button onClick={() => inputRef.current?.click()} disabled={consultando} className={abas.length ? btnSecCls : btnCls}>
             {abas.length ? 'Trocar planilha' : 'Importar Excel'}
           </button>
-          <span className="text-xs text-[#a3a3a3]">{arquivo || 'Planilha .xlsx ou .xls com uma coluna de CPF e uma de data de nascimento'}</span>
+          <span className="text-xs text-[#a3a3a3]">{arquivo || 'Planilha .xlsx ou .xls com uma coluna de CPF'}</span>
         </div>
 
         {aba && (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <label className="flex flex-col gap-1.5">
                 <span className={labelCls}>Aba</span>
                 <select
@@ -295,7 +266,7 @@ export default function ConsultaCpfPage() {
               </label>
               <label className="flex flex-col gap-1.5">
                 <span className={labelCls}>Em qual coluna estão os CPFs?</span>
-                <select value={colCpf} disabled={consultando} onChange={trocarColuna(setColCpf, colNasc)} className={inputCls}>
+                <select value={colCpf} disabled={consultando} onChange={trocarColuna} className={inputCls}>
                   <option value="">Selecione...</option>
                   {opcoes}
                 </select>
@@ -305,16 +276,6 @@ export default function ConsultaCpfPage() {
                   </span>
                 )}
               </label>
-              <label className="flex flex-col gap-1.5">
-                <span className={labelCls}>E as datas de nascimento?</span>
-                <select value={colNasc} disabled={consultando} onChange={trocarColuna(setColNasc, colCpf)} className={inputCls}>
-                  <option value="">Selecione...</option>
-                  {opcoes}
-                </select>
-                {infoNasc
-                  ? <span className="text-[11px] text-[#888]">Amostra: {infoNasc.amostra.join(' · ') || '—'}</span>
-                  : <span className="text-[11px] text-yellow-400">Obrigatória: desde a v3 o Serpro não consulta só pelo CPF.</span>}
-              </label>
             </div>
 
             {dados && (
@@ -323,7 +284,6 @@ export default function ConsultaCpfPage() {
                   {plural(dados.linhas.length, 'linha com CPF', 'linhas com CPF')} · <span className="text-white font-semibold">{plural(dados.chaves.length, 'CPF único a consultar', 'CPFs únicos a consultar')}</span>
                   {dados.duplicados > 0 && ` · ${plural(dados.duplicados, 'repetido', 'repetidos')}`}
                   {dados.invalidos > 0 && <span className="text-yellow-400"> · {plural(dados.invalidos, 'CPF inválido', 'CPFs inválidos')}</span>}
-                  {dados.semData > 0 && <span className="text-yellow-400"> · {dados.semData} sem data de nascimento válida</span>}
                   {dados.vazias > 0 && ` · ${plural(dados.vazias, 'linha sem CPF ignorada', 'linhas sem CPF ignoradas')}`}
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
@@ -435,10 +395,10 @@ export default function ConsultaCpfPage() {
       {confirmar && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onClick={() => setConfirmar(null)}>
           <div className={`${cardCls} p-6 w-full max-w-md flex flex-col gap-4`} onClick={(e) => e.stopPropagation()}>
-            <h2 className="text-lg font-semibold text-white">Consultar {plural(confirmar.length, 'CPF', 'CPFs')} no Serpro?</h2>
+            <h2 className="text-lg font-semibold text-white">Consultar {plural(confirmar.length, 'CPF', 'CPFs')} na Dabra?</h2>
             <p className="text-sm text-[#a3a3a3]">
-              Cada consulta é paga conforme o contrato com o Serpro, inclusive quando o CPF não existe ou a data de nascimento não confere.
-              CPFs inválidos, sem data e repetidos não são enviados.
+              Cada consulta nova é paga com o saldo da conta na Dabra. CPFs inválidos, repetidos e já consultados
+              nos últimos 30 dias não são enviados.
             </p>
             <label className="flex items-start gap-2 text-sm text-white cursor-pointer">
               <input type="checkbox" checked={ignorarCache} onChange={(e) => setIgnorarCache(e.target.checked)} className="w-4 h-4 mt-0.5 accent-white cursor-pointer" />
