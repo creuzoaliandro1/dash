@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { testarAcessoSerpro, consultarLote } from '../services/consultaCpfService'
 import {
+  normalizarCpf, normalizarNascimento, fmtCpf,
   lerPlanilha, sugerirCabecalho, analisarColunas, montarLinhas,
   linhaResultado, colunasResultado, filtrarLinhas,
   exportarConsultaExcel, exportarConsultaPdf,
@@ -15,6 +16,9 @@ const btnSecCls = 'px-4 py-2 bg-[#1a1a1a] border border-[#2a2a2a] text-white tex
 const COR_TIPO = { ok: 'text-green-400', erro: 'text-red-400', invalido: 'text-yellow-400', pendente: 'text-[#888]' }
 const PAGINA = 300
 
+// Resposta que não muda repetindo a consulta (encontrado, ou recusa definitiva; 404 é cobrada)
+const definitiva = (r) => !!r && (r.ok || [400, 404, 422, 451].includes(r.status))
+
 const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`
 
 export default function ConsultaCpfPage() {
@@ -28,7 +32,13 @@ export default function ConsultaCpfPage() {
   const [aviso, setAviso] = useState('')
   const [testando, setTestando] = useState(false)
 
-  const [resultados, setResultados] = useState(new Map()) // "cpf|nasc" -> resposta
+  // "cpf|nasc" -> resposta. Vale para planilhas e consultas individuais e não é
+  // apagado ao trocar de planilha: o que já foi pago não é consultado de novo.
+  const [resultados, setResultados] = useState(new Map())
+  const [individuais, setIndividuais] = useState([]) // linhas das consultas individuais
+  const [cpfInd, setCpfInd] = useState('')
+  const [nascInd, setNascInd] = useState('')
+  const [repetir, setRepetir] = useState(null) // chave já consultada, se o usuário quiser pagar de novo
   const [iniciado, setIniciado] = useState(false)
   const [confirmar, setConfirmar] = useState(null) // chaves aguardando confirmação
   const [ignorarCache, setIgnorarCache] = useState(false)
@@ -55,8 +65,8 @@ export default function ConsultaCpfPage() {
   )
 
   const rows = useMemo(
-    () => (dados && iniciado ? dados.linhas.map((r) => linhaResultado(r, r.chave ? resultados.get(r.chave) : null)) : []),
-    [dados, iniciado, resultados]
+    () => [...individuais, ...(dados && iniciado ? dados.linhas : [])].map((r) => linhaResultado(r, r.chave ? resultados.get(r.chave) : null)),
+    [individuais, dados, iniciado, resultados]
   )
   const cols = useMemo(() => colunasResultado(rows), [rows])
   const filtradas = useMemo(() => filtrarLinhas(rows, cols, busca), [rows, cols, busca])
@@ -65,9 +75,8 @@ export default function ConsultaCpfPage() {
   const foraDoFiltro = selecionadas.length - selFiltradas
 
   const pendentes = useMemo(() => (dados ? dados.chaves.filter((k) => !resultados.has(k)) : []), [dados, resultados])
-  // Só falhas temporárias: 400/404/422/451 são respostas definitivas (404 ainda é cobrada)
   const comFalha = useMemo(
-    () => (dados ? dados.chaves.filter((k) => { const r = resultados.get(k); return r && !r.ok && ![400, 404, 422, 451].includes(r.status) }) : []),
+    () => (dados ? dados.chaves.filter((k) => resultados.has(k) && !definitiva(resultados.get(k))) : []),
     [dados, resultados]
   )
   const contagem = useMemo(() => {
@@ -77,7 +86,8 @@ export default function ConsultaCpfPage() {
   }, [rows])
 
   const limparResultado = () => {
-    setResultados(new Map()); setIniciado(false); setSel(new Set()); setBusca(''); setAviso(''); setErro('')
+    setIniciado(false); setBusca(''); setAviso(''); setErro(''); setRepetir(null)
+    setSel((prev) => new Set([...prev].filter((id) => typeof id === 'string'))) // mantém as individuais
   }
 
   const prepararAba = (a, cab) => {
@@ -121,19 +131,22 @@ export default function ConsultaCpfPage() {
     }
   }
 
-  const executar = async (chaves) => {
-    setConfirmar(null); setErro(''); setAviso(''); setIniciado(true); setCancelando(false)
+  const executar = async (chaves, pagarDeNovo) => {
+    setConfirmar(null); setErro(''); setAviso(''); setRepetir(null); setCancelando(false)
     const sinal = { cancelado: false }
     sinalRef.current = sinal
     setProgresso({ feitas: 0, total: chaves.length })
     let feitas = 0
+    let ultima = null
     const fatal = await consultarLote(chaves, {
-      ignorarCache,
+      ignorarCache: pagarDeNovo,
       sinal,
       onResultado: (chave, res) => {
         feitas++
-        // Novo Map a cada resposta: a tabela acompanha o andamento
-        setResultados((prev) => new Map(prev).set(chave, res))
+        ultima = res
+        // Novo Map a cada resposta: a tabela acompanha o andamento. Falha temporária
+        // não apaga uma resposta já obtida (e paga).
+        setResultados((prev) => (definitiva(prev.get(chave)) && !definitiva(res) ? prev : new Map(prev).set(chave, res)))
         setProgresso({ feitas, total: chaves.length })
       },
     })
@@ -141,6 +154,46 @@ export default function ConsultaCpfPage() {
     if (fatal) setErro(`Consulta interrompida: ${fatal}`)
     else if (sinal.cancelado) setAviso(`Consulta cancelada: ${feitas} de ${chaves.length} consultas feitas.`)
     else setAviso(`Consulta concluída: ${plural(feitas, 'consulta', 'consultas')}.`)
+    return { fatal, ultima }
+  }
+
+  // ---- consulta individual
+  const cpfNorm = normalizarCpf(cpfInd)
+  const nascNorm = normalizarNascimento(nascInd)
+
+  const executarIndividual = async (chave, pagarDeNovo) => {
+    const { fatal, ultima } = await executar([chave], pagarDeNovo)
+    if (fatal) return
+    if (ultima?.ok || definitiva(ultima)) {
+      setAviso(ultima.cache ? 'CPF já consultado antes: resultado salvo, sem nova cobrança.' : 'Consulta concluída.')
+      if (ultima.cache) setRepetir(chave)
+      setCpfInd(''); setNascInd('')
+    } else {
+      setAviso('')
+      setErro(ultima?.error || 'Falha na consulta.')
+    }
+  }
+
+  const consultarIndividual = (e) => {
+    e.preventDefault()
+    setErro(''); setAviso(''); setRepetir(null)
+    if (cpfNorm.erro) { setErro(cpfNorm.vazio ? 'Informe o CPF.' : cpfNorm.erro); return }
+    if (nascNorm.erro) { setErro(nascNorm.vazio ? 'Informe a data de nascimento (exigida pelo Serpro).' : `${nascNorm.erro}: use dd/mm/aaaa.`); return }
+    const chave = `${cpfNorm.cpf}|${nascNorm.nasc}`
+    const id = `ind:${chave}`
+    setBusca('')
+    // A mais recente fica no topo; a mesma consulta não vira outra linha
+    setIndividuais((prev) => [
+      { id, linha: 'Individual', original: cpfInd.trim(), cpf: cpfNorm.cpf, nasc: nascNorm.nasc, erro: null, chave, duplicado: false },
+      ...prev.filter((r) => r.id !== id),
+    ])
+    if (definitiva(resultados.get(chave))) {
+      setAviso('CPF já consultado nesta tela: resultado na tabela, sem nova cobrança.')
+      setRepetir(chave)
+      setCpfInd(''); setNascInd('')
+      return
+    }
+    executarIndividual(chave, false)
   }
 
   // Pagar de novo é escolha de cada execução, nunca herdada da anterior
@@ -186,6 +239,24 @@ export default function ConsultaCpfPage() {
           {testando ? 'Testando...' : 'Testar acesso'}
         </button>
       </div>
+
+      {/* Consulta individual */}
+      <form onSubmit={consultarIndividual} className={`${cardCls} p-5 flex flex-wrap items-end gap-4 flex-shrink-0`}>
+        <label className="flex flex-col gap-1.5 w-52">
+          <span className={labelCls}>CPF</span>
+          <input value={cpfInd} onChange={(e) => setCpfInd(e.target.value)} disabled={consultando} autoComplete="off" placeholder="Com ou sem pontuação" className={inputCls} />
+        </label>
+        <label className="flex flex-col gap-1.5 w-44">
+          <span className={labelCls}>Nascimento</span>
+          <input value={nascInd} onChange={(e) => setNascInd(e.target.value)} disabled={consultando} autoComplete="off" placeholder="dd/mm/aaaa" className={inputCls} />
+        </label>
+        <button type="submit" disabled={consultando || cpfInd.trim() === '' || nascInd.trim() === ''} className={btnCls}>{consultando ? 'Consultando...' : 'Consultar'}</button>
+        <span className="text-[11px] text-[#888] pb-2.5">
+          {cpfInd.trim() && cpfNorm.erro && cpfInd.replace(/D/g, '').length >= 11
+            ? <span className="text-yellow-400">{cpfNorm.erro}</span>
+            : !cpfNorm.erro ? `${fmtCpf(cpfNorm.cpf)} — CPF válido. Consulta paga.` : 'Consulta individual. Cada consulta nova é paga; CPF já consultado não é cobrado de novo.'}
+        </span>
+      </form>
 
       {/* Importação */}
       <div className={`${cardCls} p-5 flex flex-col gap-4 flex-shrink-0`}>
@@ -256,8 +327,8 @@ export default function ConsultaCpfPage() {
                   {dados.vazias > 0 && ` · ${plural(dados.vazias, 'linha sem CPF ignorada', 'linhas sem CPF ignoradas')}`}
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
-                  {!iniciado && (dados.invalidos > 0 || dados.semData > 0) && (
-                    <button onClick={() => setIniciado(true)} className={btnSecCls}>Conferir linhas</button>
+                  {!iniciado && dados.linhas.length > 0 && (
+                    <button onClick={() => setIniciado(true)} className={btnSecCls}>Ver linhas</button>
                   )}
                   {comFalha.length > 0 && !consultando && (
                     <button onClick={() => pedirConfirmacao(comFalha)} className={btnSecCls}>Tentar {plural(comFalha.length, 'falha', 'falhas')} de novo</button>
@@ -279,13 +350,23 @@ export default function ConsultaCpfPage() {
             )}
           </>
         )}
-
-        {erro && <p className="text-sm text-red-400">{erro}</p>}
-        {aviso && <p className="text-sm text-green-400">{aviso}</p>}
       </div>
 
+      {/* Mensagens (consulta individual e planilha) */}
+      {erro && <p className="text-sm text-red-400">{erro}</p>}
+      {aviso && (
+        <p className="text-sm text-green-400">
+          {aviso}
+          {repetir && !consultando && (
+            <button type="button" onClick={() => executarIndividual(repetir, true)} className="ml-3 underline text-[#a3a3a3] hover:text-white">
+              Consultar de novo (paga)
+            </button>
+          )}
+        </p>
+      )}
+
       {/* Resultado */}
-      {iniciado && (
+      {(iniciado || individuais.length > 0) && (
         <div className={`${cardCls} p-5 flex flex-col gap-3 flex-1 min-h-[300px]`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <input
@@ -365,7 +446,7 @@ export default function ConsultaCpfPage() {
             </label>
             <div className="flex justify-end gap-2">
               <button onClick={() => setConfirmar(null)} className="px-3 py-2 text-sm text-[#a3a3a3] hover:text-white transition">Voltar</button>
-              <button onClick={() => executar(confirmar)} className={btnCls}>Confirmar e consultar</button>
+              <button onClick={() => { setIniciado(true); executar(confirmar, ignorarCache) }} className={btnCls}>Confirmar e consultar</button>
             </div>
           </div>
         </div>
