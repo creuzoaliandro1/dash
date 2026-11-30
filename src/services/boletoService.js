@@ -4835,8 +4835,51 @@ export const vincularRetPorCaptRegistrado = async () => {
 //  - demais (DC, CO...) → passam para o lançamento ATIVO (DO/IN/PR) do mesmo boleto:
 //      1º o num_lanca da Conta Capt (capt_registrado) para esse nosso número;
 //      2º senão, o lançamento ativo do registro mais recente do próprio grupo.
+//      3º senão, para lançamento DC, o título refeito na OPEITE (outra operação): mesmo
+//         cedente, sacado, título, valor e vencimento, ativo, único e sem outro nosso número
+//         vinculado. Nesse caso a Conta Capt também passa para o lançamento ativo.
 //    Exige um único lançamento ativo candidato e o mesmo valor (VR_TITULO = VR_FACE).
 const _LANC_ATIVO = new Set(['DO', 'IN', 'PR'])
+
+// Título refeito: para cada lançamento DC, os lançamentos ATIVOS (DO/IN/PR) da OPEITE com
+// mesmo cedente, sacado, título, valor e vencimento. Retorna { lancDC: [{ lanc, cents, st }] }.
+const _refeitosAtivos = async (lancsDC) => {
+  const chave = (o) => [o.COD_CEDENTE, o.COD_SACADO, String(o.NUM_TITULO || '').trim(),
+    Math.round((parseFloat(o.VR_FACE) || 0) * 100), String(o.DT_VENCI || '').slice(0, 10)].join('|')
+  const cols = 'NUM_LANCAMENTO, COD_CEDENTE, COD_SACADO, NUM_TITULO, VR_FACE, DT_VENCI, STATUS'
+  const origem = []
+  for (const c of _cnabChunk(lancsDC, 300)) {
+    const { data, error } = await supabase.from('OPEITE').select(cols).in('NUM_LANCAMENTO', c)
+    if (error) throw error
+    origem.push(...(data || []))
+  }
+  const porChave = {}
+  const titulos = [...new Set(origem.map(o => o.NUM_TITULO).filter(Boolean))]
+  for (const c of _cnabChunk(titulos, 100)) {
+    let from = 0; const ps = 1000
+    while (true) {
+      const { data, error } = await supabase.from('OPEITE').select(cols)
+        .in('NUM_TITULO', c).in('STATUS', [..._LANC_ATIVO]).order('NUM_LANCAMENTO').range(from, from + ps - 1)
+      if (error) throw error
+      ;(data || []).forEach(o => {
+        const k = chave(o)
+        ;(porChave[k] = porChave[k] || []).push({
+          lanc: String(o.NUM_LANCAMENTO), st: String(o.STATUS).trim().toUpperCase(),
+          cents: Math.round((parseFloat(o.VR_FACE) || 0) * 100)
+        })
+      })
+      if (!data || data.length < ps) break
+      from += ps
+    }
+  }
+  const out = {}
+  origem.forEach(o => {
+    if (!o.NUM_TITULO || !o.COD_SACADO || !o.DT_VENCI) return
+    out[String(o.NUM_LANCAMENTO)] = porChave[chave(o)] || []
+  })
+  return out
+}
+
 export const realinharLancaPorNossoNumero = async () => {
   const vazio = { grupos: 0, atualizados: 0, ambiguos: 0, falhas: 0, error: null }
   // 1) registros com nosso número e lançamento
@@ -4892,9 +4935,25 @@ export const realinharLancaPorNossoNumero = async () => {
   }
   const ativo = (l) => !!(op[l] && _LANC_ATIVO.has(op[l].st))
 
+  // 3b) lançamentos DC: título refeito em outra operação (só os que ainda estão nos retornos)
+  let refeitos = {}
+  try {
+    const dcs = [...new Set(rows.map(r => lk(r.NUM_LANCA)))].filter(l => op[l] && op[l].st === 'DC')
+    if (dcs.length) refeitos = await _refeitosAtivos(dcs)
+  } catch (e) {
+    console.warn('[realinharLanca] refeitos:', e.message)
+    return { ...vazio, error: e }
+  }
+  // nosso(s) número(s) que já usam cada lançamento (RET + Conta Capt)
+  const nossosPorLanc = {}
+  const usa = (l, nn) => { if (l && nn) (nossosPorLanc[l] = nossosPorLanc[l] || new Set()).add(nn) }
+  rows.forEach(r => usa(lk(r.NUM_LANCA), _normNum(r.NOSSO_NUMERO)))
+  Object.keys(captPorNosso).forEach(nn => captPorNosso[nn].forEach(l => usa(l, nn)))
+
   // 4) resolve cada grupo
   let ambiguos = 0, nGrupos = 0
   const gravar = []
+  const captTrocas = new Map()
   for (const k of Object.keys(grupos)) {
     const g = grupos[k]
     // só mexe em registros com lançamento CONHECIDO na OPEITE e fora de DO/IN/PR
@@ -4910,15 +4969,34 @@ export const realinharLancaPorNossoNumero = async () => {
       if (ativosGrupo.length > 1) { ambiguos++; continue }
       if (ativosGrupo.length === 1) destino = ativosGrupo[0]
     }
+    let alvosGrupo = alvos
+    let viaRefeito = false
+    if (!destino) {
+      alvosGrupo = alvos.filter(r => op[lk(r.NUM_LANCA)].st === 'DC')
+      const cands = new Map()
+      alvosGrupo.forEach(r => (refeitos[lk(r.NUM_LANCA)] || []).forEach(c => cands.set(c.lanc, c)))
+      // já ligado a outro nosso número: o refeito tem boleto próprio
+      const livres = [...cands.values()].filter(c => [...(nossosPorLanc[c.lanc] || [])].every(x => x === nn))
+      if (livres.length > 1) { ambiguos++; continue }
+      if (livres.length === 1) {
+        destino = livres[0].lanc
+        op[destino] = op[destino] || { st: livres[0].st, cents: livres[0].cents }
+        viaRefeito = true
+      }
+    }
     if (!destino) continue
     let mudou = false
-    for (const r of alvos) {
+    for (const r of alvosGrupo) {
       const atual = lk(r.NUM_LANCA)
       if (atual === destino) continue
       const cents = Math.round((Number(r.VR_TITULO) || 0) * 100)
       if (cents && op[destino].cents && cents !== op[destino].cents) continue   // valor diferente: não é o mesmo boleto
       gravar.push({ hash: r.hash_dedup, de: atual, para: destino })
       mudou = true
+      if (viaRefeito) {
+        usa(destino, nn)   // reserva: outro nosso número não pega o mesmo lançamento
+        if ((captPorNosso[nn] || new Set()).has(atual)) captTrocas.set(atual + '|' + destino, { nn, de: atual, para: destino })
+      }
     }
     if (mudou) nGrupos++
   }
@@ -4930,6 +5008,13 @@ export const realinharLancaPorNossoNumero = async () => {
       .eq('hash_dedup', x.hash)
       .eq('NUM_LANCA', x.de)))
     res.forEach(({ error }) => { if (error) { falhas++; console.warn('[realinharLanca] update:', error.message) } else atualizados++ })
+  }
+  // Conta Capt: o mesmo boleto passa para o lançamento refeito (os próximos .ret já herdam o certo)
+  for (const t of captTrocas.values()) {
+    const { data, error } = await supabase.from('capt_registrado').select('id, identd_nosso_num').eq('num_lanca', Number(t.de))
+    const ids = (data || []).filter(c => _normNum(c.identd_nosso_num) === t.nn).map(c => c.id)
+    const upd = error || !ids.length ? { error } : await supabase.from('capt_registrado').update({ num_lanca: Number(t.para) }).in('id', ids)
+    if (upd.error) { falhas++; console.warn('[realinharLanca] capt_registrado:', upd.error.message) }
   }
   if (gravar.length) console.log('[realinharLanca]', gravar.map(x => `${x.de}->${x.para}`).join(', '))
   return { grupos: nGrupos, atualizados, ambiguos, falhas, error: null }
