@@ -334,6 +334,16 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                 >
                   Conta Corrente
                 </button>
+                <button
+                  onClick={() => setCurrentPage('consulta-cpf')}
+                  className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
+                    currentPage === 'consulta-cpf'
+                      ? 'bg-[#1a1a1a] text-white'
+                      : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                  }`}
+                >
+                  Consulta CPF
+                </button>
               </div>
             )}
           </div>
