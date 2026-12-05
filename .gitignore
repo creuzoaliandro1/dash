@@ -56,3 +56,8 @@ dist/
 
 # Local overrides
 .env.local.backup
+
+# Segredos que não podem ir para o Git
+private.pem
+*.pfx
+backend/.auth/
