@@ -90,10 +90,17 @@ export const formatLinhaDigitavelBB = (linha) => {
 }
 
 // Nosso Número impresso: convênio de 7 dígitos + sequencial (17 dígitos, sem o '000').
-const nossoNumeroImpresso = (numeroTituloCliente) => {
+export const nossoNumeroImpresso = (numeroTituloCliente) => {
   const d = dig(numeroTituloCliente)
   return d.length === 20 && d.startsWith('000') ? d.slice(3) : d
 }
+
+// Nosso Número a exibir: o do Banco do Brasil quando o título está registrado no BB
+// (17 dígitos), senão o nosso_numero de origem.
+export const nossoNumeroExibido = (boleto) =>
+  boleto?._registroBB?.numero_titulo_cliente
+    ? nossoNumeroImpresso(boleto._registroBB.numero_titulo_cliente)
+    : (boleto?.nosso_numero || '')
 
 const cpfCnpj = (v) => {
   const d = dig(v)

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { generateSingleBoletoPDF } from '../../utils/boleto'
+import { nossoNumeroExibido } from '../../utils/boletoBB'
 import { generateDuplicataPDF, generateCessaoDireitosBlob } from '../../utils/duplicata'
 import { generateBorderoPDF } from '../../utils/bordero'
 import EnviarDocumentoModal from './EnviarDocumentoModal'
@@ -215,8 +216,8 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
   // Função para ordenar os boletos
   const getSortedBoletos = () => {
     const sorted = [...boletos].sort((a, b) => {
-      let aValue = a[sortColumn]
-      let bValue = b[sortColumn]
+      let aValue = sortColumn === 'nosso_numero' ? nossoNumeroExibido(a) : a[sortColumn]
+      let bValue = sortColumn === 'nosso_numero' ? nossoNumeroExibido(b) : b[sortColumn]
 
       // num_lancamento: nulo sempre sobe ao topo (independente da direção)
       if (sortColumn === 'num_lancamento') {
@@ -523,7 +524,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
           />
           <div className="flex-1 flex gap-1 text-[11px] font-semibold text-[#666666] uppercase tracking-wider">
             <SortableHeader column="num_lancamento" label="LANC" flex="0 0 40px" align="text-right" />
-            <SortableHeader column="nosso_numero" label="Nosso Número" flex="0 0 100px" align="text-right" />
+            <SortableHeader column="nosso_numero" label="Nosso Número" flex="0 0 120px" align="text-right" />
             {showGerado && (
               <SortableHeader column="created_at" label="Gerado" flex="0 0 50px" align="text-center" />
             )}
@@ -566,8 +567,8 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                 <div style={{ flex: '0 0 40px' }} className="text-[#a3a3a3] text-right">
                   {boleto.num_lancamento || '—'}
                 </div>
-                <div style={{ flex: '0 0 100px' }} className="text-[#a3a3a3] font-mono text-right">
-                  {boleto.nosso_numero || '—'}
+                <div style={{ flex: '0 0 120px' }} className="text-[#a3a3a3] font-mono text-right" title={boleto._registroBB ? 'Nosso Número do Banco do Brasil' : undefined}>
+                  {nossoNumeroExibido(boleto) || '—'}
                 </div>
                 {showGerado && (
                   <div style={{ flex: '0 0 50px' }} className="text-[#a3a3a3] text-center">

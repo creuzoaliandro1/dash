@@ -8,6 +8,7 @@ import { processFilesForPreview } from '../services/importService'
 import { createBoleto, updateBoleto, updateBoletosByLancamentos, getBoletos, deleteBoleto, deletarBoletosJaRegistrados, createRemessa, uploadRemessaCNAB400, getContaInfo, incrementContaCnab400, getContaRemessaCount, getAllContas, getOPEITEByCedente, criarAntecipacao, importOpeiteToBoletos, retornarAntecipacao, getBoletosDoBordero, getBorderoData, getBoletosImportadosUnificados, markBoletosRemessa, checkBoletosJaRegistrados, checkBoletosJaGerados, regenerarNumeracaoBoletos, autoImportarParaCapt, insertCaptAssina, uploadAnexoBoleto, getRetContacaptFiltro, getContaCaptCapital, vincularRetPorCaptRegistrado, vincularRetPorTituloValor, vincularRetPorVencTitulo, realinharLancaPorNossoNumero, backfillCorrentistaRet, recomputarStatusRet, syncTrocaCedentePorCaptRegistrado } from '../services/boletoService'
 import { supabase } from '../lib/supabase'
 import { registrarBoletosBB } from '../services/bbCobrancaService'
+import { nossoNumeroExibido } from '../utils/boletoBB'
 import { generateMultipleBoletoPDFs, generateCNAB400RemittanceFile, generateCNAB400TrocaCedenteFile, linhaDigitavelParaCodigoBarras } from '../utils/boleto'
 import { buscarRegistradosDasLinhas, codSacadoPorLancamento, carregarSacadosEndereco, carregarSacadosPorCic, captParaBoletoRemessa, faltasEnderecoBoleto, gerarRemessaCaptCapital } from '../services/remessaCaptCapital'
 import { validarDadosSacado, completarSacadoPeloPerfil, perfilParaSacado } from '../utils/validarSacado'
@@ -619,7 +620,7 @@ export default function BoletosPage() {
     if (searchTerm.trim()) {
       const term = searchTerm.toLowerCase()
       const hay = (b) => [
-        b.num_lancamento, b.nosso_numero, b.data_emissao, b.numero_documento,
+        b.num_lancamento, b.nosso_numero, nossoNumeroExibido(b), b.data_emissao, b.numero_documento,
         b.valor, b.data_vencimento, b.sacado_nome, b.sacado_cic, b.status,
       ].map(v => (v == null ? '' : String(v))).join(' | ').toLowerCase()
       filtered = filtered.filter(b => hay(b).includes(term))
