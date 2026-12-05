@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabase'
 import { generateBarcodeFromBoleto } from '../utils/boleto'
+import { getRegistrosBB } from '../utils/boletoBB'
 import { validarDadosSacado, erroDadosSacado, completarSacadoPeloPerfil, perfilParaSacado, numeroDoEndereco } from '../utils/validarSacado'
 import { firebirdConfig } from '../config/firebird'
 import { smartFrom } from './firebirdQuery'
@@ -2272,18 +2273,6 @@ export const getBoletosImportadosUnificados = async (contaData) => {
         .map((r) => _matchKey(r.VR_TITULO, r.VENCIMENTO, r.CIC_CORRENTISTA))
         .filter(Boolean)
     )
-    // Chaves canceladas no retorno (baixa/estorno: 09/10/22/32/40). A ocorrência
-    // 03 (entrada rejeitada) NÃO entra aqui: ela é informativa — diz apenas se o
-    // registro DAQUELA remessa foi aceito — e não interfere num título que já foi
-    // registrado por um 02 (ex.: 03 "código de barras já utilizado" ao reenviar um
-    // título já registrado). Usado só para não deixar o ícone "Registro" amarelo
-    // (aguardando) quando na verdade já veio uma baixa/cancelamento — vira vermelho.
-    const retRejeitadoKeySet = new Set(
-      retKeyRows
-        .filter((r) => ['09', '10', '22', '32', '40'].includes(String(r.OCORRENCIA || '').trim()))
-        .map((r) => _matchKey(r.VR_TITULO, r.VENCIMENTO, r.CIC_CORRENTISTA))
-        .filter(Boolean)
-    )
     // Nosso Números já registrados especificamente sob a CAPT CAPITAL (troca de
     // cedente concluída) — cruza capt_registrado.cod_cedente_titular com o cedente
     // da conta CAPT CAPITAL.
@@ -2296,6 +2285,15 @@ export const getBoletosImportadosUnificados = async (contaData) => {
             .filter(Boolean)
         : []
     )
+
+    // Registro no Banco do Brasil (capt_boletos_bb): é o único que deixa a coluna
+    // Registro verde no modo Importados — capt_registrado/retornos (ContaCapt) não contam.
+    let registrosBB = new Map()
+    try {
+      registrosBB = await getRegistrosBB(boletos.map((b) => b.id))
+    } catch (e) {
+      console.warn('[Importados] Falha ao buscar registros BB:', e?.message)
+    }
 
     // --- Normaliza cada fonte para a forma usada pela BoletoTable ---
     const captRecs = boletos.map((b) => ({
@@ -2445,7 +2443,6 @@ export const getBoletosImportadosUnificados = async (contaData) => {
       //           foi solicitada (capt.status_efactor='Enviado') aguardando aparecer em OPEITE; senão "Não"
       // STATUS  = "Vencer" se está em OPEITE E capt_registrado; senão "Pendente"
       const captStatusEfactor = C ? C.status_efactor : null
-      const captSituacao = C ? String(C.situacao || '').toLowerCase() : ''
 
       // Cruza com o módulo de Retornos por valor+vencimento+CIC (não por Nosso
       // Número — ver comentário em getAllRetContacaptKeys).
@@ -2464,18 +2461,12 @@ export const getBoletosImportadosUnificados = async (contaData) => {
       // não tenha nenhum retorno.
       merged._cedenteLabel = cedenteCaptRegistrado ? 'Capt' : (emRetornos ? 'Retorno' : 'Não')
 
-      // Registrado: verde se o título aparece no módulo de Retornos (qualquer conta)
-      // OU se capt_registrado já mostra o título sob o cedente da CAPT CAPITAL
-      // (troca de cedente concluída junto ao BMP, mesmo antes de um .RET chegar
-      // confirmando — ver cedenteCaptRegistrado). Amarelo se CNAB400 foi gerado
-      // (situacao='Remessa') mas ainda sem nenhuma das duas confirmações acima,
-      // vermelho se baixado/cancelado no retorno (09/10/22/32/40) ou se
-      // simplesmente não há nenhuma confirmação ainda. A ocorrência 03 (entrada
-      // rejeitada) é informativa e NÃO derruba um título já registrado por um 02.
-      const rejeitadoNoRetorno = retRejeitadoKeySet.has(merged._key)
-      merged._contaLabel = (emRetornos || cedenteCaptRegistrado)
-        ? 'Sim'
-        : (rejeitadoNoRetorno ? 'Não' : (captSituacao === 'remessa' ? 'Remessa' : 'Não'))
+      // Registro (Importados): verde SOMENTE se registrado no Banco do Brasil
+      // (capt_boletos_bb). Estar em capt_registrado/retornos (ContaCapt) não conta —
+      // o título pode e deve ser registrado no BB mesmo assim.
+      const regBB = C ? registrosBB.get(String(C.id)) : null
+      merged._registroBB = regBB || null
+      merged._contaLabel = regBB ? 'BB' : 'Não'
 
       // Antecipado: verde se aparece em OPEITE (confirmado), amarelo se solicitado mas
       // ainda não está em OPEITE, vermelho se não solicitado.
