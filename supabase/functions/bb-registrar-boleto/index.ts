@@ -91,7 +91,7 @@ serve(async (req) => {
 
     const ambiente = (Deno.env.get("BB_AMBIENTE") || "sandbox").toLowerCase()
     const urls = AMBIENTES[ambiente]
-    if (!urls) return json({ ok: false, error: `BB_AMBIENTE "${ambiente}" não suportado (use sandbox ou homologacao)` }, 500)
+    if (!urls) throw new Error(`BB_AMBIENTE "${ambiente}" não suportado (use sandbox ou homologacao)`)
 
     const conv: Convenio = {
       numeroConvenio: Number(env("BB_CONVENIO")),
@@ -111,7 +111,7 @@ serve(async (req) => {
       auth: { persistSession: false, autoRefreshToken: false },
     })
     const { data: boletos, error: errBol } = await dbUser.from("capt_boletos").select("*").in("id", ids)
-    if (errBol) return json({ ok: false, error: "capt_boletos: " + errBol.message }, 500)
+    if (errBol) throw new Error("capt_boletos: " + errBol.message)
     const porId = new Map((boletos ?? []).map((b) => [String(b.id), b]))
 
     const { data: jaReg } = await db
@@ -154,6 +154,7 @@ serve(async (req) => {
         const data = await res.json().catch(() => ({}))
         if (!res.ok) {
           const erro = mensagemErroBB(data, res.status)
+          console.error("[bb-registrar-boleto] BB recusou", id, res.status, erro)
           await db.from("capt_boletos_bb").update({
             status: "erro", numero_titulo_cliente: requisicao.numeroTituloCliente, requisicao, erro: { status: res.status, ...data },
           }).eq("id", linha.id)
@@ -186,6 +187,7 @@ serve(async (req) => {
 
     return json({ ok: true, ambiente, resultados })
   } catch (err) {
+    console.error("[bb-registrar-boleto]", (err as Error).message)
     return json({ ok: false, error: (err as Error).message }, 500)
   }
 })
