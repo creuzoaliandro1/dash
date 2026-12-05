@@ -886,6 +886,10 @@ export default function BoletosPage() {
   // Registrar no Banco do Brasil (API Cobranças v2) as linhas selecionadas.
   // Só boletos que existem em capt_boletos (as linhas do modo Importados).
   const handleRegistrarBB = async () => {
+    if (userType !== 'M') {
+      alert('Somente usuários Master podem registrar boletos no Banco do Brasil.')
+      return
+    }
     if (efactorActive || contaCaptActive) {
       alert('O registro no Banco do Brasil está disponível apenas no modo Importados.')
       return
@@ -2201,13 +2205,16 @@ export default function BoletosPage() {
                   {/* CNAB400 disponível apenas no modo Importados (não em Conta Capt nem Efactor) */}
                   {!efactorActive && !contaCaptActive && (
                     <>
-                      <button
-                        onClick={handleRegistrarBB}
-                        disabled={registrandoBB}
-                        className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#2a2a2a] transition border-b border-[#2a2a2a] disabled:opacity-50 disabled:cursor-not-allowed"
-                      >
-                        {registrandoBB ? '⏳ Registrando...' : '🏦 Registrar'}
-                      </button>
+                      {/* Registrar no Banco do Brasil: somente usuário Master */}
+                      {userType === 'M' && (
+                        <button
+                          onClick={handleRegistrarBB}
+                          disabled={registrandoBB}
+                          className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#2a2a2a] transition border-b border-[#2a2a2a] disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                          {registrandoBB ? '⏳ Registrando...' : '🏦 Registrar'}
+                        </button>
+                      )}
                       <button
                         onClick={() => setShowCnab400Sub(!showCnab400Sub)}
                         disabled={generatingCNAB400}

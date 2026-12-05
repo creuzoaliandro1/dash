@@ -3,8 +3,10 @@
 // As credenciais ficam APENAS no servidor (secrets), nunca no front-end.
 //
 // Secrets (supabase secrets set ...):
-//   BB_AMBIENTE       -> "sandbox" (padrão) ou "homologacao". Produção exige mTLS
-//                        (certificado do cliente) e ainda não está implementada.
+//   BB_AMBIENTE       -> "sandbox" (padrão), "homologacao" ou "producao"
+//   BB_CERT_PEM       -> certificado digital A1 da empresa (PEM), para mTLS em produção
+//   BB_KEY_PEM        -> chave privada do certificado (PEM, sem senha)
+//   BB_API_URL / BB_OAUTH_URL -> opcionais, para trocar os endereços do ambiente
 //   BB_CLIENT_ID      -> client_id da aplicação no Portal Developers BB
 //   BB_CLIENT_SECRET  -> client_secret da aplicação
 //   BB_APP_KEY        -> developer_application_key (vai na query gw-dev-app-key)
@@ -39,6 +41,7 @@ const db = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
 const AMBIENTES: Record<string, { api: string; oauth: string }> = {
   sandbox: { api: "https://api.sandbox.bb.com.br/cobrancas/v2", oauth: "https://oauth.sandbox.bb.com.br/oauth/token" },
   homologacao: { api: "https://api.hm.bb.com.br/cobrancas/v2", oauth: "https://oauth.hm.bb.com.br/oauth/token" },
+  producao: { api: "https://api.bb.com.br/cobrancas/v2", oauth: "https://oauth.bb.com.br/oauth/token" },
 }
 const MAX_POR_CHAMADA = 50
 
@@ -48,12 +51,38 @@ const env = (nome: string) => {
   return v
 }
 
+// Certificado digital do cliente (mTLS), exigido pelo BB em produção.
+// Secrets BB_CERT_PEM e BB_KEY_PEM (conteúdo PEM; "\n" literal é aceito).
+// Sem eles, as chamadas saem sem certificado.
+const pem = (nome: string) => (Deno.env.get(nome) || "").replace(/\\n/g, "\n").trim()
+// deno-lint-ignore no-explicit-any
+let httpClient: any
+let httpClientPronto = false
+function clienteMtls() {
+  if (httpClientPronto) return httpClient
+  const cert = pem("BB_CERT_PEM"), key = pem("BB_KEY_PEM")
+  if (cert || key) {
+    if (!cert || !key) throw new Error("Configure os dois secrets do certificado: BB_CERT_PEM e BB_KEY_PEM")
+    // deno-lint-ignore no-explicit-any
+    const criar = (Deno as any).createHttpClient
+    if (typeof criar !== "function") throw new Error("Este runtime não permite certificado de cliente (Deno.createHttpClient indisponível)")
+    httpClient = criar({ cert, key })
+  }
+  httpClientPronto = true
+  return httpClient
+}
+const fetchBB = (url: string, init: RequestInit) => {
+  const client = clienteMtls()
+  // deno-lint-ignore no-explicit-any
+  return fetch(url, client ? ({ ...init, client } as any) : init)
+}
+
 // Token OAuth2 (client_credentials), reaproveitado enquanto válido nesta instância.
 let tokenCache: { token: string; expira: number } | null = null
 async function obterToken(oauthUrl: string): Promise<string> {
   if (tokenCache && tokenCache.expira > Date.now() + 30_000) return tokenCache.token
   const basic = btoa(`${env("BB_CLIENT_ID")}:${env("BB_CLIENT_SECRET")}`)
-  const res = await fetch(oauthUrl, {
+  const res = await fetchBB(oauthUrl, {
     method: "POST",
     headers: { Authorization: `Basic ${basic}`, "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({
@@ -89,9 +118,26 @@ serve(async (req) => {
     const userId = userData?.user?.id
     if (!userId) return json({ ok: false, error: "Usuário não autenticado" }, 401)
 
+    // Somente usuário Master (CONTAS.tipo = 'M') registra boletos no BB.
+    const email = userData?.user?.email || ""
+    const { data: contas, error: errConta } = await db
+      .from("CONTAS")
+      .select("tipo")
+      .ilike("email", email.replace(/[\\%_]/g, "\\$&"))
+      .limit(1)
+    if (errConta) console.error("[bb-registrar-boleto] CONTAS:", errConta.message)
+    if (contas?.[0]?.tipo !== "M") {
+      return json({ ok: false, error: "Somente usuários Master podem registrar boletos no Banco do Brasil" }, 403)
+    }
+
     const ambiente = (Deno.env.get("BB_AMBIENTE") || "sandbox").toLowerCase()
-    const urls = AMBIENTES[ambiente]
-    if (!urls) throw new Error(`BB_AMBIENTE "${ambiente}" não suportado (use sandbox ou homologacao)`)
+    const base = AMBIENTES[ambiente]
+    if (!base) throw new Error(`BB_AMBIENTE "${ambiente}" não suportado (use sandbox, homologacao ou producao)`)
+    // Endereços podem ser trocados por secret (ex.: host mTLS indicado pelo BB).
+    const urls = {
+      api: (Deno.env.get("BB_API_URL") || base.api).replace(/\/$/, ""),
+      oauth: Deno.env.get("BB_OAUTH_URL") || base.oauth,
+    }
 
     const conv: Convenio = {
       numeroConvenio: Number(env("BB_CONVENIO")),
@@ -146,7 +192,7 @@ serve(async (req) => {
 
       const requisicao = montarRequisicao(b, conv, linha.id)
       try {
-        const res = await fetch(`${urls.api}/boletos?gw-dev-app-key=${encodeURIComponent(appKey)}`, {
+        const res = await fetchBB(`${urls.api}/boletos?gw-dev-app-key=${encodeURIComponent(appKey)}`, {
           method: "POST",
           headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
           body: JSON.stringify(requisicao),
