@@ -642,7 +642,8 @@ export default function BoletosPage() {
 
     // Filtro Devolvidos: por padrão oculta títulos devolvidos ao cedente de origem.
     // Marcado, os devolvidos aparecem junto dos demais.
-    filtered = filtered.filter(boleto => showDevolvidos || !boleto._devolvido)
+    // Título aberto na OPEITE (Efactor) aparece sempre, mesmo marcado como devolvido.
+    filtered = filtered.filter(boleto => showDevolvidos || !boleto._devolvido || boleto._fontes?.includes('OPEITE'))
 
     // Filtro por flags via checkboxes (Antecipa / Registro / Assina)
     // Cada flag é "confirmada" (verde) ou não (amarelo/vermelho) — mesma regra usada

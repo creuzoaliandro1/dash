@@ -2416,7 +2416,10 @@ export const getBoletosImportadosUnificados = async (contaData) => {
       merged.data_vencimento = primary.data_vencimento
       merged.sacado_nome = primary.sacado_nome
       merged.sacado_cic = primary.sacado_cic
-      merged.status = primary.status
+      // OPEITE (Firebird) é a fonte da verdade: só traz títulos em aberto (DO/IN/PR).
+      // Se o capt_registrado (que fica desatualizado) disser Pago/Cancelado, vale a OPEITE
+      // — senão a linha some nos filtros padrão e não aparece como no modo Efactor.
+      merged.status = (O && /^(pago|cancelado)/i.test(String(primary.status || ''))) ? O.status : primary.status
 
       // Colunas cruzadas
       // LANC: do capt ou do OPEITE
@@ -2585,7 +2588,8 @@ export const getBoletosImportadosUnificados = async (contaData) => {
         // Pago e Cancelado (pelo cedente/por data limite) não aparecem.
         // Cancelado PELO CEDENTE: o título foi cancelado de propósito no banco e
         // não deve aparecer na listagem, mesmo que ainda exista em OPEITE/capt_boletos.
-        if (Ri && /cancelado pelo cedente/i.test(String(Ri._situacaoReg || ''))) continue
+        // Exceção: se está na OPEITE (aberto no Firebird), aparece igual ao modo Efactor.
+        if (Ri && !Oi && /cancelado pelo cedente/i.test(String(Ri._situacaoReg || ''))) continue
 
         const registradoAvulsoVisivel = !!Ri && !Oi && !Ci
           && !!perfilContaBase && Ri._contaLinha === perfilContaBase
