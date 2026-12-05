@@ -98,13 +98,31 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
     try {
       const doc = boleto?.numero_documento || boleto?.nosso_numero || ''
       await waEnviarDocumento(tel, pdfDataUrl, nomeArquivo, `Segue o boleto ${doc}.`)
-      setFeedback({ tipo: 'ok', msg: `Boleto enviado por WhatsApp para ${telefone}.` })
+      setFeedback({ tipo: 'ok', msg: `Boleto enviado pelo nosso WhatsApp para ${telefone}.` })
     } catch (e) {
       const extra = e?.offline ? ' (verifique se o WhatsApp está conectado na página WhatsApp)' : ''
       setFeedback({ tipo: 'erro', msg: 'Erro ao enviar por WhatsApp: ' + (e?.message || e) + extra })
     } finally {
       setEnviando(null)
     }
+  }
+
+  // WhatsApp da Capt (manual): baixa o PDF e abre o WhatsApp (wa.me) já na
+  // conversa do sacado, com a mensagem pronta; o PDF é anexado na conversa.
+  const abrirWhatsAppCapt = () => {
+    setFeedback(null)
+    let tel = soDigitos(telefone)
+    if (tel.length < 10) { setFeedback({ tipo: 'erro', msg: 'Informe um telefone válido com DDD.' }); return }
+    if (!pdfUrl) { setFeedback({ tipo: 'erro', msg: 'PDF ainda não está pronto.' }); return }
+    if (tel.length <= 11) tel = '55' + tel
+    const doc = boleto?.numero_documento || boleto?.nosso_numero || ''
+    const a = document.createElement('a')
+    a.href = pdfUrl
+    a.download = nomeArquivo
+    document.body.appendChild(a); a.click(); a.remove()
+    const msg = `Olá! Segue o boleto ${doc}.`.replace(/\s+\./, '.')
+    window.open(`https://wa.me/${tel}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener')
+    setFeedback({ tipo: 'ok', msg: `PDF baixado (${nomeArquivo}). Anexe-o na conversa que abriu no WhatsApp.` })
   }
 
   const busy = enviando !== null
@@ -154,11 +172,20 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
               {enviando === 'email' ? 'Enviando…' : '✉️ Enviar por E-mail'}
             </button>
             <button
+              onClick={abrirWhatsAppCapt}
+              disabled={busy || gerando}
+              title="Abre o WhatsApp da Capt na conversa do sacado e baixa o PDF para anexar"
+              className="px-4 py-2 bg-[#1f1f1f] border border-green-700 hover:border-green-500 text-green-400 text-sm rounded transition disabled:opacity-50 whitespace-nowrap"
+            >
+              💬 WhatsApp
+            </button>
+            <button
               onClick={enviarWhatsApp}
               disabled={busy || gerando}
+              title="Envia o PDF automaticamente pelo WhatsApp conectado no sistema"
               className="px-4 py-2 bg-green-600 hover:bg-green-500 text-white text-sm rounded transition disabled:opacity-50 whitespace-nowrap"
             >
-              {enviando === 'whatsapp' ? 'Enviando…' : '🟢 Enviar por WhatsApp'}
+              {enviando === 'whatsapp' ? 'Enviando…' : '🟢 Enviar'}
             </button>
           </div>
         </div>
