@@ -904,13 +904,18 @@ export default function BoletosPage() {
     const filteredBoletos = getFilteredBoletos()
     const selecionados = Array.from(selectedRows).map(i => filteredBoletos[i]).filter(Boolean)
     // Registra o que está em capt_boletos (id uuid) ou na OPEITE (id "ope_<NUM_LANCAMENTO>").
-    // Linhas só de capt_registrado ficam de fora.
-    const comCapt = selecionados.filter(b => {
+    // Linha sem capt_boletos usa o lançamento da OPEITE, mesmo que o id exibido seja o do
+    // capt_registrado (reg_...). Linhas só de capt_registrado ficam de fora.
+    const idRegistroBB = (b) => {
       const id = String(b.id || '')
-      if (!id || id.startsWith('reg_')) return false
-      if (id.startsWith('ope_')) return /^ope_\d+$/.test(id)
-      return b._hasCapt !== false
-    })
+      if (id && b._hasCapt !== false && !id.startsWith('reg_') && !id.startsWith('ope_')) return id
+      const lanc = b._opeLancamento ?? (b._ORIGEM === 'OPEITE' ? b.num_lancamento : null)
+      if (lanc != null && /^\d+$/.test(String(lanc))) return `ope_${lanc}`
+      return /^ope_\d+$/.test(id) ? id : null
+    }
+    const comCapt = selecionados
+      .map(b => ({ ...b, _idRegistroBB: idRegistroBB(b) }))
+      .filter(b => b._idRegistroBB)
     const ignorados = selecionados.length - comCapt.length
     if (comCapt.length === 0) {
       alert('Nenhum dos boletos selecionados está em capt_boletos ou na OPEITE para ser registrado.')
@@ -921,8 +926,8 @@ export default function BoletosPage() {
 
     setRegistrandoBB(true)
     try {
-      const { ambiente, resultados } = await registrarBoletosBB(comCapt.map(b => b.id))
-      const porId = new Map(comCapt.map(b => [String(b.id), b]))
+      const { ambiente, resultados } = await registrarBoletosBB(comCapt.map(b => b._idRegistroBB))
+      const porId = new Map(comCapt.map(b => [String(b._idRegistroBB), b]))
       const rotulo = (r) => {
         const b = porId.get(String(r.boletoId))
         return b ? `${b.numero_documento || '—'} — ${b.sacado_nome || '—'}` : r.boletoId

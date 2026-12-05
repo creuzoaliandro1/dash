@@ -2435,6 +2435,9 @@ export const getBoletosImportadosUnificados = async (contaData) => {
       // Origem primária (para badge/guards) e disponibilidade do registro CAPT
       merged._ORIGEM = Rreg ? 'REGISTRADO' : (O ? 'OPEITE' : 'CAPT')
       merged._hasCapt = !!C
+      // Lançamento da OPEITE (para registrar no BB quando a linha não tem capt_boletos,
+      // inclusive quando o id exibido é o do capt_registrado: reg_...).
+      merged._opeLancamento = O && O.num_lancamento != null ? O.num_lancamento : null
       merged._fontes = [R && 'REGISTRADO', O && 'OPEITE', C && 'CAPT'].filter(Boolean)
       // Devolvido ao cedente: propriedade do registrado (R), independente de Rreg
       merged._devolvido = !!(R && R._devolvido)
