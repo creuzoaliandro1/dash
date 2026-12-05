@@ -957,13 +957,15 @@ export const renderFatura = async (doc, boleto, contaData, boletoStartY) => {
 // O boleto só é impresso depois de registrado no BB (Ações → Registrar): linha
 // digitável, código de barras, Nosso Número e Pix vêm do registro (capt_boletos_bb).
 // boleto._bb pode trazer o registro já carregado (geração em lote).
-// Registro BB do título: já carregado na linha (Importados), pelo id de capt_boletos
-// ou, para título só da OPEITE, pelo NUM_LANCAMENTO.
+// Registro BB do título, lido na hora (não usa o que a tela carregou antes, que pode
+// estar desatualizado): pelo id de capt_boletos ou, para título da OPEITE, pelo
+// NUM_LANCAMENTO. Registro de produção tem prioridade sobre os de teste.
+const lancamentoDe = (boleto) => boleto?.num_lancamento ?? boleto?._opeLancamento ?? null
 const buscarRegistroBB = async (boleto) => {
-    if (boleto?._registroBB) return boleto._registroBB
     const porId = (await getRegistrosBB([boleto?.id])).get(String(boleto?.id))
-    if (porId || boleto?.num_lancamento == null) return porId || null
-    return (await getRegistrosBBPorLancamento([boleto.num_lancamento])).get(String(boleto.num_lancamento)) || null
+    const lanc = lancamentoDe(boleto)
+    if (porId || lanc == null) return porId || null
+    return (await getRegistrosBBPorLancamento([lanc])).get(String(lanc)) || null
 }
 
 export const renderFichaCompensacao = async (doc, boleto, contaData, startY) => {
@@ -1007,10 +1009,10 @@ export const generateMultipleBoletoPDFs = async (boletos, contaData) => {
     blobs.semRegistroBB = []
     blobs.comErro = []
     const registros = await getRegistrosBB(boletos.map(b => b?.id))
-    const porLanc = await getRegistrosBBPorLancamento(boletos.filter(b => !registros.has(String(b?.id))).map(b => b?.num_lancamento))
+    const porLanc = await getRegistrosBBPorLancamento(boletos.filter(b => !registros.has(String(b?.id))).map(lancamentoDe))
     for (const boleto of boletos) {
-        const reg = boleto?._registroBB || registros.get(String(boleto?.id))
-            || (boleto?.num_lancamento != null ? porLanc.get(String(boleto.num_lancamento)) : undefined)
+        const reg = registros.get(String(boleto?.id))
+            || (lancamentoDe(boleto) != null ? porLanc.get(String(lancamentoDe(boleto))) : undefined)
         if (!reg) { blobs.semRegistroBB.push(boleto); continue }
         try {
             const blob = await generateSingleBoletoPDF({ ...boleto, _bb: reg }, contaData)

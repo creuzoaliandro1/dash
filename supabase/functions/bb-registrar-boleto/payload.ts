@@ -109,7 +109,7 @@ export const montarRequisicao = (b: BoletoCapt, conv: Convenio, nossoNumero: str
       uf: textoBB(b.sacado_uf, 2) || undefined,
       telefone: digitos(b.sacado_telefone) || undefined,
     },
-    indicadorPix: "S",
+    indicadorPix: "N", // sem QR Code Pix (custo): só boleto com código de barras
   }
   if (mensagens.length) req.mensagemBloquetoOcorrencia = mensagens.map((m) => m.padEnd(55, " ")).join("").trimEnd()
 

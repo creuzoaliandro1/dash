@@ -1,9 +1,8 @@
 // Boleto no padrão Banco do Brasil (banco 001) — ficha de compensação FEBRABAN.
 // Os dados vêm do registro feito na API Cobranças v2 (tabela capt_boletos_bb,
 // gravada pela Edge Function bb-registrar-boleto): linha digitável, código de
-// barras, Nosso Número e QR Code Pix são os devolvidos pelo BB, nunca calculados aqui.
+// barras e Nosso Número são os devolvidos pelo BB, nunca calculados aqui.
 import JsBarcode from 'jsbarcode'
-import QRCode from 'qrcode'
 import { supabase } from '../lib/supabase'
 
 // Beneficiário do convênio de cobrança BB (convênio 3687748, carteira 17/019).
@@ -22,7 +21,12 @@ export class BoletoNaoRegistradoBBError extends Error {
   }
 }
 
-// Registros BB (status 'registrado') dos boletos, o mais recente de cada um.
+// Escolhe o registro que vale: o de PRODUÇÃO tem prioridade sobre os de teste
+// (homologação/sandbox); entre os do mesmo tipo, o mais recente (a lista vem desc).
+const melhorRegistro = (atual, novo) =>
+  !atual || (novo.ambiente === 'producao' && atual.ambiente !== 'producao') ? novo : atual
+
+// Registros BB (status 'registrado') dos boletos: o de produção, senão o mais recente.
 // Retorna Map<boletoId, registro>.
 export const getRegistrosBB = async (boletoIds) => {
   const ids = [...new Set((boletoIds || []).map(String).filter(id => /^[0-9a-f-]{36}$/i.test(id)))]
@@ -30,12 +34,12 @@ export const getRegistrosBB = async (boletoIds) => {
   for (let i = 0; i < ids.length; i += 200) {
     const { data, error } = await supabase
       .from('capt_boletos_bb')
-      .select('boleto_id, ambiente, numero_carteira, numero_variacao, numero_titulo_cliente, linha_digitavel, codigo_barras, qrcode_emv, beneficiario, requisicao, registrado_em')
+      .select('boleto_id, ambiente, numero_carteira, numero_variacao, numero_titulo_cliente, linha_digitavel, codigo_barras, beneficiario, requisicao, registrado_em')
       .eq('status', 'registrado')
       .in('boleto_id', ids.slice(i, i + 200))
       .order('registrado_em', { ascending: false })
     if (error) throw new Error('Erro ao buscar registro no Banco do Brasil: ' + error.message)
-    for (const r of data || []) if (!mapa.has(String(r.boleto_id))) mapa.set(String(r.boleto_id), r)
+    for (const r of data || []) mapa.set(String(r.boleto_id), melhorRegistro(mapa.get(String(r.boleto_id)), r))
   }
   return mapa
 }
@@ -47,12 +51,12 @@ export const getRegistrosBBPorLancamento = async (lancamentos) => {
   for (let i = 0; i < lancs.length; i += 200) {
     const { data, error } = await supabase
       .from('capt_boletos_bb')
-      .select('boleto_id, num_lancamento, ambiente, numero_carteira, numero_variacao, numero_titulo_cliente, linha_digitavel, codigo_barras, qrcode_emv, beneficiario, requisicao, registrado_em')
+      .select('boleto_id, num_lancamento, ambiente, numero_carteira, numero_variacao, numero_titulo_cliente, linha_digitavel, codigo_barras, beneficiario, requisicao, registrado_em')
       .eq('status', 'registrado')
       .in('num_lancamento', lancs.slice(i, i + 200))
       .order('registrado_em', { ascending: false })
     if (error) throw new Error('Erro ao buscar registro no Banco do Brasil: ' + error.message)
-    for (const r of data || []) if (!mapa.has(String(r.num_lancamento))) mapa.set(String(r.num_lancamento), r)
+    for (const r of data || []) mapa.set(String(r.num_lancamento), melhorRegistro(mapa.get(String(r.num_lancamento)), r))
   }
   return mapa
 }
@@ -176,7 +180,7 @@ export const renderFichaCompensacaoBB = async (doc, boleto, reg, startY) => {
 
   // Local de pagamento | Vencimento
   label('Local de pagamento', M, y)
-  valor('PAGÁVEL EM QUALQUER BANCO OU VIA PIX PELO QR CODE', M, y)
+  valor('PAGÁVEL EM QUALQUER BANCO ATÉ O VENCIMENTO', M, y)
   label('Vencimento', RX, y)
   valor(formatData(req.dataVencimento || boleto.data_vencimento), M + CW, y, { bold: true, right: true })
   y += ROW; hLinha(y)
@@ -212,25 +216,14 @@ export const renderFichaCompensacaoBB = async (doc, boleto, reg, startY) => {
   for (const x of c.slice(1)) doc.line(x, y, x, y + ROW)
   y += ROW; hLinha(y)
 
-  // Instruções (com QR Code Pix) | deduções e acréscimos
+  // Instruções | deduções e acréscimos (boleto só com código de barras, sem QR Pix)
   const INST_H = ROW * 5
   label('Instruções (texto de responsabilidade do beneficiário)', M, y)
-  const QR = 27
-  const qrX = RX - QR - 2
   doc.setFont('helvetica', 'normal'); doc.setFontSize(7)
   let iy = y + 6
   for (const l of instrucoes(req)) {
-    doc.text(l, M + 1, iy, { maxWidth: qrX - M - 3 }); iy += 3.4
+    doc.text(l, M + 1, iy, { maxWidth: RX - M - 3 }); iy += 3.4
     if (iy > y + INST_H - 1) break
-  }
-  if (reg.qrcode_emv) {
-    try {
-      const qr = await QRCode.toDataURL(reg.qrcode_emv, { margin: 0, width: 360, errorCorrectionLevel: 'M' })
-      doc.addImage(qr, 'PNG', qrX, y + 4, QR, QR)
-      doc.setFontSize(5.5); doc.text('Pague com Pix', qrX + QR / 2, y + 4 + QR + 2.5, { align: 'center' })
-    } catch (e) {
-      console.error('[BoletoBB] Erro ao gerar QR Code Pix:', e)
-    }
   }
   const colDir = ['(-) Desconto / Abatimento', '(-) Outras deduções', '(+) Mora / Multa', '(+) Outros acréscimos', '(=) Valor cobrado']
   colDir.forEach((t, i) => {
