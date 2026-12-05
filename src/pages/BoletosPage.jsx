@@ -775,6 +775,21 @@ export default function BoletosPage() {
 
       const pdfList = await generateMultipleBoletoPDFs(boletosParaZip, contaData)
 
+      // Boleto no padrão BB só sai depois de registrado no Banco do Brasil.
+      const avisos = []
+      if (pdfList.semRegistroBB?.length) {
+        avisos.push(`${pdfList.semRegistroBB.length} boleto(s) ainda não registrado(s) no Banco do Brasil (use Ações → Registrar):\n` +
+          pdfList.semRegistroBB.slice(0, 10).map(b => `• ${b.numero_documento || '—'} — ${b.sacado_nome || '—'}`).join('\n'))
+      }
+      if (pdfList.comErro?.length) {
+        avisos.push(`${pdfList.comErro.length} boleto(s) com erro ao gerar o PDF:\n` +
+          pdfList.comErro.slice(0, 10).map(e => `• ${e.boleto.numero_documento || '—'}: ${e.erro}`).join('\n'))
+      }
+      if (pdfList.length === 0) {
+        alert('Nenhum PDF gerado.\n\n' + avisos.join('\n\n'))
+        return
+      }
+
       // Gerar nome do arquivo: boletos+ddmmyy+hhmm
       const now = new Date()
       const dd = String(now.getDate()).padStart(2, '0')
@@ -786,7 +801,7 @@ export default function BoletosPage() {
 
       await createAndDownloadZip(pdfList, zipFilename)
 
-      alert(`ZIP com ${pdfList.length} boleto(s) gerado com sucesso!`)
+      alert(`ZIP com ${pdfList.length} boleto(s) gerado com sucesso!` + (avisos.length ? '\n\n' + avisos.join('\n\n') : ''))
       setSelectedRows(new Set())
     } catch (error) {
       console.error('[Ações] Erro ao gerar ZIP:', error)

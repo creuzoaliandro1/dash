@@ -1,12 +1,5 @@
 import { jsPDF } from 'jspdf'
-import JsBarcode from 'jsbarcode'
-
-// URL publica da logomarca ContaCapt DIGITAL (Supabase Storage)
-const CONTACAPT_LOGO_URL =
-  'https://nkqiurrgrylrwvreybzh.supabase.co/storage/v1/object/sign/logo/logoboleto.png' +
-  '?token=eyJraWQiOiJzdG9yYWdlLXVybC1zaWduaW5nLWtleV9jMjMwODVjNS1hYzIzLTQxMzAtYjc3YS1hMWU1ZDU1OTc0YzMiLCJhbGciOiJIUzI1NiJ9' +
-  '.eyJ1cmwiOiJsb2dvL2xvZ29ib2xldG8ucG5nIiwiaWF0IjoxNzc4NDU0MDMxLCJleHAiOjMzMzE0NDU0MDMxfQ' +
-  '.jhzGKWef0IbfL2mfdMBPwJtILNBE_1bDbeuNiFlXOu8'
+import { getRegistrosBB, renderFichaCompensacaoBB, BoletoNaoRegistradoBBError } from './boletoBB'
 
 // Formatador de moeda
 const formatMoeda = (value) => {
@@ -696,18 +689,6 @@ const calcularFatorVencimento = (vencimentoStr) => {
     return String(dias).padStart(4, '0')
 }
 
-const modulo10 = (numero) => {
-    let soma = 0, peso = 2
-    for (let i = numero.length - 1; i >= 0; i--) {
-        let termo = parseInt(numero.charAt(i)) * peso
-        if (termo > 9) termo = Math.floor(termo / 10) + (termo % 10)
-        soma += termo
-        peso = peso === 2 ? 1 : 2
-    }
-    const resto = soma % 10
-    return resto === 0 ? '0' : String(10 - resto)
-}
-
 const modulo11Barcode = (numero) => {
     const pesos = [2, 3, 4, 5, 6, 7, 8, 9]
     let soma = 0, pesoIndex = 0
@@ -758,26 +739,6 @@ export const generateBarcodeFromBoleto = (boleto, contaData) => {
     return barcode
 }
 
-// Gera linha digitavel formatada (47 digitos)
-const formatLinhaDigitavel = (barcode) => {
-    const field1Raw = barcode.substring(0, 4) + barcode.substring(19, 24)
-    const dv1 = modulo10(field1Raw)
-    const field1 = `${field1Raw.substring(0, 5)}.${field1Raw.substring(5)}${dv1}`
-
-    const field2Raw = barcode.substring(24, 34)
-    const dv2 = modulo10(field2Raw)
-    const field2 = `${field2Raw.substring(0, 5)}.${field2Raw.substring(5)}${dv2}`
-
-    const field3Raw = barcode.substring(34, 44)
-    const dv3 = modulo10(field3Raw)
-    const field3 = `${field3Raw.substring(0, 5)}.${field3Raw.substring(5)}${dv3}`
-
-    const field4 = barcode.charAt(4)
-    const field5 = barcode.substring(5, 19) // fator(4) + valor(10) = 14 digitos
-
-    return `${field1} ${field2} ${field3} ${field4} ${field5}`
-}
-
 // Comprime imagem para reduzir tamanho do PDF
 const compressImageForPDF = (imageData, maxWidth = 400, quality = 0.7) => {
     return new Promise((resolve) => {
@@ -799,16 +760,6 @@ const compressImageForPDF = (imageData, maxWidth = 400, quality = 0.7) => {
             img.src = imageData
         } catch { resolve(imageData) }
     })
-}
-
-// Monta string de endereco do sacado a partir de campos de capt_boletos
-const montarEnderecoSacado = (boleto) => {
-    const partes = []
-    if (boleto.sacado_endereco) partes.push(boleto.sacado_endereco)
-    if (boleto.sacado_bairro) partes.push(boleto.sacado_bairro)
-    const cidUf = [boleto.sacado_cidade, boleto.sacado_uf].filter(Boolean).join(' / ')
-    if (cidUf) partes.push(cidUf)
-    return partes.join(', ')
 }
 
 // ============================================================
@@ -1001,212 +952,16 @@ export const renderFatura = async (doc, boleto, contaData, boletoStartY) => {
 }
 
 // ============================================================
-// PDF - Renderiza ficha de compensacao (parte inferior)
+// PDF - Renderiza ficha de compensacao (parte inferior) — padrão Banco do Brasil
 // ============================================================
+// O boleto só é impresso depois de registrado no BB (Ações → Registrar): linha
+// digitável, código de barras, Nosso Número e Pix vêm do registro (capt_boletos_bb).
+// boleto._bb pode trazer o registro já carregado (geração em lote).
 export const renderFichaCompensacao = async (doc, boleto, contaData, startY) => {
-    const M = 10, CW = 190
-    const ROW_H = 6.5, INST_H = ROW_H * 3  // 3 sub-linhas direita, mesma altura das demais
-
-    const benef = extrairDadosBeneficiario(contaData)
-    const nomeCorrentista = benef.nome
-    const cicCorrentista  = benef.cpfCnpj
-    const contaCorrente   = benef.conta
-    const logoUrl         = benef.logoUrl
-
-    const sacadoNome = boleto.sacado_nome || ''
-    const sacadoCic  = boleto.sacado_cic  || ''
-    const sacadoEnd  = montarEnderecoSacado(boleto)
-    const sacadoCep  = boleto.sacado_cep  || ''
-    const vencimento = boleto.data_vencimento
-    const emissao    = boleto.data_emissao
-    const valor      = boleto.valor
-    const nossoNum   = boleto.nosso_numero || ''
-    const numDoc     = boleto.numero_documento || ''
-    const descricao  = boleto.descricao || ''
-
-    const barcodeStr     = generateBarcodeFromBoleto(boleto, contaData)
-    const linhaDigitavel = formatLinhaDigitavel(barcodeStr)
-
-    const valorNum = typeof valor === 'number'
-        ? valor
-        : parseFloat(String(valor).replace(/\./g, '').replace(',', '.')) || 0
-    const moraStr = (valorNum * 0.002).toFixed(2).replace('.', ',')
-
-    let bY = startY
-
-    // --- Cabecalho: logo ContaCapt DIGITAL | 274 | linha digitavel ---
-    // Tenta carregar logomarca do Supabase; fallback em texto se falhar
-    try {
-        const logoData = await compressImageForPDF(CONTACAPT_LOGO_URL, 400, 0.95)
-        // Imagem: fundo branco, alinhada a direita dentro dos 40mm (x=M, w=40, h=8)
-        doc.addImage(logoData, 'JPEG', M, bY, 40, 8)
-    } catch (_e) {
-        // Fallback: texto preto, alinhado a direita
-        doc.setTextColor(0, 0, 0)
-        doc.setFont('helvetica', 'bold')
-        doc.setFontSize(10.5)
-        doc.text('ContaCapt', M + 40, bY + 4.5, { align: 'right' })
-        doc.setFont('helvetica', 'normal')
-        doc.setFontSize(6)
-        doc.text('by BMP', M + 40, bY + 7.5, { align: 'right' })
-    }
-    doc.line(M + 42, bY, M + 42, bY + 8)
-    doc.setFontSize(14); doc.setFont('helvetica', 'bold')
-    doc.text('274', M + 45, bY + 6)
-    doc.line(M + 60, bY, M + 60, bY + 8)
-    doc.setFontSize(10)
-    doc.text(linhaDigitavel, M + CW, bY + 6, { align: 'right' })
-    doc.line(M, bY + 9, M + CW, bY + 9)
-
-    let lY = bY + 9
-    const rightX = M + CW - 45
-    const rightW = 45
-    const leftW  = CW - 45
-    const colW   = leftW / 5
-
-    // Linha 1: Local de Pagamento / Vencimento
-    const vLineH = (ROW_H * 4) + INST_H + 16
-    doc.line(rightX, lY, rightX, lY + vLineH)
-
-    doc.setFontSize(6); doc.setFont('helvetica', 'normal')
-    doc.text('Local de Pagamento', M + 1, lY + 2.5)
-    doc.setFontSize(8)
-    doc.text('PAGÁVEL EM QUALQUER BANCO ATÉ O VENCIMENTO', M + 1, lY + 5.5)
-    doc.setFontSize(6)
-    doc.text('Vencimento', rightX + 1, lY + 2.5)
-    doc.setFontSize(8); doc.setFont('helvetica', 'bold')
-    doc.text(formatDate(vencimento), rightX + rightW - 1, lY + 5.5, { align: 'right' })
-    doc.setFont('helvetica', 'normal')
-    doc.line(M, lY + ROW_H, M + CW, lY + ROW_H); lY += ROW_H
-
-    // Linha 2: Beneficiario / Agencia-Codigo
-    doc.setFontSize(6)
-    doc.text('Beneficiário', M + 1, lY + 2.5)
-    doc.setFontSize(8)
-    const benefText = cicCorrentista
-        ? `${nomeCorrentista} - ${cicCorrentista}`
-        : nomeCorrentista
-    doc.text(benefText, M + 1, lY + 5.5)
-    doc.setFontSize(6)
-    doc.text('Agência/Código Beneficiário', rightX + 1, lY + 2.5)
-    doc.setFontSize(8)
-    doc.text(`0001 / ${contaCorrente}`, rightX + rightW - 1, lY + 5.5, { align: 'right' })
-    doc.line(M, lY + ROW_H, M + CW, lY + ROW_H); lY += ROW_H
-
-    // Linha 3: Datas / Nosso Numero
-    doc.setFontSize(6)
-    doc.text('Data Documento',     M + 1,           lY + 2.5)
-    doc.text('Nº do Documento',    M + colW + 1,    lY + 2.5)
-    doc.text('Espécie Doc.',       M + colW * 2 + 1, lY + 2.5)
-    doc.text('Aceite',             M + colW * 3 + 1, lY + 2.5)
-    doc.text('Data Processamento', M + colW * 4 + 1, lY + 2.5)
-    doc.setFontSize(8)
-    doc.text(formatDate(emissao),       M + 1,           lY + 5.5)
-    doc.text(String(numDoc),            M + colW + 1,    lY + 5.5)
-    doc.text('DM',                      M + colW * 2 + 1, lY + 5.5)
-    doc.text('N',                       M + colW * 3 + 1, lY + 5.5)
-    doc.text(formatDate(new Date()),    M + colW * 4 + 1, lY + 5.5)
-    doc.setFontSize(6)
-    doc.text('Nosso Número', rightX + 1, lY + 2.5)
-    doc.setFontSize(8)
-    doc.text(String(nossoNum), rightX + rightW - 1, lY + 5.5, { align: 'right' })
-    doc.line(M, lY + ROW_H, M + CW, lY + ROW_H); lY += ROW_H
-
-    // Linha 4: Carteira / Especie / Valor
-    doc.setFontSize(6)
-    doc.text('Carteira', M + colW + 1,    lY + 2.5)
-    doc.text('Espécie',  M + colW * 2 + 1, lY + 2.5)
-    doc.setFontSize(8)
-    doc.text('09', M + colW + 1,    lY + 5.5)
-    doc.text('R$', M + colW * 2 + 1, lY + 5.5)
-    doc.setFontSize(6)
-    doc.text('(=) Valor do Documento', rightX + 1, lY + 2.5)
-    doc.setFontSize(8); doc.setFont('helvetica', 'bold')
-    doc.text(formatMoeda(valor), rightX + rightW - 1, lY + 5.5, { align: 'right' })
-    doc.setFont('helvetica', 'normal')
-    doc.line(M, lY + ROW_H, M + CW, lY + ROW_H); lY += ROW_H
-
-    // Instrucoes / colunas de valores
-    doc.setFontSize(6)
-    doc.text('Instruções (Texto de responsabilidade do beneficiário)', M + 1, lY + 2.5)
-    doc.setFontSize(7)
-    doc.text(`APÓS VENCIMENTO COBRAR MORA DE R$ ${moraStr} POR DIA`, M + 1, lY + 6)
-    if (descricao) {
-        const msgClean = String(descricao).replace(/[\r\n]+/g, ' ').trim()
-        doc.text(msgClean, M + 1, lY + 9.5, { maxWidth: leftW - 2 })
-    }
-    doc.line(rightX, lY + ROW_H,       M + CW, lY + ROW_H)
-    doc.setFontSize(6)
-    doc.text('(-) Desconto / Abatimento', rightX + 1, lY + 2.5)
-    doc.line(rightX, lY + ROW_H * 2,   M + CW, lY + ROW_H * 2)
-    doc.text('(-) Outras deduções',       rightX + 1, lY + ROW_H + 2.5)
-    doc.text('(+) Mora / Multa',          rightX + 1, lY + ROW_H * 2 + 2.5)
-    doc.line(M, lY + INST_H, M + CW, lY + INST_H); lY += INST_H
-
-    // Pagador
-    const pagadorAvailW = rightX - M - 3   // largura disponivel no lado esquerdo
-    doc.setFontSize(6)
-    doc.text('Pagador', M + 1, lY + 2.5)
-    doc.text('(+) Outros acréscimos', rightX + 1, lY + 2.5)
-    doc.line(rightX, lY + ROW_H,     M + CW, lY + ROW_H)
-    doc.text('(=) Valor Cobrado',     rightX + 1, lY + ROW_H + 2.5)
-
-    let pY = lY + 6
-    doc.setFontSize(8); doc.setFont('helvetica', 'bold')
-    if (sacadoNome) { doc.text(sacadoNome.toUpperCase(), M + 1, pY, { maxWidth: pagadorAvailW }); pY += 4 }
-    doc.setFont('helvetica', 'normal')
-    if (sacadoCic)  { doc.text(`CPF/CNPJ: ${sacadoCic}`, M + 1, pY); pY += 4 }
-
-    // Endereco + bairro na mesma linha
-    const sacEndBairro = [boleto.sacado_endereco, boleto.sacado_bairro].filter(Boolean).join(', ')
-    if (sacEndBairro) { doc.text(sacEndBairro.toUpperCase(), M + 1, pY, { maxWidth: pagadorAvailW }); pY += 4 }
-
-    // Cidade - UF + CEP na linha seguinte
-    const sacCidade = boleto.sacado_cidade || ''
-    const sacUf     = boleto.sacado_uf     || ''
-    const cidUfCep  = [
-        sacCidade && sacUf ? `${sacCidade} - ${sacUf}` : (sacCidade || sacUf),
-        sacadoCep ? `CEP: ${sacadoCep}` : ''
-    ].filter(Boolean).join('   ')
-    if (cidUfCep) { doc.text(cidUfCep.toUpperCase(), M + 1, pY, { maxWidth: pagadorAvailW }); pY += 4 }
-
-    lY = Math.max(lY + 20, pY + 2)
-
-    doc.line(M, lY, M + CW, lY)
-    doc.setFontSize(6)
-    doc.text('Sacador/Avalista', M + 1, lY + 2.5)
-
-    // Dados do avalista (quando presentes)
-    const avalistaNome = boleto.avalista_nome || ''
-    const avalistaCic  = boleto.avalista_cic  || ''
-    if (avalistaNome || avalistaCic) {
-        let aY = lY + 6
-        doc.setFontSize(8); doc.setFont('helvetica', 'bold')
-        if (avalistaNome) { doc.text(avalistaNome, M + 1, aY, { maxWidth: pagadorAvailW }); aY += 4 }
-        doc.setFont('helvetica', 'normal')
-        if (avalistaCic)  { doc.text(`CPF/CNPJ: ${avalistaCic}`, M + 1, aY); aY += 4 }
-        lY = aY
-    } else {
-        lY += 7
-    }
-
-    // Codigo de barras
-    try {
-        const canvas = document.createElement('canvas')
-        const scale = 1.5
-        canvas.width  = 1200 * scale
-        canvas.height = 150 * scale
-        const ctx = canvas.getContext('2d')
-        if (ctx) ctx.scale(scale, scale)
-        JsBarcode(canvas, barcodeStr, {
-            format: 'ITF', displayValue: false,
-            width: 3, height: 120, margin: 10,
-            fontSize: 0, background: '#ffffff', lineColor: '#000000',
-        })
-        doc.addImage(canvas.toDataURL('image/png', 0.85), 'PNG', M + 5, lY, CW - 10, 15)
-    } catch (e) {
-        console.error('[PDF] Erro ao gerar barcode:', e)
-    }
+    let reg = boleto?._bb
+    if (reg === undefined) reg = (await getRegistrosBB([boleto?.id])).get(String(boleto?.id))
+    if (!reg) throw new BoletoNaoRegistradoBBError(boleto)
+    await renderFichaCompensacaoBB(doc, boleto, reg, startY)
 }
 
 // ============================================================
@@ -1221,6 +976,11 @@ const BOLETO_START_Y = 183 // Posicao Y da ficha de compensacao (mm); A4=297mm, 
 
 export const generateSingleBoletoPDF = async (boleto, contaData) => {
     try {
+        // Só gera PDF de boleto registrado no Banco do Brasil (confere antes de desenhar)
+        if (boleto?._bb === undefined) {
+            boleto = { ...boleto, _bb: (await getRegistrosBB([boleto?.id])).get(String(boleto?.id)) || null }
+        }
+        if (!boleto._bb) throw new BoletoNaoRegistradoBBError(boleto)
         const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
         await renderFatura(doc, boleto, contaData, BOLETO_START_Y)
         await renderFichaCompensacao(doc, boleto, contaData, BOLETO_START_Y)
@@ -1231,14 +991,22 @@ export const generateSingleBoletoPDF = async (boleto, contaData) => {
     }
 }
 
+// Retorna [{ blob, filename }]; os boletos ainda não registrados no BB ficam de fora
+// e são listados em blobs.semRegistroBB (e os que falharam em blobs.comErro).
 export const generateMultipleBoletoPDFs = async (boletos, contaData) => {
     const blobs = []
+    blobs.semRegistroBB = []
+    blobs.comErro = []
+    const registros = await getRegistrosBB(boletos.map(b => b?.id))
     for (const boleto of boletos) {
+        const reg = registros.get(String(boleto?.id))
+        if (!reg) { blobs.semRegistroBB.push(boleto); continue }
         try {
-            const blob = await generateSingleBoletoPDF(boleto, contaData)
+            const blob = await generateSingleBoletoPDF({ ...boleto, _bb: reg }, contaData)
             blobs.push({ blob, filename: `boleto_${boleto.num_titulo || boleto.numero_documento || boleto.id || 'doc'}.pdf` })
         } catch (error) {
             console.error('[PDF] Erro ao gerar PDF para boleto:', boleto.numero_documento, error)
+            blobs.comErro.push({ boleto, erro: error.message })
         }
     }
     return blobs

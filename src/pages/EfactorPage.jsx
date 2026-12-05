@@ -273,9 +273,16 @@ export default function EfactorPage() {
       console.log('[Ações] Gerando ZIP para', boletosParaZip.length, 'boletos selecionados')
 
       const pdfList = await generateMultipleBoletoPDFs(boletosParaZip)
+      const semReg = pdfList.semRegistroBB?.length
+        ? `\n\n${pdfList.semRegistroBB.length} boleto(s) ainda não registrado(s) no Banco do Brasil ficaram de fora.`
+        : ''
+      if (pdfList.length === 0) {
+        alert('Nenhum PDF gerado.' + semReg)
+        return
+      }
       await createAndDownloadZip(pdfList, 'boletos.zip')
 
-      alert(`ZIP com ${pdfList.length} boleto(s) gerado com sucesso!`)
+      alert(`ZIP com ${pdfList.length} boleto(s) gerado com sucesso!` + semReg)
       setSelectedRows(new Set())
     } catch (error) {
       console.error('[Ações] Erro ao gerar ZIP:', error)

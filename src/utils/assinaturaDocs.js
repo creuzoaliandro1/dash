@@ -49,6 +49,8 @@ export async function buildDuplicatasBoletosBlob(boletos, contaData) {
       await renderFichaCompensacao(doc2, boleto, contaData, BOLETO_START_Y)
       partes.push(doc2.output('blob'))
     } catch (e) {
+      // Boleto (padrão BB) só sai registrado no Banco do Brasil: não envia sem ele.
+      if (e?.name === 'BoletoNaoRegistradoBBError') throw e
       console.error('[assinaturaDocs] Erro na pág 2 (Fatura+Boleto) do boleto', boleto?.id, e)
     }
   }
