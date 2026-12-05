@@ -40,6 +40,23 @@ export const getRegistrosBB = async (boletoIds) => {
   return mapa
 }
 
+// Registros BB de títulos da OPEITE, por NUM_LANCAMENTO -> Map(lancamento -> registro).
+export const getRegistrosBBPorLancamento = async (lancamentos) => {
+  const lancs = [...new Set((lancamentos || []).map(Number).filter(n => Number.isFinite(n) && n > 0))]
+  const mapa = new Map()
+  for (let i = 0; i < lancs.length; i += 200) {
+    const { data, error } = await supabase
+      .from('capt_boletos_bb')
+      .select('boleto_id, num_lancamento, ambiente, numero_carteira, numero_variacao, numero_titulo_cliente, linha_digitavel, codigo_barras, qrcode_emv, beneficiario, requisicao, registrado_em')
+      .eq('status', 'registrado')
+      .in('num_lancamento', lancs.slice(i, i + 200))
+      .order('registrado_em', { ascending: false })
+    if (error) throw new Error('Erro ao buscar registro no Banco do Brasil: ' + error.message)
+    for (const r of data || []) if (!mapa.has(String(r.num_lancamento))) mapa.set(String(r.num_lancamento), r)
+  }
+  return mapa
+}
+
 // ---------------------------------------------------------------- formatação
 const dig = (v) => String(v ?? '').replace(/\D/g, '')
 

@@ -1,5 +1,5 @@
 // Monta a requisição de registro do BB (POST /cobrancas/v2/boletos) a partir de
-// uma linha de capt_boletos. Sem dependências: pode ser testado com Node/Deno.
+// um título (capt_boletos, ou OPEITE já convertido para os mesmos campos). Sem dependências: pode ser testado com Node/Deno.
 // Ref: OpenAPI "Cobranças API" v2 do Banco do Brasil (RequisicaoRegistroBoletos).
 
 export type Convenio = {
@@ -41,9 +41,15 @@ const num = (v: unknown) => {
   return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0
 }
 
-// Nosso Número BB: '000' + convênio (7) + sequencial (10) = 20 dígitos.
-export const numeroTituloCliente = (convenio: number, sequencial: number) =>
-  "000" + String(convenio).padStart(7, "0") + String(sequencial).padStart(10, "0")
+// Nosso Número BB (17 dígitos) = convênio (7) + COD_CEDENTE (4) + sequencial do
+// cedente (6, CEDENTE.NN_CEFSR11 no Firebird). Ex.: 3687748 0438 000082.
+// Na API vai com '000' na frente (20 dígitos).
+export const numeroTituloCliente = (convenio: number, codCedente: number, sequencial: number) => {
+  const ced = String(codCedente), seq = String(sequencial)
+  if (ced.length > 4) throw new Error(`COD_CEDENTE ${ced} não cabe em 4 dígitos do Nosso Número`)
+  if (seq.length > 6) throw new Error(`Sequencial ${seq} do cedente ${ced} passou de 6 dígitos`)
+  return "000" + String(convenio).padStart(7, "0") + ced.padStart(4, "0") + seq.padStart(6, "0")
+}
 
 // Devolve a lista de problemas que impedem o registro (vazia = ok).
 export const validarBoleto = (b: BoletoCapt): string[] => {
@@ -56,7 +62,7 @@ export const validarBoleto = (b: BoletoCapt): string[] => {
   return erros
 }
 
-export const montarRequisicao = (b: BoletoCapt, conv: Convenio, sequencial: number) => {
+export const montarRequisicao = (b: BoletoCapt, conv: Convenio, nossoNumero: string) => {
   const cic = digitos(b.sacado_cic)
   const venc = String(b.data_vencimento).slice(0, 10)
   const hoje = new Date().toISOString().slice(0, 10)
@@ -85,7 +91,7 @@ export const montarRequisicao = (b: BoletoCapt, conv: Convenio, sequencial: numb
     codigoTipoTitulo: Number(b.especie_titulo) || 2, // 2 = duplicata mercantil
     indicadorPermissaoRecebimentoParcial: "N",
     numeroTituloBeneficiario: textoBB(b.numero_documento, 15),
-    numeroTituloCliente: numeroTituloCliente(conv.numeroConvenio, sequencial),
+    numeroTituloCliente: nossoNumero,
     jurosMora: juros > 0 ? { tipo: 1, valor: juros } : { tipo: 0 },
     multa: multa > 0 ? { tipo: 1, data: dataBB(diaSeguinte(venc)), valor: multa } : { tipo: 0 },
     desconto: desconto > 0 && b.desconto_data

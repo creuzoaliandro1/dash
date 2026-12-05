@@ -1,5 +1,5 @@
 import { jsPDF } from 'jspdf'
-import { getRegistrosBB, renderFichaCompensacaoBB, BoletoNaoRegistradoBBError } from './boletoBB'
+import { getRegistrosBB, getRegistrosBBPorLancamento, renderFichaCompensacaoBB, BoletoNaoRegistradoBBError } from './boletoBB'
 
 // Formatador de moeda
 const formatMoeda = (value) => {
@@ -957,9 +957,18 @@ export const renderFatura = async (doc, boleto, contaData, boletoStartY) => {
 // O boleto só é impresso depois de registrado no BB (Ações → Registrar): linha
 // digitável, código de barras, Nosso Número e Pix vêm do registro (capt_boletos_bb).
 // boleto._bb pode trazer o registro já carregado (geração em lote).
+// Registro BB do título: já carregado na linha (Importados), pelo id de capt_boletos
+// ou, para título só da OPEITE, pelo NUM_LANCAMENTO.
+const buscarRegistroBB = async (boleto) => {
+    if (boleto?._registroBB) return boleto._registroBB
+    const porId = (await getRegistrosBB([boleto?.id])).get(String(boleto?.id))
+    if (porId || boleto?.num_lancamento == null) return porId || null
+    return (await getRegistrosBBPorLancamento([boleto.num_lancamento])).get(String(boleto.num_lancamento)) || null
+}
+
 export const renderFichaCompensacao = async (doc, boleto, contaData, startY) => {
     let reg = boleto?._bb
-    if (reg === undefined) reg = (await getRegistrosBB([boleto?.id])).get(String(boleto?.id))
+    if (reg === undefined) reg = await buscarRegistroBB(boleto)
     if (!reg) throw new BoletoNaoRegistradoBBError(boleto)
     await renderFichaCompensacaoBB(doc, boleto, reg, startY)
 }
@@ -978,7 +987,7 @@ export const generateSingleBoletoPDF = async (boleto, contaData) => {
     try {
         // Só gera PDF de boleto registrado no Banco do Brasil (confere antes de desenhar)
         if (boleto?._bb === undefined) {
-            boleto = { ...boleto, _bb: (await getRegistrosBB([boleto?.id])).get(String(boleto?.id)) || null }
+            boleto = { ...boleto, _bb: await buscarRegistroBB(boleto) }
         }
         if (!boleto._bb) throw new BoletoNaoRegistradoBBError(boleto)
         const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
@@ -998,8 +1007,10 @@ export const generateMultipleBoletoPDFs = async (boletos, contaData) => {
     blobs.semRegistroBB = []
     blobs.comErro = []
     const registros = await getRegistrosBB(boletos.map(b => b?.id))
+    const porLanc = await getRegistrosBBPorLancamento(boletos.filter(b => !registros.has(String(b?.id))).map(b => b?.num_lancamento))
     for (const boleto of boletos) {
-        const reg = registros.get(String(boleto?.id))
+        const reg = boleto?._registroBB || registros.get(String(boleto?.id))
+            || (boleto?.num_lancamento != null ? porLanc.get(String(boleto.num_lancamento)) : undefined)
         if (!reg) { blobs.semRegistroBB.push(boleto); continue }
         try {
             const blob = await generateSingleBoletoPDF({ ...boleto, _bb: reg }, contaData)

@@ -17,13 +17,17 @@
 // Tabela: database/capt_boletos_bb.sql (rodar antes do deploy)
 // Deploy: supabase functions deploy bb-registrar-boleto   (verify_jwt ligado)
 //
-// Entrada:  POST { boletoIds: string[] }   (ids de capt_boletos, até 50 por chamada)
+// Entrada:  POST { boletoIds: string[] }   (uuid de capt_boletos ou "ope_<NUM_LANCAMENTO>"
+//           para título só na OPEITE; até 50 por chamada)
+//
+// Nosso Número: convênio (7) + COD_CEDENTE (4) + CEDENTE.NN_CEFSR11 (6), com o
+// sequencial incrementado no Firebird a cada boleto (secrets FIREBIRD_API_KEY/URL).
 // Saída:    { ok, ambiente, resultados: [{ boletoId, ok, jaRegistrado?, nossoNumero?,
 //             linhaDigitavel?, erro? }] }  ou  { ok: false, error }
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
-import { montarRequisicao, validarBoleto, type Convenio } from "./payload.ts"
+import { montarRequisicao, numeroTituloCliente, validarBoleto, type Convenio } from "./payload.ts"
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -98,6 +102,58 @@ async function obterToken(oauthUrl: string): Promise<string> {
   return tokenCache.token
 }
 
+// ------------------------------------------------------------- Firebird (API ContaCapt)
+// Mesma API usada pela firebird-proxy (secrets FIREBIRD_API_KEY / FIREBIRD_API_URL).
+// deno-lint-ignore no-explicit-any
+async function firebird(method: string, table: string, id: string, body?: unknown): Promise<any> {
+  const key = Deno.env.get("FIREBIRD_API_KEY")
+  if (!key) throw new Error("FIREBIRD_API_KEY não configurada: sem ela não há como gerar o Nosso Número")
+  const base = (Deno.env.get("FIREBIRD_API_URL") ?? "https://dash.contacapt.com.br/api/firebird").replace(/\/+$/, "")
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 32000)
+  try {
+    const res = await fetch(`${base}/${encodeURIComponent(table)}/${encodeURIComponent(id)}`, {
+      method,
+      headers: { "X-API-Key": key, ...(body != null ? { "Content-Type": "application/json" } : {}) },
+      body: body != null ? JSON.stringify(body) : undefined,
+      signal: ctrl.signal,
+    })
+    const text = await res.text()
+    let data: unknown = null
+    try { data = text ? JSON.parse(text) : null } catch { data = text }
+    if (!res.ok) {
+      // deno-lint-ignore no-explicit-any
+      const d = data as any
+      throw new Error(`Firebird ${method} ${table}/${id} (HTTP ${res.status}): ${d?.error ?? d?.message ?? (res.status >= 500 ? "Firebird fora do ar" : "erro")}`)
+    }
+    return data
+  } catch (e) {
+    if ((e as Error).name === "AbortError") throw new Error("Timeout ao contatar o Firebird")
+    throw e
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+// Próximo sequencial do Nosso Número do cedente: lê CEDENTE.NN_CEFSR11 no Firebird,
+// soma 1 e grava de volta ANTES de usar (o número fica consumido mesmo se o BB recusar,
+// nunca é reaproveitado). Confere a gravação relendo o registro.
+async function proximoSequencialCedente(codCedente: number): Promise<number> {
+  const id = String(codCedente)
+  // deno-lint-ignore no-explicit-any
+  const ler = async () => { const d: any = await firebird("GET", "CEDENTE", id); return d?.row ?? d }
+  const cedente = await ler()
+  if (!cedente || cedente.NN_CEFSR11 === undefined) throw new Error(`CEDENTE ${id} sem o campo NN_CEFSR11 no Firebird`)
+  const atual = parseInt(String(cedente.NN_CEFSR11 ?? 0), 10) || 0
+  const proximo = atual + 1
+  await firebird("PUT", "CEDENTE", id, { NN_CEFSR11: proximo })
+  const conferido = await ler()
+  if ((parseInt(String(conferido?.NN_CEFSR11 ?? 0), 10) || 0) < proximo) {
+    throw new Error(`Firebird não gravou CEDENTE.NN_CEFSR11 = ${proximo} (cedente ${id})`)
+  }
+  return proximo
+}
+
 // deno-lint-ignore no-explicit-any
 const mensagemErroBB = (data: any, status: number) => {
   const erros = data?.erros || data?.errors
@@ -151,46 +207,126 @@ serve(async (req) => {
     if (!ids.length) return json({ ok: false, error: "Informe boletoIds" }, 400)
     if (ids.length > MAX_POR_CHAMADA) return json({ ok: false, error: `Máximo de ${MAX_POR_CHAMADA} boletos por chamada` }, 400)
 
-    // Lê os boletos com o token do usuário (respeita a RLS de capt_boletos).
-    const dbUser = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_ANON_KEY")!, {
-      global: { headers: { Authorization: `Bearer ${jwt}` } },
-      auth: { persistSession: false, autoRefreshToken: false },
-    })
-    const { data: boletos, error: errBol } = await dbUser.from("capt_boletos").select("*").in("id", ids)
-    if (errBol) throw new Error("capt_boletos: " + errBol.message)
-    const porId = new Map((boletos ?? []).map((b) => [String(b.id), b]))
+    // Dois tipos de id: uuid de capt_boletos, ou "ope_<NUM_LANCAMENTO>" para título
+    // que está só na OPEITE (sem capt_boletos).
+    const lancDeId = (id: string) => { const m = id.match(/^ope_(\d+)$/); return m ? Number(m[1]) : null }
+    const idsCapt = ids.filter((id) => lancDeId(id) == null)
+    const lancsOpe = ids.map(lancDeId).filter((n): n is number => n != null)
 
-    const { data: jaReg } = await db
-      .from("capt_boletos_bb")
-      .select("boleto_id, numero_titulo_cliente, linha_digitavel")
-      .eq("ambiente", ambiente).eq("status", "registrado").in("boleto_id", ids)
-    const registrados = new Map((jaReg ?? []).map((r) => [String(r.boleto_id), r]))
+    // Título normalizado (campos de capt_boletos) + cedente + lançamento.
+    // deno-lint-ignore no-explicit-any
+    type Titulo = { dados: Record<string, any>; codCedente: number | null; numLancamento: number | null; boletoId: string | null }
+    const titulos = new Map<string, Titulo>()
+
+    if (idsCapt.length) {
+      // Lê os boletos com o token do usuário (respeita a RLS de capt_boletos).
+      const dbUser = createClient(SUPABASE_URL, Deno.env.get("SUPABASE_ANON_KEY")!, {
+        global: { headers: { Authorization: `Bearer ${jwt}` } },
+        auth: { persistSession: false, autoRefreshToken: false },
+      })
+      const { data: boletos, error: errBol } = await dbUser.from("capt_boletos").select("*").in("id", idsCapt)
+      if (errBol) throw new Error("capt_boletos: " + errBol.message)
+      const contaIds = [...new Set((boletos ?? []).map((b) => b.conta_id).filter((v) => v != null))]
+      const { data: contasCed } = contaIds.length
+        ? await db.from("CONTAS").select("id, cod_cedente").in("id", contaIds)
+        : { data: [] }
+      const cedPorConta = new Map((contasCed ?? []).map((c) => [String(c.id), c.cod_cedente]))
+      for (const b of boletos ?? []) {
+        const ced = cedPorConta.get(String(b.conta_id))
+        titulos.set(String(b.id), {
+          dados: b,
+          codCedente: ced != null ? Number(ced) : null,
+          numLancamento: b.num_lancamento != null ? Number(b.num_lancamento) : null,
+          boletoId: String(b.id),
+        })
+      }
+    }
+
+    if (lancsOpe.length) {
+      const { data: opes, error: errOpe } = await db.from("OPEITE").select("*").in("NUM_LANCAMENTO", lancsOpe)
+      if (errOpe) throw new Error("OPEITE: " + errOpe.message)
+      const codSacados = [...new Set((opes ?? []).map((o) => o.COD_SACADO).filter((v) => v != null))]
+      const { data: sacados } = codSacados.length
+        ? await db.from("SACADO").select("*").in("COD_SACADO", codSacados)
+        : { data: [] }
+      const sacPorCod = new Map((sacados ?? []).map((s) => [String(s.COD_SACADO), s]))
+      for (const o of opes ?? []) {
+        const s = sacPorCod.get(String(o.COD_SACADO)) || {}
+        titulos.set(`ope_${o.NUM_LANCAMENTO}`, {
+          dados: {
+            valor: o.VR_FACE,
+            data_vencimento: o.DT_VENCI_NOVO || o.DT_VENCI,
+            data_emissao: o.DT_LANCA,
+            numero_documento: o.NUM_TITULO || String(o.NUM_LANCAMENTO),
+            sacado_cic: s.CIC,
+            sacado_nome: s.NOME_CORRENTISTA,
+            sacado_endereco: s.ENDERECO,
+            sacado_bairro: s.BAIRRO,
+            sacado_cidade: s.CIDADE,
+            sacado_uf: s.UF,
+            sacado_cep: s.CEP,
+            avalista_cic: o.CIC_AVALISTA,
+            avalista_nome: o.NOME_AVALISTA,
+          },
+          codCedente: o.COD_CEDENTE != null ? Number(o.COD_CEDENTE) : null,
+          numLancamento: Number(o.NUM_LANCAMENTO),
+          boletoId: null,
+        })
+      }
+    }
+
+    // Já registrados neste ambiente (pelo boleto ou pelo lançamento da OPEITE).
+    const { data: jaRegBol } = idsCapt.length
+      ? await db.from("capt_boletos_bb").select("boleto_id, num_lancamento, numero_titulo_cliente, linha_digitavel")
+        .eq("ambiente", ambiente).eq("status", "registrado").in("boleto_id", idsCapt)
+      : { data: [] }
+    const lancsTodos = [...new Set([...titulos.values()].map((t) => t.numLancamento).filter((n): n is number => n != null))]
+    const { data: jaRegLanc } = lancsTodos.length
+      ? await db.from("capt_boletos_bb").select("boleto_id, num_lancamento, numero_titulo_cliente, linha_digitavel")
+        .eq("ambiente", ambiente).eq("status", "registrado").in("num_lancamento", lancsTodos)
+      : { data: [] }
+    const regPorBoleto = new Map((jaRegBol ?? []).map((r) => [String(r.boleto_id), r]))
+    const regPorLanc = new Map((jaRegLanc ?? []).map((r) => [String(r.num_lancamento), r]))
 
     const token = await obterToken(urls.oauth)
     const resultados = []
 
     for (const id of ids) {
-      const b = porId.get(id)
-      if (!b) { resultados.push({ boletoId: id, ok: false, erro: "Boleto não encontrado" }); continue }
+      const t = titulos.get(id)
+      if (!t) { resultados.push({ boletoId: id, ok: false, erro: "Título não encontrado em capt_boletos nem na OPEITE" }); continue }
 
-      const ja = registrados.get(id)
+      const ja = (t.boletoId && regPorBoleto.get(t.boletoId)) || (t.numLancamento != null && regPorLanc.get(String(t.numLancamento)))
       if (ja) {
         resultados.push({ boletoId: id, ok: true, jaRegistrado: true, nossoNumero: ja.numero_titulo_cliente, linhaDigitavel: ja.linha_digitavel })
         continue
       }
 
-      const problemas = validarBoleto(b)
+      const problemas = validarBoleto(t.dados)
+      if (t.codCedente == null) problemas.push("sem COD_CEDENTE (conta do boleto sem cedente)")
       if (problemas.length) { resultados.push({ boletoId: id, ok: false, erro: problemas.join("; ") }); continue }
 
-      // Reserva o sequencial do Nosso Número (id da linha).
+      // Nosso Número: sequencial do cedente no Firebird (CEDENTE.NN_CEFSR11), incrementado lá.
+      let nossoNumero: string, sequencial: number
+      try {
+        sequencial = await proximoSequencialCedente(t.codCedente!)
+        nossoNumero = numeroTituloCliente(conv.numeroConvenio, t.codCedente!, sequencial)
+      } catch (e) {
+        const erro = (e as Error).message
+        console.error("[bb-registrar-boleto] Nosso Número", id, erro)
+        resultados.push({ boletoId: id, ok: false, erro: "Nosso Número: " + erro })
+        continue
+      }
+
       const { data: linha, error: errIns } = await db.from("capt_boletos_bb").insert({
-        boleto_id: id, ambiente, numero_convenio: conv.numeroConvenio,
+        boleto_id: t.boletoId, num_lancamento: t.numLancamento, cod_cedente: t.codCedente,
+        sequencial_cedente: sequencial, numero_titulo_cliente: nossoNumero,
+        ambiente, numero_convenio: conv.numeroConvenio,
         numero_carteira: conv.numeroCarteira, numero_variacao: conv.numeroVariacaoCarteira,
         registrado_por: userId,
       }).select("id").single()
       if (errIns || !linha) { resultados.push({ boletoId: id, ok: false, erro: "capt_boletos_bb: " + (errIns?.message || "falha") }); continue }
 
-      const requisicao = montarRequisicao(b, conv, linha.id)
+      const requisicao = montarRequisicao(t.dados, conv, nossoNumero)
       try {
         const res = await fetchBB(`${urls.api}/boletos?gw-dev-app-key=${encodeURIComponent(appKey)}`, {
           method: "POST",
@@ -202,14 +338,14 @@ serve(async (req) => {
           const erro = mensagemErroBB(data, res.status)
           console.error("[bb-registrar-boleto] BB recusou", id, res.status, erro)
           await db.from("capt_boletos_bb").update({
-            status: "erro", numero_titulo_cliente: requisicao.numeroTituloCliente, requisicao, erro: { status: res.status, ...data },
+            status: "erro", requisicao, erro: { status: res.status, ...data },
           }).eq("id", linha.id)
           resultados.push({ boletoId: id, ok: false, erro })
           continue
         }
         await db.from("capt_boletos_bb").update({
           status: "registrado",
-          numero_titulo_cliente: data.numero || requisicao.numeroTituloCliente,
+          numero_titulo_cliente: data.numero || nossoNumero,
           linha_digitavel: data.linhaDigitavel ?? null,
           codigo_barras: data.codigoBarraNumerico ?? null,
           url_imagem_boleto: data.urlImagemBoleto ?? null,
@@ -221,7 +357,7 @@ serve(async (req) => {
           registrado_em: new Date().toISOString(),
         }).eq("id", linha.id)
         resultados.push({
-          boletoId: id, ok: true, nossoNumero: data.numero || requisicao.numeroTituloCliente,
+          boletoId: id, ok: true, nossoNumero: data.numero || nossoNumero,
           linhaDigitavel: data.linhaDigitavel, observacao: data.observacao || undefined,
         })
       } catch (e) {

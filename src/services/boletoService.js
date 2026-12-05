@@ -1,6 +1,6 @@
 import { supabase } from '../lib/supabase'
 import { generateBarcodeFromBoleto } from '../utils/boleto'
-import { getRegistrosBB } from '../utils/boletoBB'
+import { getRegistrosBB, getRegistrosBBPorLancamento } from '../utils/boletoBB'
 import { validarDadosSacado, erroDadosSacado, completarSacadoPeloPerfil, perfilParaSacado, numeroDoEndereco } from '../utils/validarSacado'
 import { firebirdConfig } from '../config/firebird'
 import { smartFrom } from './firebirdQuery'
@@ -2289,8 +2289,10 @@ export const getBoletosImportadosUnificados = async (contaData) => {
     // Registro no Banco do Brasil (capt_boletos_bb): é o único que deixa a coluna
     // Registro verde no modo Importados — capt_registrado/retornos (ContaCapt) não contam.
     let registrosBB = new Map()
+    let registrosBBLanc = new Map() // títulos da OPEITE registrados (por NUM_LANCAMENTO)
     try {
       registrosBB = await getRegistrosBB(boletos.map((b) => b.id))
+      registrosBBLanc = await getRegistrosBBPorLancamento(opeite.map((o) => o.num_lancamento))
     } catch (e) {
       console.warn('[Importados] Falha ao buscar registros BB:', e?.message)
     }
@@ -2464,7 +2466,9 @@ export const getBoletosImportadosUnificados = async (contaData) => {
       // Registro (Importados): verde SOMENTE se registrado no Banco do Brasil
       // (capt_boletos_bb). Estar em capt_registrado/retornos (ContaCapt) não conta —
       // o título pode e deve ser registrado no BB mesmo assim.
-      const regBB = C ? registrosBB.get(String(C.id)) : null
+      const regBB = (C && registrosBB.get(String(C.id)))
+        || (O && O.num_lancamento != null && registrosBBLanc.get(String(O.num_lancamento)))
+        || null
       merged._registroBB = regBB || null
       merged._contaLabel = regBB ? 'BB' : 'Não'
 

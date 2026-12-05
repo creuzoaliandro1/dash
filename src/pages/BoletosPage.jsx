@@ -903,14 +903,21 @@ export default function BoletosPage() {
 
     const filteredBoletos = getFilteredBoletos()
     const selecionados = Array.from(selectedRows).map(i => filteredBoletos[i]).filter(Boolean)
-    const comCapt = selecionados.filter(b => b._hasCapt !== false && b.id && !String(b.id).startsWith('reg_') && !String(b.id).startsWith('ope_'))
+    // Registra o que está em capt_boletos (id uuid) ou na OPEITE (id "ope_<NUM_LANCAMENTO>").
+    // Linhas só de capt_registrado ficam de fora.
+    const comCapt = selecionados.filter(b => {
+      const id = String(b.id || '')
+      if (!id || id.startsWith('reg_')) return false
+      if (id.startsWith('ope_')) return /^ope_\d+$/.test(id)
+      return b._hasCapt !== false
+    })
     const ignorados = selecionados.length - comCapt.length
     if (comCapt.length === 0) {
-      alert('Nenhum dos boletos selecionados está em capt_boletos para ser registrado.')
+      alert('Nenhum dos boletos selecionados está em capt_boletos ou na OPEITE para ser registrado.')
       return
     }
     if (!window.confirm(`Registrar ${comCapt.length} boleto(s) no Banco do Brasil?` +
-      (ignorados > 0 ? `\n\n${ignorados} linha(s) sem capt_boletos serão ignoradas.` : ''))) return
+      (ignorados > 0 ? `\n\n${ignorados} linha(s) fora de capt_boletos/OPEITE serão ignoradas.` : ''))) return
 
     setRegistrandoBB(true)
     try {
