@@ -7,6 +7,7 @@ import ImportPreview from '../components/Boletos/ImportPreview'
 import { processFilesForPreview } from '../services/importService'
 import { createBoleto, updateBoleto, updateBoletosByLancamentos, getBoletos, deleteBoleto, deletarBoletosJaRegistrados, createRemessa, uploadRemessaCNAB400, getContaInfo, incrementContaCnab400, getContaRemessaCount, getAllContas, getOPEITEByCedente, criarAntecipacao, importOpeiteToBoletos, retornarAntecipacao, getBoletosDoBordero, getBorderoData, getBoletosImportadosUnificados, markBoletosRemessa, checkBoletosJaRegistrados, checkBoletosJaGerados, regenerarNumeracaoBoletos, autoImportarParaCapt, insertCaptAssina, uploadAnexoBoleto, getRetContacaptFiltro, getContaCaptCapital, vincularRetPorCaptRegistrado, vincularRetPorTituloValor, vincularRetPorVencTitulo, realinharLancaPorNossoNumero, backfillCorrentistaRet, recomputarStatusRet, syncTrocaCedentePorCaptRegistrado } from '../services/boletoService'
 import { supabase } from '../lib/supabase'
+import { registrarBoletosBB } from '../services/bbCobrancaService'
 import { generateMultipleBoletoPDFs, generateCNAB400RemittanceFile, generateCNAB400TrocaCedenteFile, linhaDigitavelParaCodigoBarras } from '../utils/boleto'
 import { buscarRegistradosDasLinhas, codSacadoPorLancamento, carregarSacadosEndereco, carregarSacadosPorCic, captParaBoletoRemessa, faltasEnderecoBoleto, gerarRemessaCaptCapital } from '../services/remessaCaptCapital'
 import { validarDadosSacado, completarSacadoPeloPerfil, perfilParaSacado } from '../utils/validarSacado'
@@ -131,6 +132,7 @@ export default function BoletosPage() {
   const [showZapsignModal, setShowZapsignModal] = useState(false)
   const [showAssinarSub, setShowAssinarSub] = useState(false)
   const [showCnab400Sub, setShowCnab400Sub] = useState(false)
+  const [registrandoBB, setRegistrandoBB] = useState(false)
   const [showRelatorioSub, setShowRelatorioSub] = useState(false)
   const [assinarMode, setAssinarMode] = useState(null) // 'com' | 'sem'
   const [retornandoAntecipacao, setRetornandoAntecipacao] = useState(false)
@@ -862,6 +864,60 @@ export default function BoletosPage() {
       alert('Erro ao gerar remessa de baixa: ' + (e?.message || String(e)))
     } finally {
       setGeneratingCNAB400(false)
+    }
+  }
+
+  // Registrar no Banco do Brasil (API Cobranças v2) as linhas selecionadas.
+  // Só boletos que existem em capt_boletos (as linhas do modo Importados).
+  const handleRegistrarBB = async () => {
+    if (efactorActive || contaCaptActive) {
+      alert('O registro no Banco do Brasil está disponível apenas no modo Importados.')
+      return
+    }
+    if (selectedRows.size === 0) {
+      alert('Selecione pelo menos um boleto')
+      return
+    }
+    setOpenActionsMenu(false)
+    setShowCnab400Sub(false)
+
+    const filteredBoletos = getFilteredBoletos()
+    const selecionados = Array.from(selectedRows).map(i => filteredBoletos[i]).filter(Boolean)
+    const comCapt = selecionados.filter(b => b._hasCapt !== false && b.id && !String(b.id).startsWith('reg_') && !String(b.id).startsWith('ope_'))
+    const ignorados = selecionados.length - comCapt.length
+    if (comCapt.length === 0) {
+      alert('Nenhum dos boletos selecionados está em capt_boletos para ser registrado.')
+      return
+    }
+    if (!window.confirm(`Registrar ${comCapt.length} boleto(s) no Banco do Brasil?` +
+      (ignorados > 0 ? `\n\n${ignorados} linha(s) sem capt_boletos serão ignoradas.` : ''))) return
+
+    setRegistrandoBB(true)
+    try {
+      const { ambiente, resultados } = await registrarBoletosBB(comCapt.map(b => b.id))
+      const porId = new Map(comCapt.map(b => [String(b.id), b]))
+      const rotulo = (r) => {
+        const b = porId.get(String(r.boletoId))
+        return b ? `${b.numero_documento || '—'} — ${b.sacado_nome || '—'}` : r.boletoId
+      }
+      const novos = resultados.filter(r => r.ok && !r.jaRegistrado)
+      const ja = resultados.filter(r => r.ok && r.jaRegistrado)
+      const erros = resultados.filter(r => !r.ok)
+
+      let msg = `Banco do Brasil${ambiente ? ` (${ambiente})` : ''}\n\n`
+      msg += `✓ Registrados: ${novos.length}\n`
+      if (ja.length) msg += `• Já estavam registrados: ${ja.length}\n`
+      if (erros.length) {
+        msg += `✗ Com erro: ${erros.length}\n\n`
+        msg += erros.slice(0, 15).map(r => `• ${rotulo(r)}: ${r.erro}`).join('\n')
+        if (erros.length > 15) msg += `\n… e mais ${erros.length - 15}`
+      }
+      alert(msg)
+    } catch (e) {
+      console.error('[RegistrarBB] Erro:', e)
+      alert('Erro ao registrar no Banco do Brasil: ' + e.message)
+    } finally {
+      setRegistrandoBB(false)
     }
   }
 
@@ -2129,6 +2185,13 @@ export default function BoletosPage() {
                   {/* CNAB400 disponível apenas no modo Importados (não em Conta Capt nem Efactor) */}
                   {!efactorActive && !contaCaptActive && (
                     <>
+                      <button
+                        onClick={handleRegistrarBB}
+                        disabled={registrandoBB}
+                        className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#2a2a2a] transition border-b border-[#2a2a2a] disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        {registrandoBB ? '⏳ Registrando...' : '🏦 Registrar'}
+                      </button>
                       <button
                         onClick={() => setShowCnab400Sub(!showCnab400Sub)}
                         disabled={generatingCNAB400}
