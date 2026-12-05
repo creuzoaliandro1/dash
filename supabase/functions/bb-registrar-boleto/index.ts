@@ -13,6 +13,23 @@
 //   BB_CONVENIO       -> número do convênio de cobrança
 //   BB_CARTEIRA       -> número da carteira (ex.: 17)
 //   BB_VARIACAO       -> variação da carteira (ex.: 35)
+//   BB_PAGADOR_TESTE  -> opcional, só fora de produção: "CPF ou CNPJ;Nome" de teste do
+//                        Portal Developers BB, que substitui o pagador real.
+//                        Pagadores aceitos na homologação do BB:
+//                          CNPJ 74910037000193 TECIDOS FARIA DUARTE
+//                          CNPJ 98959112000179 LIVRARIA CUNHA DA CUNHA
+//                          CNPJ 92862701000158 DOCERIA BARBOSA DE ALMEIDA
+//                          CNPJ 94491202000127 DEPOSITO ALVES BRAGA
+//                          CNPJ 97257206000133 PAPELARIA FILARDES GARRIDO
+//                          CPF  96050176876 VALERIO DE AGUIAR ZORZATO
+//                          CPF  88398158808 JOAO DA COSTA ANTUNES
+//                          CPF  71943984190 VALERIO ALVES BARROS
+//                          CPF  97965940132 JOAO DA COSTA ANTUNES
+//                          CPF  75069056123 JOAO DA COSTA ANTUNES
+//                          CNPJ alfanumérico CNPJJOAO180280 LIVRARIA CUNHA FERNANDES
+//                          CNPJ alfanumérico MHWXJ9YFDPJ217 CINE PESSOA AMORIM
+//                          CNPJ alfanumérico X6JSIZ13MI0V80 ACOUGUE LEITE MANASSES
+//                        Ex.: BB_PAGADOR_TESTE = 74910037000193;TECIDOS FARIA DUARTE
 //
 // Tabela: database/capt_boletos_bb.sql (rodar antes do deploy)
 // Deploy: supabase functions deploy bb-registrar-boleto   (verify_jwt ligado)
@@ -327,6 +344,21 @@ serve(async (req) => {
       if (errIns || !linha) { resultados.push({ boletoId: id, ok: false, erro: "capt_boletos_bb: " + (errIns?.message || "falha") }); continue }
 
       const requisicao = montarRequisicao(t.dados, conv, nossoNumero)
+      // Homologação/sandbox do BB só aceitam os pagadores fictícios do Portal Developers:
+      // fora de produção, BB_PAGADOR_TESTE ("CPF ou CNPJ;Nome") substitui o pagador real.
+      const pagadorTeste = ambiente !== "producao" ? (Deno.env.get("BB_PAGADOR_TESTE") || "").trim() : ""
+      if (pagadorTeste) {
+        const [cicTeste, nomeTeste] = pagadorTeste.split(";").map((s) => s.trim())
+        // CPF (11 dígitos) ou CNPJ (14 caracteres, numérico ou alfanumérico)
+        const insc = (cicTeste || "").toUpperCase().replace(/[^0-9A-Z]/g, "")
+        if (/^\d{11}$/.test(insc) || insc.length === 14) {
+          requisicao.pagador.numeroInscricao = insc
+          requisicao.pagador.tipoInscricao = insc.length === 11 ? 1 : 2
+          if (nomeTeste) requisicao.pagador.nome = nomeTeste.toUpperCase().slice(0, 60)
+        }
+        // Beneficiário final (avalista) real também é recusado na homologação.
+        delete requisicao.beneficiarioFinal
+      }
       try {
         const res = await fetchBB(`${urls.api}/boletos?gw-dev-app-key=${encodeURIComponent(appKey)}`, {
           method: "POST",

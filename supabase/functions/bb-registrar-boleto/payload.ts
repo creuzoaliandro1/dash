@@ -12,6 +12,7 @@ export type Convenio = {
 export type BoletoCapt = Record<string, any>
 
 const digitos = (v: unknown) => String(v ?? "").replace(/\D/g, "")
+const semZerosEsquerda = (s: string) => s.replace(/^0+(?=.)/, "")
 
 // BB aceita só A-Z, 0-9, espaço, hífen e apóstrofo nos textos livres.
 const textoBB = (v: unknown, max: number) =>
@@ -99,7 +100,7 @@ export const montarRequisicao = (b: BoletoCapt, conv: Convenio, nossoNumero: str
       : { tipo: 0 },
     pagador: {
       tipoInscricao: cic.length === 11 ? 1 : 2,
-      numeroInscricao: cic,
+      numeroInscricao: semZerosEsquerda(cic), // BB: sem pontuação e sem zeros à esquerda
       nome: textoBB(b.sacado_nome, 60),
       endereco: textoBB(endereco, 60) || undefined,
       cep: digitos(b.sacado_cep).length === 8 ? Number(digitos(b.sacado_cep)) : undefined,
@@ -116,7 +117,7 @@ export const montarRequisicao = (b: BoletoCapt, conv: Convenio, nossoNumero: str
   if ((avalCic.length === 11 || avalCic.length === 14) && b.avalista_nome) {
     req.beneficiarioFinal = {
       tipoInscricao: avalCic.length === 11 ? 1 : 2,
-      numeroInscricao: avalCic,
+      numeroInscricao: semZerosEsquerda(avalCic),
       nome: textoBB(b.avalista_nome, 30),
     }
   }
