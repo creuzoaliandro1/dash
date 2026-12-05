@@ -2197,12 +2197,6 @@ const _contaBaseFromLinha = (linha) => {
   return d.substring(23, 30)
 }
 
-// Situações de capt_registrado que DEVEM aparecer no modo Importados: apenas os
-// títulos ativos ("A Vencer" e "Vencido"). Pagos e cancelados (pelo cedente ou por
-// data limite) não entram como linha de registrado avulso.
-const _REG_SITUACAO_VISIVEL = new Set(['a vencer', 'vencido'])
-const _regSituacaoAtiva = (s) => _REG_SITUACAO_VISIVEL.has(String(s == null ? '' : s).trim().toLowerCase())
-
 // Motivos da ocorrência 03 (entrada rejeitada) que PROVAM que o título já está
 // registrado (rejeição por duplicidade): 09 (nosso número duplicado), 63 (entrada
 // para título já cadastrado) e 97 (código de barras já utilizado). O campo MOTIVO
@@ -2231,9 +2225,6 @@ export const getBoletosImportadosUnificados = async (contaData) => {
   try {
     const contaId = contaData?.id ?? null
     const cedenteTxt = contaData?.cedente ? String(contaData.cedente).trim() : ''
-    // Conta (base, 7 dígitos sem DV) do PERFIL ativo — usada para filtrar os registros
-    // avulsos de capt_registrado por perfil (via linha digitável, ver _contaBaseFromLinha).
-    const perfilContaBase = String(contaData?.conta || '').replace(/\D/g, '').substring(0, 7)
     const codCedente = contaData?.cod_cedente ?? null
 
     // Carrega as fontes em paralelo. capt_registrado é carregada inteira pois o
@@ -2496,33 +2487,6 @@ export const getBoletosImportadosUnificados = async (contaData) => {
       return merged
     }
 
-    // Firebird (OPEITE) é a fonte da verdade sobre a baixa. capt_registrado vem do
-    // relatório BTG/BMP e NÃO é atualizada quando o título some do relatório (pago/
-    // baixado) — fica "Vencido" para sempre. Por isso, um registrado AVULSO cujo
-    // num_lanca existe na OPEITE com STATUS fora de DO/IN/PR (ex.: CO = liquidado)
-    // está baixado e não deve aparecer. Só consulta os candidatos a avulso do perfil.
-    const _OPE_ABERTO = new Set(['DO', 'IN', 'PR'])
-    const opeFechadoLancSet = new Set()
-    {
-      const lancsAbertosCarregados = new Set(opeiteRecs.map((o) => _lancaNum(o.num_lancamento)).filter((n) => n != null))
-      const candidatos = [...new Set(regRecs
-        .filter((r) => r._numLanca != null && !lancsAbertosCarregados.has(r._numLanca)
-          && !!perfilContaBase && r._contaLinha === perfilContaBase
-          && (_regSituacaoAtiva(r._situacaoReg) || r._devolvido))
-        .map((r) => r._numLanca))]
-      const CH = 500
-      for (let i = 0; i < candidatos.length; i += CH) {
-        const { data, error } = await smartFrom('OPEITE')
-          .select('NUM_LANCAMENTO, STATUS')
-          .in('NUM_LANCAMENTO', candidatos.slice(i, i + CH))
-        if (error) { console.warn('[Unificado] OPEITE status dos registrados:', error.message); continue }
-        for (const o of data || []) {
-          const st = String(o.STATUS || '').trim().toUpperCase()
-          if (st && !_OPE_ABERTO.has(st)) opeFechadoLancSet.add(_lancaNum(o.NUM_LANCAMENTO))
-        }
-      }
-    }
-
     const todasKeys = new Set([...regByKey.keys(), ...opeByKey.keys(), ...captByKey.keys()])
     const rows = []
     for (const k of todasKeys) {
@@ -2552,19 +2516,23 @@ export const getBoletosImportadosUnificados = async (contaData) => {
       //   1) o par cujo capt_registrado já tem esse num_lanca gravado;
       //   2) um par sem registrado cancelado e sem num_lanca de outro lançamento;
       //   3) qualquer par ainda sem OPEITE cujo registrado não tenha outro num_lanca.
-      // O que sobrar vira linha própria (OPEITE sempre aparece, tendo ou não correspondência).
+      // O que sobrar vira linha própria, que não aparece (não tem capt_boletos).
       const _regCancelado = (r) => !!r && /cancelado/i.test(String(r._situacaoReg || ''))
+      // Em cada etapa, prefere pares que têm capt_boletos (só esses aparecem na tabela).
       const _livre = (t) => !t.O
       const pendentesO = []
       for (const o of O) {
         const nl = _lancaNum(o.num_lancamento)
-        const t = nl != null ? triples.find((x) => _livre(x) && x.R && x.R._numLanca === nl) : null
+        const casaLanc = (x) => _livre(x) && x.R && x.R._numLanca === nl
+        const t = nl != null ? (triples.find((x) => casaLanc(x) && x.C) || triples.find(casaLanc)) : null
         if (t) t.O = o
         else pendentesO.push(o)
       }
       for (const o of pendentesO) {
         const semOutroLanc = (x) => !(x.R && x.R._numLanca != null)
-        const t = triples.find((x) => _livre(x) && semOutroLanc(x) && !_regCancelado(x.R))
+        const t = triples.find((x) => _livre(x) && x.C && semOutroLanc(x) && !_regCancelado(x.R))
+          || triples.find((x) => _livre(x) && x.C && semOutroLanc(x))
+          || triples.find((x) => _livre(x) && semOutroLanc(x) && !_regCancelado(x.R))
           || triples.find((x) => _livre(x) && semOutroLanc(x))
         if (t) t.O = o
         else triples.push({ R: null, O: o, C: null })
@@ -2575,23 +2543,13 @@ export const getBoletosImportadosUnificados = async (contaData) => {
         const Oi = t.O || null
         const Ci = t.C || null
 
-        // Visibilidade: mostra a linha se está em capt_boletos, OU em OPEITE, OU é um
-        // registrado AVULSO (sem capt/OPEITE) DO PERFIL ATIVO. Como capt_registrado é
-        // gravada sob a conta-mãe, o perfil dono do registro é descoberto pela CONTA
-        // embutida na linha digitável (_contaLinha) comparada à conta do perfil
-        // (perfilContaBase). Registrado de OUTRO perfil não vira linha (só entra se
-        // casar com um capt_boletos/OPEITE do perfil, aí serve p/ marcar CONTA=Sim).
-        // Só entra o registrado avulso ATIVO (A Vencer/Vencido) do perfil dono.
-        // Pago e Cancelado (pelo cedente/por data limite) não aparecem.
         // Cancelado PELO CEDENTE: o título foi cancelado de propósito no banco e
         // não deve aparecer na listagem, mesmo que ainda exista em OPEITE/capt_boletos.
         if (Ri && /cancelado pelo cedente/i.test(String(Ri._situacaoReg || ''))) continue
 
-        const registradoAvulsoVisivel = !!Ri && !Oi && !Ci
-          && !!perfilContaBase && Ri._contaLinha === perfilContaBase
-          && (_regSituacaoAtiva(Ri._situacaoReg) || Ri._devolvido)
-          && !(Ri._numLanca != null && opeFechadoLancSet.has(Ri._numLanca))
-        if (!(Ci || Oi || registradoAvulsoVisivel)) continue
+        // Modo Importados: só aparecem os títulos presentes em OPEITE E em capt_boletos.
+        // (capt_registrado apenas enriquece a linha — CONTA/Registrado —, não cria linha.)
+        if (!(Ci && Oi)) continue
 
         rows.push(buildMerged(Ri, Oi, Ci))
       }
