@@ -194,7 +194,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
         ))}
       </nav>
 
-      {/* Operations Section - visible to all users (Retorno) and Master (Conta Capt, E-Factor) */}
+      {/* Operações (Importar, Sincronizar, Relatórios, Acessos): só Master */}
+      {isMaster && (
       <div className="px-3 py-2 mt-4 flex flex-col gap-1 border-t border-[#616161] pt-4">
         <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2">Operações</p>
 
@@ -370,6 +371,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
           </button>
         )}
       </div>
+      )}
 
       {/* Footer */}
       <div className="mt-auto px-3 py-3 border-t border-[#616161]">

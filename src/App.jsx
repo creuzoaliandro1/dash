@@ -87,7 +87,7 @@ export default function App() {
       {currentPage === 'contabil' && isMaster && <ContabilPage />}
       {currentPage === 'conta-capt' && isMaster && <ContaCaptPage />}
       {currentPage === 'efactor' && isMaster && <EfactorPage />}
-      {currentPage === 'retorno' && <RetornoPage />}
+      {currentPage === 'retorno' && isMaster && <RetornoPage />}
       {currentPage === 'remessas' && isMaster && <RemessasPage />}
       {currentPage === 'troca-cedente' && isMaster && <TrocaCedentePage />}
       {currentPage === 'acessos' && isMaster && <AcessosPage />}
