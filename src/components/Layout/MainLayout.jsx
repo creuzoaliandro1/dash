@@ -1,11 +1,13 @@
 import { useState, useEffect, useRef } from 'react'
 import Sidebar from './Sidebar'
 import Header from './Header'
+import MeuWhatsAppModal from './MeuWhatsAppModal'
 import { signOut } from '../../lib/supabase'
 import { getAllContas, getContaInfo } from '../../services/boletoService'
 
 export default function MainLayout({ children, currentPage, setCurrentPage }) {
   const [showUserMenu, setShowUserMenu] = useState(false)
+  const [showMeuWhatsApp, setShowMeuWhatsApp] = useState(false)
   const [allContas, setAllContas] = useState([])
 
   // Capturar o usuario master no mount (imutavel durante a sessao)
@@ -81,7 +83,13 @@ export default function MainLayout({ children, currentPage, setCurrentPage }) {
 
       {/* User Menu */}
       {showUserMenu && (
-        <div className="absolute top-16 right-6 bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg shadow-lg p-4 w-40 z-50">
+        <div className="absolute top-16 right-6 bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg shadow-lg p-2 w-52 z-50">
+          <button
+            onClick={() => { setShowUserMenu(false); setShowMeuWhatsApp(true) }}
+            className="w-full text-left px-3 py-2 text-sm text-white hover:bg-[#2a2a2a] rounded transition"
+          >
+            💬 Conectar WhatsApp
+          </button>
           <button
             onClick={handleLogout}
             className="w-full text-left px-3 py-2 text-sm text-white hover:bg-[#2a2a2a] rounded transition"
@@ -90,6 +98,8 @@ export default function MainLayout({ children, currentPage, setCurrentPage }) {
           </button>
         </div>
       )}
+
+      {showMeuWhatsApp && <MeuWhatsAppModal onClose={() => setShowMeuWhatsApp(false)} />}
     </div>
   )
 }

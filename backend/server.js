@@ -20,6 +20,8 @@ import {
   enviarDocumentoWhatsApp,
   obterStatusWhatsApp,
   desconectarWhatsApp,
+  restaurarSessoes,
+  sessaoDoUsuario,
 } from './services/whatsappService.js'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -432,6 +434,59 @@ app.post('/api/whatsapp/desconectar', async (req, res) => {
   }
 })
 
+// ------------------------------------------------------------------
+// WhatsApp PRÓPRIO do usuário (uma sessão por usuário logado).
+// Identifica o usuário pelo token do Supabase (Authorization: Bearer <jwt>).
+// ------------------------------------------------------------------
+const usuarioDoToken = async (req, res, next) => {
+  try {
+    const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '')
+    if (!token) return res.status(401).json({ sucesso: false, erro: 'Sessão expirada. Faça login novamente.' })
+    const { data, error } = await supabase.auth.getUser(token)
+    if (error || !data?.user?.id) return res.status(401).json({ sucesso: false, erro: 'Sessão inválida. Faça login novamente.' })
+    req.sessaoWhatsApp = sessaoDoUsuario(data.user.id)
+    next()
+  } catch (e) {
+    res.status(401).json({ sucesso: false, erro: e.message })
+  }
+}
+
+app.get('/api/whatsapp/eu/status', usuarioDoToken, (req, res) => {
+  res.json({ sucesso: true, ...obterStatusWhatsApp(req.sessaoWhatsApp) })
+})
+
+app.post('/api/whatsapp/eu/iniciar', usuarioDoToken, async (req, res) => {
+  try {
+    await iniciarWhatsApp(req.sessaoWhatsApp)
+    res.json({ sucesso: true, ...obterStatusWhatsApp(req.sessaoWhatsApp) })
+  } catch (error) {
+    res.status(500).json({ sucesso: false, erro: error.message })
+  }
+})
+
+app.post('/api/whatsapp/eu/enviar-documento', express.json({ limit: '25mb' }), usuarioDoToken, async (req, res) => {
+  try {
+    const { telefone, base64, filename, caption } = req.body
+    if (!telefone || !base64) {
+      return res.status(400).json({ sucesso: false, erro: 'Telefone e documento (base64) são obrigatórios' })
+    }
+    const resultado = await enviarDocumentoWhatsApp(telefone, base64, filename, caption, req.sessaoWhatsApp)
+    res.json({ sucesso: true, resultado })
+  } catch (error) {
+    console.error('[WhatsApp eu SendDoc] Erro:', error.message)
+    res.status(500).json({ sucesso: false, erro: error.message })
+  }
+})
+
+app.post('/api/whatsapp/eu/desconectar', usuarioDoToken, async (req, res) => {
+  try {
+    await desconectarWhatsApp(req.sessaoWhatsApp)
+    res.json({ sucesso: true })
+  } catch (error) {
+    res.status(500).json({ sucesso: false, erro: error.message })
+  }
+})
+
 // ==================
 // ERROR HANDLING
 // ==================
@@ -446,6 +501,8 @@ app.use((err, req, res, next) => {
 // ==================
 
 app.listen(PORT, () => {
+  // Mantém o WhatsApp sempre conectado: reabre as sessões salvas no disco
+  restaurarSessoes().catch(e => console.error('[WhatsApp] Falha ao restaurar sessões:', e?.message))
   console.log(`
 ╔════════════════════════════════════════════════════════════╗
 ║           🚀 Servidor CAPT Iniciado                       ║

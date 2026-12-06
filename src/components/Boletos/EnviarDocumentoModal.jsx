@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { generateSingleBoletoPDF } from '../../utils/boleto'
 import { getContaInfo } from '../../services/boletoService'
 import { supabase } from '../../lib/supabase'
-import { waEnviarDocumento } from '../../services/whatsappApi'
+import { waEnviarDocumento, waMeuEnviarDocumento } from '../../services/whatsappApi'
 
 // Converte Blob -> data URL (base64)
 const blobToDataUrl = (blob) => new Promise((resolve, reject) => {
@@ -107,22 +107,24 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
     }
   }
 
-  // WhatsApp da Capt (manual): baixa o PDF e abre o WhatsApp (wa.me) já na
-  // conversa do sacado, com a mensagem pronta; o PDF é anexado na conversa.
-  const abrirWhatsAppCapt = () => {
+  // WhatsApp PRÓPRIO do usuário (conectado pelo avatar → Conectar WhatsApp):
+  // o PDF é disparado automaticamente pelo número do próprio usuário.
+  const enviarMeuWhatsApp = async () => {
     setFeedback(null)
-    let tel = soDigitos(telefone)
+    const tel = soDigitos(telefone)
     if (tel.length < 10) { setFeedback({ tipo: 'erro', msg: 'Informe um telefone válido com DDD.' }); return }
-    if (!pdfUrl) { setFeedback({ tipo: 'erro', msg: 'PDF ainda não está pronto.' }); return }
-    if (tel.length <= 11) tel = '55' + tel
-    const doc = boleto?.numero_documento || boleto?.nosso_numero || ''
-    const a = document.createElement('a')
-    a.href = pdfUrl
-    a.download = nomeArquivo
-    document.body.appendChild(a); a.click(); a.remove()
-    const msg = `Olá! Segue o boleto ${doc}.`.replace(/\s+\./, '.')
-    window.open(`https://wa.me/${tel}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener')
-    setFeedback({ tipo: 'ok', msg: `PDF baixado (${nomeArquivo}). Anexe-o na conversa que abriu no WhatsApp.` })
+    if (!pdfDataUrl) { setFeedback({ tipo: 'erro', msg: 'PDF ainda não está pronto.' }); return }
+    setEnviando('meu-whatsapp')
+    try {
+      const doc = boleto?.numero_documento || boleto?.nosso_numero || ''
+      await waMeuEnviarDocumento(tel, pdfDataUrl, nomeArquivo, `Segue o boleto ${doc}.`)
+      setFeedback({ tipo: 'ok', msg: `Boleto enviado pelo seu WhatsApp para ${telefone}.` })
+    } catch (e) {
+      const extra = e?.offline ? ' (servidor do WhatsApp indisponível)' : ''
+      setFeedback({ tipo: 'erro', msg: 'Erro ao enviar pelo seu WhatsApp: ' + (e?.message || e) + extra })
+    } finally {
+      setEnviando(null)
+    }
   }
 
   const busy = enviando !== null
@@ -172,12 +174,12 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
               {enviando === 'email' ? 'Enviando…' : '✉️ Enviar por E-mail'}
             </button>
             <button
-              onClick={abrirWhatsAppCapt}
+              onClick={enviarMeuWhatsApp}
               disabled={busy || gerando}
-              title="Abre o WhatsApp da Capt na conversa do sacado e baixa o PDF para anexar"
+              title="Envia o PDF pelo SEU WhatsApp (conecte em: avatar → Conectar WhatsApp)"
               className="px-4 py-2 bg-[#1f1f1f] border border-green-700 hover:border-green-500 text-green-400 text-sm rounded transition disabled:opacity-50 whitespace-nowrap"
             >
-              💬 WhatsApp
+              {enviando === 'meu-whatsapp' ? 'Enviando…' : '💬 WhatsApp'}
             </button>
             <button
               onClick={enviarWhatsApp}
