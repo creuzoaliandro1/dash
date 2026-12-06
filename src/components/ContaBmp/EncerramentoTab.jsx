@@ -93,7 +93,7 @@ function SolicitarEncerramentoForm() {
         <Feedback feedback={feedback} />
 
         {resultado && (
-          <div className="p-3 rounded-md text-xs border bg-[#111111] border-[#2a2a2a] text-[#d4d4d4] space-y-1">
+          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#555555] text-[#d4d4d4] space-y-1">
             <p><span className="text-[#d1d1d1]">Código:</span> {resultado.codigo ?? '—'}</p>
             <p><span className="text-[#d1d1d1]">Situação:</span> {resultado.situacao ?? '—'}</p>
           </div>
@@ -158,7 +158,7 @@ function ConsultarEncerramentoForm() {
         <Feedback feedback={feedback} />
 
         {resultado && (
-          <div className="p-3 rounded-md text-xs border bg-[#111111] border-[#2a2a2a] text-[#d4d4d4] space-y-1">
+          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#555555] text-[#d4d4d4] space-y-1">
             <p><span className="text-[#d1d1d1]">Situação:</span> {resultado.situacao ?? '—'}</p>
             <p><span className="text-[#d1d1d1]">Motivo de rejeição:</span> {resultado.motivoRejeicao ?? '—'}</p>
           </div>

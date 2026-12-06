@@ -203,7 +203,7 @@ export default function AtualizarTab() {
         </form>
 
         {resultado && (
-          <pre className="mt-5 p-3 bg-[#111111] border border-[#2a2a2a] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[420px]">
+          <pre className="mt-5 p-3 bg-[#353535] border border-[#555555] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[420px]">
             {JSON.stringify(resultado, null, 2)}
           </pre>
         )}

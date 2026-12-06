@@ -11,7 +11,7 @@ const FILTROS_INICIAIS = {
   status: STATUS_RELATORIO.map((s) => s.value),
 }
 
-const inputCls = 'px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition w-full'
+const inputCls = 'px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition w-full'
 const labelCls = 'text-xs font-semibold text-[#d1d1d1] uppercase tracking-wider'
 
 function Intervalo({ label, tipo, de, ate, onDe, onAte, step }) {
@@ -96,7 +96,7 @@ export default function RelatorioBorderosPage() {
         <p className="text-sm text-[#b3b3b3] mt-1">Títulos agrupados por borderô e vencimento — PDF em modo retrato</p>
       </div>
 
-      <form onSubmit={gerar} className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg p-5 flex flex-col gap-4 flex-shrink-0">
+      <form onSubmit={gerar} className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg p-5 flex flex-col gap-4 flex-shrink-0">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <Intervalo label="Data de lançamento" tipo="date" de={f.dtLancaIni} ate={f.dtLancaFim} onDe={set('dtLancaIni')} onAte={set('dtLancaFim')} />
           <Intervalo label="Valor de face" tipo="number" step="0.01" de={f.vrFaceMin} ate={f.vrFaceMax} onDe={set('vrFaceMin')} onAte={set('vrFaceMax')} />
@@ -154,7 +154,7 @@ export default function RelatorioBorderosPage() {
               Baixar PDF
             </button>
           </div>
-          <iframe title="Relatório de Borderôs" src={pdfUrl} className="flex-1 min-h-[400px] w-full rounded-lg border border-[#1f1f1f] bg-white" />
+          <iframe title="Relatório de Borderôs" src={pdfUrl} className="flex-1 min-h-[400px] w-full rounded-lg border border-[#4c4c4c] bg-white" />
         </div>
       )}
     </div>

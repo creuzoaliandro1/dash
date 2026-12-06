@@ -177,14 +177,14 @@ export default function AcessosPage() {
           Use uma conta por vez, no seu ritmo.
         </p>
 
-        <form onSubmit={handleSubmit} className="space-y-4 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg p-6">
+        <form onSubmit={handleSubmit} className="space-y-4 bg-[#2f2f2f] border border-[#555555] rounded-lg p-6">
           <div>
             <label className="block text-xs font-medium text-[#d1d1d1] mb-1.5">Conta</label>
             <select
               value={contaId}
               onChange={(e) => handleSelectConta(e.target.value)}
               disabled={loading}
-              className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white text-sm outline-none focus:border-white transition"
+              className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white text-sm outline-none focus:border-white transition"
             >
               <option value="">
                 {loading ? 'Carregando...' : 'Selecione uma conta'}
@@ -204,7 +204,7 @@ export default function AcessosPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="email@exemplo.com"
-              className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
+              className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
             />
           </div>
 
@@ -216,7 +216,7 @@ export default function AcessosPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
+                className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
               />
             </div>
             <div>
@@ -226,7 +226,7 @@ export default function AcessosPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
+                className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
               />
             </div>
           </div>
@@ -252,7 +252,7 @@ export default function AcessosPage() {
           </button>
         </form>
 
-        <div className="mt-6 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg p-6">
+        <div className="mt-6 bg-[#2f2f2f] border border-[#555555] rounded-lg p-6">
           <h2 className="text-sm font-semibold text-white mb-1">Provisionamento em massa</h2>
           <p className="text-xs text-[#d1d1d1] mb-4">
             Cria o acesso (senha padrão <span className="text-white">123456</span>) para toda conta de CONTAS que
@@ -276,13 +276,13 @@ export default function AcessosPage() {
             type="button"
             onClick={handleBulkCreate}
             disabled={bulkSubmitting}
-            className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] text-white font-medium rounded-md hover:border-white disabled:opacity-50 transition text-sm"
+            className="w-full px-3 py-2 bg-[#353535] border border-[#555555] text-white font-medium rounded-md hover:border-white disabled:opacity-50 transition text-sm"
           >
             {bulkSubmitting ? 'Provisionando...' : 'Criar acessos em massa (senha padrão 123456)'}
           </button>
         </div>
 
-        <div className="mt-6 bg-[#0a0a0a] border border-red-900/40 rounded-lg p-6">
+        <div className="mt-6 bg-[#2f2f2f] border border-red-900/40 rounded-lg p-6">
           <h2 className="text-sm font-semibold text-white mb-1">Resetar todas as senhas</h2>
           <p className="text-xs text-[#d1d1d1] mb-4">
             Redefine a senha de <span className="text-white">todas</span> as contas com e-mail para{' '}

@@ -2,13 +2,13 @@ import { useState, useEffect, useMemo } from 'react'
 import * as ctb from '../../services/contabilService'
 import { formatCurrency } from '../../utils/formatters'
 
-const inputCls = 'px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-[#444] outline-none'
+const inputCls = 'px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-[#696969] outline-none'
 
 const STATUS_BADGE = {
   pendente: 'text-yellow-400 border-yellow-900',
   processado: 'text-green-400 border-green-900',
   erro: 'text-red-400 border-red-900',
-  descartado: 'text-[#b3b3b3] border-[#2a2a2a]',
+  descartado: 'text-[#b3b3b3] border-[#555555]',
 }
 
 export default function IntegracaoTab() {
@@ -65,7 +65,7 @@ export default function IntegracaoTab() {
   return (
     <div className="flex flex-col gap-4">
       {/* Ações */}
-      <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg p-4">
+      <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg p-4">
         <div className="flex flex-wrap items-center gap-3">
           <button onClick={capturar} disabled={processando}
             className="px-3 py-1.5 bg-white text-black rounded text-xs font-semibold hover:bg-gray-200 transition disabled:opacity-50">
@@ -89,7 +89,7 @@ export default function IntegracaoTab() {
       </div>
 
       {/* Mapeamentos */}
-      <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg p-4">
+      <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg p-4">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-sm font-semibold text-white">Mapeamentos Financeiro → Contábil</h3>
           <button onClick={() => { setErro(''); setFormMap({ evento: '', conta_debito_id: '', conta_credito_id: '', ativo: true }) }}
@@ -97,7 +97,7 @@ export default function IntegracaoTab() {
         </div>
         <table className="w-full text-xs">
           <thead>
-            <tr className="border-b border-[#1f1f1f] text-[#b3b3b3] uppercase tracking-wider">
+            <tr className="border-b border-[#4c4c4c] text-[#b3b3b3] uppercase tracking-wider">
               <th className="text-left py-2 font-semibold">Evento</th>
               <th className="text-left py-2 font-semibold">Débito</th>
               <th className="text-left py-2 font-semibold">Crédito</th>
@@ -107,7 +107,7 @@ export default function IntegracaoTab() {
           </thead>
           <tbody>
             {mapeamentos.map(m => (
-              <tr key={m.id} className={`border-b border-[#141414] ${!m.ativo ? 'opacity-40' : ''}`}>
+              <tr key={m.id} className={`border-b border-[#434343] ${!m.ativo ? 'opacity-40' : ''}`}>
                 <td className="py-2 text-white">{m.evento}</td>
                 <td className="py-2 text-[#d1d1d1]">{m.debito?.codigo} — {m.debito?.nome}</td>
                 <td className="py-2 text-[#d1d1d1]">{m.credito?.codigo} — {m.credito?.nome}</td>
@@ -121,7 +121,7 @@ export default function IntegracaoTab() {
           </tbody>
         </table>
         {formMap && (
-          <div className="mt-3 border-t border-[#1f1f1f] pt-3 grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div className="mt-3 border-t border-[#4c4c4c] pt-3 grid grid-cols-1 md:grid-cols-4 gap-3">
             <input value={formMap.evento} onChange={e => setFormMap({ ...formMap, evento: e.target.value })}
               placeholder="Evento (ex.: boleto.liquidado)" className={inputCls} />
             <select value={formMap.conta_debito_id} onChange={e => setFormMap({ ...formMap, conta_debito_id: Number(e.target.value) })} className={inputCls}>
@@ -137,7 +137,7 @@ export default function IntegracaoTab() {
                 <input type="checkbox" checked={formMap.ativo} onChange={e => setFormMap({ ...formMap, ativo: e.target.checked })} /> Ativo
               </label>
               <button onClick={salvarMap} className="px-2 py-1 bg-white text-black rounded text-xs font-semibold ml-auto">Salvar</button>
-              <button onClick={() => setFormMap(null)} className="px-2 py-1 border border-[#2a2a2a] text-[#d1d1d1] rounded text-xs">✕</button>
+              <button onClick={() => setFormMap(null)} className="px-2 py-1 border border-[#555555] text-[#d1d1d1] rounded text-xs">✕</button>
             </div>
             {erro && <p className="text-xs text-red-400 md:col-span-4">{erro}</p>}
           </div>
@@ -145,7 +145,7 @@ export default function IntegracaoTab() {
       </div>
 
       {/* Pendências */}
-      <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg p-4">
+      <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg p-4">
         <div className="flex items-center justify-between mb-3">
           <h3 className="text-sm font-semibold text-white">Fila de Pendências</h3>
           <select value={filtroStatus} onChange={e => setFiltroStatus(e.target.value)} className={inputCls}>
@@ -157,7 +157,7 @@ export default function IntegracaoTab() {
         </div>
         <table className="w-full text-xs">
           <thead>
-            <tr className="border-b border-[#1f1f1f] text-[#b3b3b3] uppercase tracking-wider">
+            <tr className="border-b border-[#4c4c4c] text-[#b3b3b3] uppercase tracking-wider">
               <th className="text-left py-2 font-semibold">Evento</th>
               <th className="text-left py-2 font-semibold">Documento</th>
               <th className="text-left py-2 font-semibold">Sacado</th>
@@ -168,7 +168,7 @@ export default function IntegracaoTab() {
           </thead>
           <tbody>
             {pendencias.map(p => (
-              <tr key={p.id} className="border-b border-[#141414] hover:bg-[#111111]">
+              <tr key={p.id} className="border-b border-[#434343] hover:bg-[#353535]">
                 <td className="py-2 text-white">{p.evento}</td>
                 <td className="py-2 text-[#d1d1d1]">{p.payload_json?.documento || '—'}</td>
                 <td className="py-2 text-[#d1d1d1] max-w-[200px] truncate">{p.payload_json?.sacado || '—'}</td>

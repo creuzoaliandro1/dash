@@ -138,9 +138,9 @@ export default function ContaRegistradoModal({ onClose }) {
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg w-full max-w-[95vw] h-[90vh] flex flex-col">
+      <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg w-full max-w-[95vw] h-[90vh] flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#1f1f1f]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#4c4c4c]">
           <div>
             <h2 className="text-lg font-semibold text-white">Conta Capt — Registros</h2>
             <p className="text-xs text-[#b3b3b3] mt-0.5">
@@ -149,20 +149,20 @@ export default function ContaRegistradoModal({ onClose }) {
           </div>
           <button
             onClick={onClose}
-            className="px-3 py-1.5 bg-[#1a1a1a] text-white text-sm border border-[#2a2a2a] rounded hover:bg-[#222222] transition"
+            className="px-3 py-1.5 bg-[#3c3c3c] text-white text-sm border border-[#555555] rounded hover:bg-[#434343] transition"
           >
             Fechar
           </button>
         </div>
 
         {/* Busca */}
-        <div className="px-6 py-3 border-b border-[#1f1f1f]">
+        <div className="px-6 py-3 border-b border-[#4c4c4c]">
           <input
             type="text"
             placeholder="Buscar por nosso número, seu número, documento, pagador, CPF/CNPJ, status…"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+            className="w-full px-4 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
           />
         </div>
 
@@ -181,11 +181,11 @@ export default function ContaRegistradoModal({ onClose }) {
           ) : (
             <table className="text-xs text-white border-collapse">
               <thead className="sticky top-0 z-10">
-                <tr className="bg-[#141414]">
+                <tr className="bg-[#373737]">
                   {COLUMNS.map((c) => (
                     <th
                       key={c.key}
-                      className="text-left font-semibold text-[#d1d1d1] px-3 py-2 border-b border-[#2a2a2a] whitespace-nowrap"
+                      className="text-left font-semibold text-[#d1d1d1] px-3 py-2 border-b border-[#555555] whitespace-nowrap"
                     >
                       {c.label}
                     </th>
@@ -194,7 +194,7 @@ export default function ContaRegistradoModal({ onClose }) {
               </thead>
               <tbody>
                 {filtrados.map((r) => (
-                  <tr key={r.id} className="hover:bg-[#111111] border-b border-[#1a1a1a]">
+                  <tr key={r.id} className="hover:bg-[#353535] border-b border-[#484848]">
                     {COLUMNS.map((c) => (
                       <td key={c.key} className="px-3 py-1.5 whitespace-nowrap text-[#d4d4d4]">
                         {fmt(r[c.key])}

@@ -54,7 +54,7 @@ export default function LoginPage({ onLoginSuccess }) {
     <div className="flex items-center justify-center h-screen bg-black">
       <div className="w-full max-w-md">
         {/* Card */}
-        <div className="bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg p-7">
+        <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg p-7">
           {/* Brand */}
           <div className="mb-6">
             <h1 className="text-lg font-semibold text-white">Capt</h1>
@@ -73,7 +73,7 @@ export default function LoginPage({ onLoginSuccess }) {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="seu@email.com"
                 autoComplete="username"
-                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+                className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
                 disabled={loading}
               />
             </div>
@@ -88,7 +88,7 @@ export default function LoginPage({ onLoginSuccess }) {
                 onChange={(e) => setPass(e.target.value)}
                 placeholder="••••••••"
                 autoComplete="current-password"
-                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+                className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
                 disabled={loading}
               />
             </div>

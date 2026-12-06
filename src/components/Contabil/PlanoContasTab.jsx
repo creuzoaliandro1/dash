@@ -3,7 +3,7 @@ import * as ctb from '../../services/contabilService'
 
 const TIPOS = ['ativo', 'passivo', 'patrimonio_liquido', 'receita', 'custo', 'despesa', 'apuracao']
 
-const inputCls = 'w-full px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-[#444] outline-none'
+const inputCls = 'w-full px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-[#696969] outline-none'
 
 export default function PlanoContasTab() {
   const [contas, setContas] = useState([])
@@ -65,10 +65,10 @@ export default function PlanoContasTab() {
 
       {erro && !modal && <p className="text-xs text-red-400 mb-3">{erro}</p>}
 
-      <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg overflow-hidden">
+      <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg overflow-hidden">
         <table className="w-full text-xs">
           <thead>
-            <tr className="border-b border-[#1f1f1f] text-[#b3b3b3] uppercase tracking-wider">
+            <tr className="border-b border-[#4c4c4c] text-[#b3b3b3] uppercase tracking-wider">
               <th className="text-left px-4 py-2.5 font-semibold">Código / Conta</th>
               <th className="text-left px-3 py-2.5 font-semibold">Tipo</th>
               <th className="text-left px-3 py-2.5 font-semibold">Natureza</th>
@@ -79,7 +79,7 @@ export default function PlanoContasTab() {
           </thead>
           <tbody>
             {visiveis.map(c => (
-              <tr key={c.id} className={`border-b border-[#141414] hover:bg-[#111111] ${!c.ativo ? 'opacity-40' : ''}`}>
+              <tr key={c.id} className={`border-b border-[#434343] hover:bg-[#353535] ${!c.ativo ? 'opacity-40' : ''}`}>
                 <td className="px-4 py-2" style={{ paddingLeft: `${16 + (c.nivel - 1) * 16}px` }}>
                   <span className="text-[#b3b3b3] mr-2">{c.codigo}</span>
                   <span className={c.aceita_lancamento ? 'text-white' : 'text-[#d1d1d1] font-semibold'}>{c.nome}</span>
@@ -106,7 +106,7 @@ export default function PlanoContasTab() {
 
       {modal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50" onClick={() => setModal(false)}>
-          <div className="bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg p-5 w-[440px]" onClick={e => e.stopPropagation()}>
+          <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg p-5 w-[440px]" onClick={e => e.stopPropagation()}>
             <h3 className="text-sm font-semibold text-white mb-4">Nova Conta Contábil</h3>
             <div className="flex flex-col gap-3">
               <div className="grid grid-cols-2 gap-3">
@@ -161,7 +161,7 @@ export default function PlanoContasTab() {
               )}
               {erro && <p className="text-xs text-red-400">{erro}</p>}
               <div className="flex justify-end gap-2 mt-1">
-                <button onClick={() => setModal(false)} className="px-3 py-1.5 border border-[#2a2a2a] text-[#d1d1d1] rounded text-xs hover:text-white transition">Cancelar</button>
+                <button onClick={() => setModal(false)} className="px-3 py-1.5 border border-[#555555] text-[#d1d1d1] rounded text-xs hover:text-white transition">Cancelar</button>
                 <button onClick={salvar} className="px-3 py-1.5 bg-white text-black rounded text-xs font-semibold hover:bg-gray-200 transition">Salvar</button>
               </div>
             </div>

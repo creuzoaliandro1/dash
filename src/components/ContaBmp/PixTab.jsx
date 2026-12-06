@@ -18,14 +18,14 @@ export default function PixTab() {
 
   return (
     <div className="w-full">
-      <div className="flex gap-1 mb-3 border-b border-[#1f1f1f] overflow-x-auto">
+      <div className="flex gap-1 mb-3 border-b border-[#4c4c4c] overflow-x-auto">
         {SUBTABS.map(([id, label]) => (
           <button
             key={id}
             type="button"
             onClick={() => setSubtab(id)}
             className={`px-4 py-2.5 text-sm font-medium transition rounded-t-md whitespace-nowrap ${
-              subtab === id ? 'bg-[#1a1a1a] text-white' : 'text-[#d1d1d1] hover:text-white'
+              subtab === id ? 'bg-[#3c3c3c] text-white' : 'text-[#d1d1d1] hover:text-white'
             }`}
           >
             {label}

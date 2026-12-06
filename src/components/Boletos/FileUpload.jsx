@@ -177,10 +177,10 @@ export default function FileUpload({ userId, onShowPreview, onImportError, userT
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
         style={{ height: '36px', width: '110px', flexShrink: 0, minWidth: '110px' }}
-        className={`flex items-center justify-center bg-[#0a0a0a] border-2 border-dashed rounded-lg px-4 transition cursor-pointer ${
+        className={`flex items-center justify-center bg-[#2f2f2f] border-2 border-dashed rounded-lg px-4 transition cursor-pointer ${
           isDragging
-            ? 'border-white bg-[#111111]'
-            : 'border-[#2a2a2a] hover:border-[#333333]'
+            ? 'border-white bg-[#353535]'
+            : 'border-[#555555] hover:border-[#5c5c5c]'
         } ${isLoading ? 'opacity-50 pointer-events-none' : ''}`}
       >
         {uploadProgress ? (
@@ -218,7 +218,7 @@ export default function FileUpload({ userId, onShowPreview, onImportError, userT
           className={`flex items-center justify-center shrink-0 text-xs font-medium border rounded transition cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed ${
             importadosActive
               ? 'bg-[#1a7f1a] text-white border-[#2a9a2a] hover:bg-[#1d8a1d]'
-              : 'bg-[#1a1a1a] text-white border-[#2a2a2a] hover:bg-[#222222]'
+              : 'bg-[#3c3c3c] text-white border-[#555555] hover:bg-[#434343]'
           }`}
           title="Mostrar boletos importados (capt_boletos)"
         >
@@ -235,7 +235,7 @@ export default function FileUpload({ userId, onShowPreview, onImportError, userT
           className={`flex items-center justify-center shrink-0 text-xs font-medium border rounded transition cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed ${
             contaCaptActive
               ? 'bg-[#1a7f1a] text-white border-[#2a9a2a] hover:bg-[#1d8a1d]'
-              : 'bg-[#1a1a1a] text-white border-[#2a2a2a] hover:bg-[#222222]'
+              : 'bg-[#3c3c3c] text-white border-[#555555] hover:bg-[#434343]'
           }`}
           title={contaCaptActive ? 'Desativar Conta Capt' : 'Ver registros (capt_registrado)'}
         >
@@ -252,7 +252,7 @@ export default function FileUpload({ userId, onShowPreview, onImportError, userT
           className={`flex items-center justify-center shrink-0 text-xs font-medium border rounded transition cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed ${
             bbActive
               ? 'bg-[#1a7f1a] text-white border-[#2a9a2a] hover:bg-[#1d8a1d]'
-              : 'bg-[#1a1a1a] text-white border-[#2a2a2a] hover:bg-[#222222]'
+              : 'bg-[#3c3c3c] text-white border-[#555555] hover:bg-[#434343]'
           }`}
           title="Boletos registrados no Banco do Brasil (estado atual consultado na API do BB)"
         >
@@ -269,7 +269,7 @@ export default function FileUpload({ userId, onShowPreview, onImportError, userT
           className={`flex items-center justify-center shrink-0 text-xs font-medium border rounded transition cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed ${
             efactorActive
               ? 'bg-[#1a7f1a] text-white border-[#2a9a2a] hover:bg-[#1d8a1d]'
-              : 'bg-[#1a1a1a] text-white border-[#2a2a2a] hover:bg-[#222222]'
+              : 'bg-[#3c3c3c] text-white border-[#555555] hover:bg-[#434343]'
           }`}
           title={efactorActive ? 'Desativar Efactor' : 'Ativar Efactor'}
         >

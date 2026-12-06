@@ -269,7 +269,7 @@ export default function RemessasPage() {
         </div>
         <button
           onClick={load}
-          className="px-3 py-2 text-xs text-[#d1d1d1] hover:text-white border border-[#2a2a2a] rounded transition"
+          className="px-3 py-2 text-xs text-[#d1d1d1] hover:text-white border border-[#555555] rounded transition"
           title="Recarregar"
         >
           Atualizar
@@ -284,7 +284,7 @@ export default function RemessasPage() {
             placeholder="Buscar por arquivo, cedente ou código..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+            className="w-full px-4 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
           />
           <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#b3b3b3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -295,7 +295,7 @@ export default function RemessasPage() {
         <div className="relative">
           <button
             onClick={() => setOpenFilterMenu((o) => !o)}
-            className={`px-4 py-2 border text-xs rounded transition flex items-center gap-1.5 whitespace-nowrap ${activeFilters > 0 ? 'border-white text-white bg-[#111111]' : 'border-[#2a2a2a] text-[#e5e5e5] hover:bg-[#111111]'}`}
+            className={`px-4 py-2 border text-xs rounded transition flex items-center gap-1.5 whitespace-nowrap ${activeFilters > 0 ? 'border-white text-white bg-[#353535]' : 'border-[#555555] text-[#e5e5e5] hover:bg-[#353535]'}`}
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h18M6 10h12M10 16h4" />
@@ -308,13 +308,13 @@ export default function RemessasPage() {
           {openFilterMenu && (
             <>
               <div className="fixed inset-0 z-10" onClick={() => setOpenFilterMenu(false)} />
-              <div className="absolute right-0 mt-1 w-72 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg shadow-lg z-20 p-3 flex flex-col gap-3">
+              <div className="absolute right-0 mt-1 w-72 bg-[#2f2f2f] border border-[#555555] rounded-lg shadow-lg z-20 p-3 flex flex-col gap-3">
                 <div>
                   <label className="block text-[11px] text-[#b3b3b3] mb-1">Cedente</label>
                   <select
                     value={cedenteFilter}
                     onChange={(e) => setCedenteFilter(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition"
+                    className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition"
                   >
                     <option value="">Todos os cedentes</option>
                     {cedenteOptions.map((o) => (
@@ -327,13 +327,13 @@ export default function RemessasPage() {
                   <div className="flex items-center gap-2">
                     <input
                       type="date" value={dataIni} onChange={(e) => setDataIni(e.target.value)}
-                      className="flex-1 px-2 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition"
+                      className="flex-1 px-2 py-2 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition"
                       title="Data início"
                     />
                     <span className="text-[#b3b3b3] text-xs">até</span>
                     <input
                       type="date" value={dataFim} onChange={(e) => setDataFim(e.target.value)}
-                      className="flex-1 px-2 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition"
+                      className="flex-1 px-2 py-2 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition"
                       title="Data fim"
                     />
                   </div>
@@ -367,11 +367,11 @@ export default function RemessasPage() {
           {openActionsMenu && (
             <>
               <div className="fixed inset-0 z-10" onClick={() => setOpenActionsMenu(false)} />
-              <div className="absolute right-0 mt-1 w-60 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg shadow-lg z-20 py-1">
+              <div className="absolute right-0 mt-1 w-60 bg-[#2f2f2f] border border-[#555555] rounded-lg shadow-lg z-20 py-1">
                 <button
                   onClick={handleBaixarZip}
                   disabled={selectedRows.size === 0}
-                  className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#111111] transition disabled:opacity-40"
+                  className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#353535] transition disabled:opacity-40"
                 >
                   Baixar .zip das selecionadas ({selectedRows.size})
                 </button>
@@ -388,10 +388,10 @@ export default function RemessasPage() {
       </div>
 
       {/* Tabela */}
-      <div className="flex-1 min-h-0 overflow-auto border border-[#1f1f1f] rounded-lg">
+      <div className="flex-1 min-h-0 overflow-auto border border-[#4c4c4c] rounded-lg">
         <table className="w-full text-sm">
-          <thead className="sticky top-0 bg-[#0a0a0a] z-10">
-            <tr className="text-left text-[#b3b3b3] border-b border-[#1f1f1f]">
+          <thead className="sticky top-0 bg-[#2f2f2f] z-10">
+            <tr className="text-left text-[#b3b3b3] border-b border-[#4c4c4c]">
               <th className="px-4 py-3 w-10">
                 <input
                   type="checkbox"
@@ -413,7 +413,7 @@ export default function RemessasPage() {
               <tr><td colSpan={6} className="px-4 py-8 text-center text-[#b3b3b3]">Nenhuma remessa encontrada.</td></tr>
             )}
             {pagina.map((r) => (
-              <tr key={r.ID} className={`border-b border-[#141414] hover:bg-[#111111] transition ${selectedRows.has(r.ID) ? 'bg-[#0d0d0d]' : ''}`}>
+              <tr key={r.ID} className={`border-b border-[#434343] hover:bg-[#353535] transition ${selectedRows.has(r.ID) ? 'bg-[#313131]' : ''}`}>
                 <td className="px-4 py-2.5">
                   <input
                     type="checkbox"
@@ -429,7 +429,7 @@ export default function RemessasPage() {
                 </td>
                 <td className="px-4 py-2.5 text-[#d1d1d1] whitespace-nowrap">{formatDataHora(r.DATA_ENVIO || r.DATA_REMESSA)}</td>
                 <td className="px-4 py-2.5">
-                  <span className="px-2 py-0.5 rounded text-xs bg-[#111111] border border-[#2a2a2a] text-[#d1d1d1]">{r.STATUS || '—'}</span>
+                  <span className="px-2 py-0.5 rounded text-xs bg-[#353535] border border-[#555555] text-[#d1d1d1]">{r.STATUS || '—'}</span>
                 </td>
                 <td className="px-4 py-2.5 text-right">
                   {r.CAMINHO_STORAGE ? (
@@ -457,11 +457,11 @@ export default function RemessasPage() {
           <div className="flex gap-2">
             <button
               onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1}
-              className="px-3 py-1.5 border border-[#2a2a2a] rounded hover:bg-[#111111] transition disabled:opacity-40"
+              className="px-3 py-1.5 border border-[#555555] rounded hover:bg-[#353535] transition disabled:opacity-40"
             >Anterior</button>
             <button
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page >= totalPages}
-              className="px-3 py-1.5 border border-[#2a2a2a] rounded hover:bg-[#111111] transition disabled:opacity-40"
+              className="px-3 py-1.5 border border-[#555555] rounded hover:bg-[#353535] transition disabled:opacity-40"
             >Próxima</button>
           </div>
         </div>

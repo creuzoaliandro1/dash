@@ -488,7 +488,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
     return n
   }, [selecionados, filtrados])
 
-  const inputData = 'w-full px-2 py-1 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none [color-scheme:dark]'
+  const inputData = 'w-full px-2 py-1 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none [color-scheme:dark]'
 
   return (
     <div className="flex flex-col gap-3 flex-1 min-h-0">
@@ -498,7 +498,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
           placeholder="Buscar por nosso número, seu número, documento, pagador, CPF/CNPJ, status…"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="flex-1 px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+          className="flex-1 px-4 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
         />
         <span className="text-xs text-[#b3b3b3] whitespace-nowrap">
           {loading ? 'carregando…' : `${filtrados.length} de ${registros.length} registro(s)`}
@@ -510,7 +510,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
           onClick={handleSync}
           disabled={syncing || loading}
           title="Sincronizar Nº Lançamento (OPEITE)"
-          className="flex items-center gap-1.5 px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white text-sm hover:border-white hover:bg-[#1a1a1a] transition disabled:opacity-50 whitespace-nowrap"
+          className="flex items-center gap-1.5 px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white text-sm hover:border-white hover:bg-[#3c3c3c] transition disabled:opacity-50 whitespace-nowrap"
         >
           <svg className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -524,7 +524,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
             type="button"
             onClick={() => setShowFilter((v) => !v)}
             title="Filtros"
-            className="flex items-center gap-1.5 px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white text-sm hover:border-white hover:bg-[#1a1a1a] transition whitespace-nowrap"
+            className="flex items-center gap-1.5 px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white text-sm hover:border-white hover:bg-[#3c3c3c] transition whitespace-nowrap"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L14 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 018 21v-7.586L3.293 6.707A1 1 0 013 6V4z" />
@@ -534,7 +534,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
           {showFilter && (
             <>
               <div className="fixed inset-0 z-10" onClick={() => setShowFilter(false)} />
-              <div className="absolute right-0 mt-1 z-20 w-80 max-h-[32rem] overflow-auto bg-[#0f0f0f] border border-[#2a2a2a] rounded-md shadow-lg p-3">
+              <div className="absolute right-0 mt-1 z-20 w-80 max-h-[32rem] overflow-auto bg-[#333333] border border-[#555555] rounded-md shadow-lg p-3">
                 <div className="flex items-center justify-between mb-2">
                   <p className="text-[11px] uppercase tracking-wider text-[#b3b3b3]">Filtros</p>
                   {filtrosAtivos > 0 && (
@@ -551,7 +551,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                   placeholder="Digite ou selecione (ex.: 0964630-Carretão)"
                   value={contaFiltro}
                   onChange={(e) => setContaFiltro(e.target.value)}
-                  className="w-full px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs placeholder-[#b3b3b3] focus:border-white outline-none"
+                  className="w-full px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs placeholder-[#b3b3b3] focus:border-white outline-none"
                 />
                 <datalist id="conta-capt-contas">
                   {contasDisponiveis.map((c) => (
@@ -573,7 +573,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                   <input type="date" value={emissaoAte} onChange={(e) => setEmissaoAte(e.target.value)} className={inputData} />
                 </div>
 
-                <div className="my-3 border-t border-[#1f1f1f]" />
+                <div className="my-3 border-t border-[#4c4c4c]" />
                 <label className="flex items-center gap-2 cursor-pointer text-sm text-white">
                   <input
                     type="checkbox"
@@ -588,7 +588,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                     ? 'Marcado: mostra todos os registros importados.'
                     : 'Desmarcado: mostra só os sem Nº Lançamento.'}
                 </p>
-                <div className="my-2 border-t border-[#1f1f1f]" />
+                <div className="my-2 border-t border-[#4c4c4c]" />
                 <p className="text-[11px] uppercase tracking-wider text-[#b3b3b3] mb-2">Status do boleto</p>
                 <div className="flex flex-col gap-1.5">
                   {statusDisponiveis.length === 0 && (
@@ -624,7 +624,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
           onClick={() => remessaInputRef.current?.click()}
           disabled={loading}
           title="Importar remessa de troca de cedente (CNAB400)"
-          className="flex items-center gap-1.5 px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white text-sm hover:border-white hover:bg-[#1a1a1a] transition disabled:opacity-50 whitespace-nowrap"
+          className="flex items-center gap-1.5 px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white text-sm hover:border-white hover:bg-[#3c3c3c] transition disabled:opacity-50 whitespace-nowrap"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12" />
@@ -638,7 +638,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
             type="button"
             onClick={() => setShowAcoes((v) => !v)}
             title="Ações"
-            className="flex items-center gap-1.5 px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white text-sm hover:border-white hover:bg-[#1a1a1a] transition whitespace-nowrap"
+            className="flex items-center gap-1.5 px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white text-sm hover:border-white hover:bg-[#3c3c3c] transition whitespace-nowrap"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6a1 1 0 100-2 1 1 0 000 2zm0 7a1 1 0 100-2 1 1 0 000 2zm0 7a1 1 0 100-2 1 1 0 000 2z" />
@@ -648,12 +648,12 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
           {showAcoes && (
             <>
               <div className="fixed inset-0 z-10" onClick={() => setShowAcoes(false)} />
-              <div className="absolute right-0 mt-1 z-20 w-60 bg-[#0f0f0f] border border-[#2a2a2a] rounded-md shadow-lg p-1">
+              <div className="absolute right-0 mt-1 z-20 w-60 bg-[#333333] border border-[#555555] rounded-md shadow-lg p-1">
                 <button
                   type="button"
                   onClick={exportarExcel}
                   disabled={selecionados.size === 0}
-                  className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm text-white rounded hover:bg-[#1a1a1a] transition disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm text-white rounded hover:bg-[#3c3c3c] transition disabled:opacity-40 disabled:hover:bg-transparent"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
@@ -664,7 +664,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                   type="button"
                   onClick={handleAntecipar}
                   disabled={selecionados.size === 0 || antecipando}
-                  className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm text-white rounded hover:bg-[#1a1a1a] transition disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm text-white rounded hover:bg-[#3c3c3c] transition disabled:opacity-40 disabled:hover:bg-transparent"
                 >
                   <span className="w-4 text-center">💰</span>
                   {antecipando ? 'Processando…' : 'Antecipar'}
@@ -674,7 +674,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                   onClick={gerarRelatorioConciliacao}
                   disabled={gerandoRel}
                   title="Sugere lançamentos OPEITE parecidos (valor/vencimento próximos) para os registros sem Nº Lançamento. Não altera dados."
-                  className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm text-white rounded hover:bg-[#1a1a1a] transition disabled:opacity-40 disabled:hover:bg-transparent"
+                  className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm text-white rounded hover:bg-[#3c3c3c] transition disabled:opacity-40 disabled:hover:bg-transparent"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -685,7 +685,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                   <button
                     type="button"
                     onClick={() => { setSelecionados(new Set()); setShowAcoes(false) }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm text-[#d1d1d1] rounded hover:bg-[#1a1a1a] transition"
+                    className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm text-[#d1d1d1] rounded hover:bg-[#3c3c3c] transition"
                   >
                     Limpar seleção
                   </button>
@@ -707,7 +707,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
         const total = remessa.titulos.reduce((s, t) => s + t.valor, 0)
         const contaLabel = contasDisponiveis.find((c) => c.conta === remessa.conta)?.label || remessa.conta
         return (
-          <div className="bg-[#0f0f0f] border border-[#2a2a2a] rounded-lg p-3 flex flex-col gap-2">
+          <div className="bg-[#333333] border border-[#555555] rounded-lg p-3 flex flex-col gap-2">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-sm text-white font-medium truncate">
@@ -740,9 +740,9 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                 </button>
               </div>
             </div>
-            <div className="max-h-48 overflow-auto border border-[#1f1f1f] rounded">
+            <div className="max-h-48 overflow-auto border border-[#4c4c4c] rounded">
               <table className="w-full text-xs text-white border-collapse">
-                <thead className="sticky top-0 bg-[#141414]">
+                <thead className="sticky top-0 bg-[#373737]">
                   <tr className="text-left text-[#d1d1d1]">
                     <th className="px-2 py-1.5 font-semibold">Seq.</th>
                     <th className="px-2 py-1.5 font-semibold">Nosso número</th>
@@ -757,7 +757,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                 </thead>
                 <tbody>
                   {remessa.titulos.map((t) => (
-                    <tr key={t.sequencia} className="border-t border-[#1a1a1a] text-[#d4d4d4]">
+                    <tr key={t.sequencia} className="border-t border-[#484848] text-[#d4d4d4]">
                       <td className="px-2 py-1 whitespace-nowrap">{t.sequencia}</td>
                       <td className="px-2 py-1 whitespace-nowrap">{t.nossoNumero}-{t.nossoNumeroDv}</td>
                       <td className="px-2 py-1 whitespace-nowrap">{t.seuNumero}</td>
@@ -786,7 +786,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
         </div>
       )}
 
-      <div className="flex-1 min-h-0 overflow-auto bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg">
+      <div className="flex-1 min-h-0 overflow-auto bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg">
         {loading ? (
           <div className="flex items-center justify-center h-full text-[#b3b3b3] text-sm">Carregando registros…</div>
         ) : error ? (
@@ -800,8 +800,8 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
         ) : (
           <table className="text-xs text-white border-collapse">
             <thead className="sticky top-0 z-10">
-              <tr className="bg-[#141414]">
-                <th className="px-3 py-2 border-b border-[#2a2a2a] w-8">
+              <tr className="bg-[#373737]">
+                <th className="px-3 py-2 border-b border-[#555555] w-8">
                   <input
                     type="checkbox"
                     checked={filtrados.length > 0 && filtrados.every((r) => selecionados.has(r.id))}
@@ -814,7 +814,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                     key={c.key}
                     onClick={() => toggleSort(c.key)}
                     title="Ordenar"
-                    className="text-left font-semibold text-[#d1d1d1] px-3 py-2 border-b border-[#2a2a2a] whitespace-nowrap cursor-pointer select-none hover:text-white"
+                    className="text-left font-semibold text-[#d1d1d1] px-3 py-2 border-b border-[#555555] whitespace-nowrap cursor-pointer select-none hover:text-white"
                   >
                     <span className="inline-flex items-center gap-1">
                       {c.label}
@@ -826,7 +826,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
             </thead>
             <tbody>
               {filtrados.map((r) => (
-                <tr key={r.id} className={`border-b border-[#1a1a1a] ${selecionados.has(r.id) ? 'bg-[#161616]' : 'hover:bg-[#111111]'}`}>
+                <tr key={r.id} className={`border-b border-[#484848] ${selecionados.has(r.id) ? 'bg-[#393939]' : 'hover:bg-[#353535]'}`}>
                   <td className="px-3 py-1.5 w-8">
                     <input
                       type="checkbox"

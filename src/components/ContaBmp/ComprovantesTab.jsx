@@ -58,7 +58,7 @@ export default function ComprovantesTab() {
         </form>
 
         {comprovante && (
-          <pre className="mt-2 p-3 bg-[#111111] border border-[#2a2a2a] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[420px]">
+          <pre className="mt-2 p-3 bg-[#353535] border border-[#555555] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[420px]">
             {JSON.stringify(comprovante, null, 2)}
           </pre>
         )}

@@ -262,7 +262,7 @@ export default function CadastroPage() {
             onChange={(e) => setEditValue(e.target.value)}
             onBlur={handleCellSave}
             onKeyDown={handleCellKeyDown}
-            className="w-full px-1.5 py-1 bg-[#111111] border border-white rounded text-[#e5e5e5] text-xs outline-none"
+            className="w-full px-1.5 py-1 bg-[#353535] border border-white rounded text-[#e5e5e5] text-xs outline-none"
           >
             <option value="">—</option>
             {col.options.map((opt) => (
@@ -279,7 +279,7 @@ export default function CadastroPage() {
           onChange={(e) => setEditValue(e.target.value)}
           onBlur={handleCellSave}
           onKeyDown={handleCellKeyDown}
-          className="w-full px-1.5 py-1 bg-[#111111] border border-white rounded text-[#e5e5e5] text-xs outline-none"
+          className="w-full px-1.5 py-1 bg-[#353535] border border-white rounded text-[#e5e5e5] text-xs outline-none"
         />
       )
     }
@@ -287,7 +287,7 @@ export default function CadastroPage() {
     return (
       <div
         onClick={() => handleCellClick(conta, col)}
-        className={`px-1.5 py-1 rounded cursor-text truncate text-[#d1d1d1] hover:bg-[#1a1a1a] hover:text-[#d4d4d4] transition min-h-[22px] ${
+        className={`px-1.5 py-1 rounded cursor-text truncate text-[#d1d1d1] hover:bg-[#3c3c3c] hover:text-[#d4d4d4] transition min-h-[22px] ${
           status === 'error' ? 'ring-1 ring-red-800' : ''
         }`}
         title="Clique para editar"
@@ -317,7 +317,7 @@ export default function CadastroPage() {
         </button>
       </div>
 
-      <div className="flex-1 min-h-0 overflow-auto bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg">
+      <div className="flex-1 min-h-0 overflow-auto bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg">
         {loading ? (
           <div className="flex items-center justify-center h-full text-[#b3b3b3] text-sm">Carregando contas…</div>
         ) : error ? (
@@ -327,24 +327,24 @@ export default function CadastroPage() {
         ) : (
           <table className="text-xs border-collapse w-full">
             <thead className="sticky top-0 z-10">
-              <tr className="bg-[#141414]">
+              <tr className="bg-[#373737]">
                 {COLUMNS.map((col) => (
                   <th
                     key={col.key}
                     style={{ minWidth: col.width }}
-                    className="text-left font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2 border-b border-[#2a2a2a] whitespace-nowrap"
+                    className="text-left font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2 border-b border-[#555555] whitespace-nowrap"
                   >
                     {col.label}
                   </th>
                 ))}
-                <th className="text-center font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2 border-b border-[#2a2a2a] whitespace-nowrap">
+                <th className="text-center font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2 border-b border-[#555555] whitespace-nowrap">
                   Ações
                 </th>
               </tr>
             </thead>
             <tbody>
               {contas.map((conta) => (
-                <tr key={conta.id} className="border-b border-[#1a1a1a] hover:bg-[#0f0f0f]">
+                <tr key={conta.id} className="border-b border-[#484848] hover:bg-[#333333]">
                   {COLUMNS.map((col) => (
                     <td key={col.key} style={{ minWidth: col.width }} className="px-2 py-0.5">
                       {renderCell(conta, col)}
@@ -369,7 +369,7 @@ export default function CadastroPage() {
       {/* Modal Nova conta */}
       {showNewModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg max-w-md w-full p-6">
+          <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg max-w-md w-full p-6">
             <h2 className="text-white text-sm font-semibold mb-1">Nova conta</h2>
             <p className="text-xs text-[#d1d1d1] mb-4">
               Cria o registro em CONTAS e já provisiona o login (Supabase Auth) com a senha padrão{' '}
@@ -384,7 +384,7 @@ export default function CadastroPage() {
                   type="text"
                   value={newNome}
                   onChange={(e) => setNewNome(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
+                  className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
                   disabled={creating}
                 />
               </div>
@@ -395,7 +395,7 @@ export default function CadastroPage() {
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
                   placeholder="email@exemplo.com"
-                  className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
+                  className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
                   disabled={creating}
                 />
               </div>
@@ -415,7 +415,7 @@ export default function CadastroPage() {
                 <button
                   type="button"
                   onClick={() => setShowNewModal(false)}
-                  className="flex-1 px-3 py-2 bg-[#111111] border border-[#2a2a2a] text-white text-sm rounded-md hover:border-white transition"
+                  className="flex-1 px-3 py-2 bg-[#353535] border border-[#555555] text-white text-sm rounded-md hover:border-white transition"
                   disabled={creating}
                 >
                   Fechar

@@ -4,11 +4,11 @@
 
 :root {
   --bg: #000000;
-  --surface: #0a0a0a;
-  --surface-2: #111111;
-  --surface-3: #1a1a1a;
-  --border: #1f1f1f;
-  --border-strong: #2a2a2a;
+  --surface: #2f2f2f;
+  --surface-2: #353535;
+  --surface-3: #3c3c3c;
+  --border: #4c4c4c;
+  --border-strong: #555555;
   --text: #ffffff;
   --text-2: #d1d1d1;
   --text-3: #b3b3b3;
@@ -122,9 +122,9 @@ body {
 }
 
 .badge.atrasado {
-  background: #262626;
+  background: #474747;
   color: #fff;
-  border-color: #404040;
+  border-color: #666666;
 }
 
 .badge.atrasado .dot {
@@ -176,4 +176,12 @@ body {
     transform: translateX(0);
     opacity: 1;
   }
+}
+
+/* Moldura em cards e botões que não declaram borda: branco translúcido, sempre um
+   pouco mais claro que o próprio fundo (vale também para botões coloridos).
+   Bolinhas e barras (rounded-full) e botões sem fundo ficam de fora. */
+button:is([class^="bg-"], [class*=" bg-"]):not([class*="border"]):not([class*="bg-transparent"]),
+div:is([class^="bg-"], [class*=" bg-"])[class*="rounded"]:not([class*="border"]):not([class*="rounded-full"]):not([class*="bg-transparent"]):not([class*="bg-black"]) {
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }

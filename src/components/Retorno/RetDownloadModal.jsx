@@ -98,9 +98,9 @@ export default function RetDownloadModal({ onClose }) {
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={onClose}>
-      <div className="bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg w-full max-w-3xl max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg w-full max-w-3xl max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
         {/* Cabeçalho */}
-        <div className="flex items-center justify-between px-5 py-3 border-b border-[#1f1f1f]">
+        <div className="flex items-center justify-between px-5 py-3 border-b border-[#4c4c4c]">
           <div>
             <h2 className="text-white font-semibold text-sm">Arquivos de retorno (.RET)</h2>
             <p className="text-[#b3b3b3] text-xs mt-0.5">
@@ -122,29 +122,29 @@ export default function RetDownloadModal({ onClose }) {
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Pesquisar..."
-            className="flex-1 px-3 py-1 bg-[#111111] border border-[#2a2a2a] rounded text-white placeholder-[#b3b3b3] text-xs focus:border-white outline-none transition"
+            className="flex-1 px-3 py-1 bg-[#353535] border border-[#555555] rounded text-white placeholder-[#b3b3b3] text-xs focus:border-white outline-none transition"
           />
           <div className="relative">
             <button
               onClick={() => setOpenMenu(o => !o)}
               disabled={!!progresso || loading}
-              className="text-xs text-[#d1d1d1] hover:text-white border border-[#2a2a2a] rounded px-2.5 py-1 transition disabled:opacity-50"
+              className="text-xs text-[#d1d1d1] hover:text-white border border-[#555555] rounded px-2.5 py-1 transition disabled:opacity-50"
             >
               {progresso || 'Ações ▾'}
             </button>
             {openMenu && (
-              <div className="absolute right-0 mt-1 w-60 bg-[#111111] border border-[#2a2a2a] rounded-lg shadow-lg z-20">
+              <div className="absolute right-0 mt-1 w-60 bg-[#353535] border border-[#555555] rounded-lg shadow-lg z-20">
                 {sel.size > 0 && (
                   <button
                     onClick={() => baixarZip(arquivos.filter(a => sel.has(a.key)))}
-                    className="block w-full text-left px-3 py-2 text-xs text-[#d1d1d1] hover:bg-[#1a1a1a] hover:text-white transition"
+                    className="block w-full text-left px-3 py-2 text-xs text-[#d1d1d1] hover:bg-[#3c3c3c] hover:text-white transition"
                   >
                     📦 Baixar selecionados em .zip ({sel.size})
                   </button>
                 )}
                 <button
                   onClick={() => baixarZip(lista)}
-                  className="block w-full text-left px-3 py-2 text-xs text-[#d1d1d1] hover:bg-[#1a1a1a] hover:text-white transition"
+                  className="block w-full text-left px-3 py-2 text-xs text-[#d1d1d1] hover:bg-[#3c3c3c] hover:text-white transition"
                 >
                   📦 Baixar todos em .zip ({lista.length})
                 </button>
@@ -159,8 +159,8 @@ export default function RetDownloadModal({ onClose }) {
           {!loading && !lista.length && !erro && <p className="text-[#b3b3b3] text-xs py-6 text-center">Nenhum arquivo encontrado.</p>}
           {lista.length > 0 && (
             <table className="w-full text-xs">
-              <thead className="sticky top-0 bg-[#0a0a0a]">
-                <tr className="text-[#b3b3b3] text-left border-b border-[#1f1f1f]">
+              <thead className="sticky top-0 bg-[#2f2f2f]">
+                <tr className="text-[#b3b3b3] text-left border-b border-[#4c4c4c]">
                   <th className="py-2 w-8">
                     <input type="checkbox" checked={todosMarcados} onChange={toggleTodos} className="w-4 h-4 cursor-pointer accent-white" />
                   </th>
@@ -171,7 +171,7 @@ export default function RetDownloadModal({ onClose }) {
               </thead>
               <tbody>
                 {lista.map(a => (
-                  <tr key={a.key} onClick={() => toggle(a.key)} className={`border-b border-[#141414] cursor-pointer hover:bg-[#111111] ${sel.has(a.key) ? 'bg-[#141414]' : ''}`}>
+                  <tr key={a.key} onClick={() => toggle(a.key)} className={`border-b border-[#434343] cursor-pointer hover:bg-[#353535] ${sel.has(a.key) ? 'bg-[#373737]' : ''}`}>
                     <td className="py-1.5">
                       <input type="checkbox" checked={sel.has(a.key)} onChange={() => toggle(a.key)} onClick={(e) => e.stopPropagation()} className="w-4 h-4 cursor-pointer accent-white" />
                     </td>

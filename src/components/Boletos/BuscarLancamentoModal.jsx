@@ -94,8 +94,8 @@ export default function BuscarLancamentoModal({ boleto, onClose, onUpdated }) {
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg max-w-4xl w-full max-h-[90vh] flex flex-col">
-        <div className="border-b border-[#1f1f1f] px-5 py-3 flex items-center justify-between">
+      <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg max-w-4xl w-full max-h-[90vh] flex flex-col">
+        <div className="border-b border-[#4c4c4c] px-5 py-3 flex items-center justify-between">
           <div>
             <h2 className="text-base font-semibold text-white">Buscar Lançamento</h2>
             <p className="text-xs text-[#b3b3b3]">
@@ -106,7 +106,7 @@ export default function BuscarLancamentoModal({ boleto, onClose, onUpdated }) {
         </div>
 
         {/* Filtros */}
-        <div className="px-5 py-3 flex items-center gap-4 border-b border-[#1f1f1f]">
+        <div className="px-5 py-3 flex items-center gap-4 border-b border-[#4c4c4c]">
           <span className="text-xs text-[#b3b3b3]">Filtrar OPEITE pelo boleto:</span>
           <label className="flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" checked={fValor} onChange={(e) => setFValor(e.target.checked)} className="w-4 h-4 accent-white cursor-pointer" />
@@ -122,7 +122,7 @@ export default function BuscarLancamentoModal({ boleto, onClose, onUpdated }) {
         {/* Tabela */}
         <div className="flex-1 overflow-auto">
           <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-[#111111] z-10">
+            <thead className="sticky top-0 bg-[#353535] z-10">
               <tr>
                 <th className="px-3 py-2 w-10"></th>
                 <th className={th} onClick={() => handleSort('NUM_LANCAMENTO')}>Num Lançamento <Seta col="NUM_LANCAMENTO" /></th>
@@ -142,7 +142,7 @@ export default function BuscarLancamentoModal({ boleto, onClose, onUpdated }) {
                   <tr
                     key={`${o.NUM_LANCAMENTO}-${i}`}
                     onClick={() => setSelecionado(o.NUM_LANCAMENTO)}
-                    className={`border-b border-[#1a1a1a] cursor-pointer transition ${sel ? 'bg-[#1a2a1a]' : 'hover:bg-[#111111]'}`}
+                    className={`border-b border-[#484848] cursor-pointer transition ${sel ? 'bg-[#1a2a1a]' : 'hover:bg-[#353535]'}`}
                   >
                     <td className="px-3 py-2 text-center">
                       <input type="radio" name="opeiteSel" checked={sel} onChange={() => setSelecionado(o.NUM_LANCAMENTO)} className="w-4 h-4 accent-white cursor-pointer" />
@@ -158,10 +158,10 @@ export default function BuscarLancamentoModal({ boleto, onClose, onUpdated }) {
           </table>
         </div>
 
-        <div className="border-t border-[#1f1f1f] px-5 py-3 flex justify-between items-center gap-3">
+        <div className="border-t border-[#4c4c4c] px-5 py-3 flex justify-between items-center gap-3">
           <span className="text-xs text-[#b3b3b3]">{selecionado != null ? `Selecionado: ${selecionado}` : 'Selecione um lançamento'}</span>
           <div className="flex gap-3">
-            <button onClick={onClose} disabled={salvando} className="px-5 py-2 bg-transparent text-white text-sm font-medium border border-[#2a2a2a] rounded hover:bg-[#111111] transition disabled:opacity-50">
+            <button onClick={onClose} disabled={salvando} className="px-5 py-2 bg-transparent text-white text-sm font-medium border border-[#555555] rounded hover:bg-[#353535] transition disabled:opacity-50">
               Cancelar
             </button>
             <button

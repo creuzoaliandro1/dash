@@ -193,7 +193,7 @@ function CnaeBusca({ value, label, onSelect, disabled }) {
         </p>
       )}
       {opcoes.length > 0 && (
-        <div className="mt-1 max-h-40 overflow-y-auto border border-[#2a2a2a] rounded-md">
+        <div className="mt-1 max-h-40 overflow-y-auto border border-[#555555] rounded-md">
           {opcoes.map((o) => (
             <button
               type="button"
@@ -202,7 +202,7 @@ function CnaeBusca({ value, label, onSelect, disabled }) {
                 onSelect(o.codigo, `${o.numero ?? ''} — ${o.descricao ?? ''}`.trim())
                 setOpcoes([])
               }}
-              className="w-full text-left px-2 py-1.5 text-xs text-[#d4d4d4] hover:bg-[#1a1a1a] border-b border-[#1a1a1a] last:border-b-0"
+              className="w-full text-left px-2 py-1.5 text-xs text-[#d4d4d4] hover:bg-[#3c3c3c] border-b border-[#484848] last:border-b-0"
             >
               {o.numero ? `${o.numero} — ` : ''}{o.descricao}
             </button>
@@ -529,7 +529,7 @@ function SolicitarForm({ onSolicitado }) {
               </div>
               <div className="space-y-3">
                 {socios.map((s, idx) => (
-                  <div key={idx} className="p-3 border border-[#2a2a2a] rounded-md space-y-2">
+                  <div key={idx} className="p-3 border border-[#555555] rounded-md space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-[#b3b3b3]">Sócio {idx + 1}</span>
                       {socios.length > 1 && (
@@ -590,7 +590,7 @@ function SolicitarForm({ onSolicitado }) {
             Incluir credor (operação com garantia/cessão/etc. — opcional)
           </label>
           {form.temCredor && (
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2 p-3 border border-[#2a2a2a] rounded-md">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2 p-3 border border-[#555555] rounded-md">
               <Field label="Nome"><input className={inputCls} value={form.credorNome} onChange={set('credorNome')} disabled={submitting} /></Field>
               <Field label="Documento federal"><input className={inputCls} value={form.credorDocumentoFederal} onChange={set('credorDocumentoFederal')} disabled={submitting} /></Field>
               <Field label="Tipo de operação">
@@ -611,7 +611,7 @@ function SolicitarForm({ onSolicitado }) {
             Incluir controlador (opcional)
           </label>
           {form.temControlador && (
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-2 p-3 border border-[#2a2a2a] rounded-md">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2 p-3 border border-[#555555] rounded-md">
               <Field label="Documento federal"><input className={inputCls} value={form.controladorDocumentoFederal} onChange={set('controladorDocumentoFederal')} disabled={submitting} /></Field>
               <Field label="Nome"><input className={inputCls} value={form.controladorNome} onChange={set('controladorNome')} disabled={submitting} /></Field>
               <Field label="Telefone celular"><input className={inputCls} value={form.controladorTelefoneCelular} onChange={set('controladorTelefoneCelular')} disabled={submitting} /></Field>
@@ -635,7 +635,7 @@ function SolicitarForm({ onSolicitado }) {
         <Feedback feedback={feedback} />
 
         {resultado && (
-          <div className="p-3 rounded-md text-xs border bg-[#111111] border-[#2a2a2a] text-[#d4d4d4] space-y-1">
+          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#555555] text-[#d4d4d4] space-y-1">
             <p><span className="text-[#d1d1d1]">Código da solicitação:</span> {resultado.codigoSolicitacao ?? '(não retornado pelo BMP — ver raw abaixo)'}</p>
             <p><span className="text-[#d1d1d1]">ID interno:</span> {resultado.solicitacaoId ?? '—'}</p>
             {resultado.persistError && (
@@ -859,10 +859,10 @@ function SolicitacoesList({ onSelecionar }) {
       {rows.length === 0 ? (
         <p className="text-xs text-[#b3b3b3]">Nenhuma solicitação registrada ainda.</p>
       ) : (
-        <div className="overflow-x-auto border border-[#2a2a2a] rounded-md">
+        <div className="overflow-x-auto border border-[#555555] rounded-md">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
+              <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Nome</th>
                 <th className="text-left px-3 py-2">Documento</th>
                 <th className="text-left px-3 py-2">Tipo</th>
@@ -875,7 +875,7 @@ function SolicitacoesList({ onSelecionar }) {
               {rows.map((r) => (
                 <tr
                   key={r.id}
-                  className="border-t border-[#1a1a1a] text-[#d4d4d4] hover:bg-[#141414] cursor-pointer"
+                  className="border-t border-[#484848] text-[#d4d4d4] hover:bg-[#373737] cursor-pointer"
                   onClick={() => r.codigo_solicitacao && onSelecionar(r.codigo_solicitacao, r.documento_federal)}
                 >
                   <td className="px-3 py-2">{r.nome}</td>

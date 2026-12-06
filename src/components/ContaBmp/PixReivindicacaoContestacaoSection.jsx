@@ -33,7 +33,7 @@ const chaveDaLinha = (item, i) =>
 function RawJson({ data }) {
   if (!data) return null
   return (
-    <details className="mt-2 bg-[#111111] border border-[#2a2a2a] rounded-md p-2">
+    <details className="mt-2 bg-[#353535] border border-[#555555] rounded-md p-2">
       <summary className="text-xs text-[#d1d1d1] cursor-pointer select-none">Resposta completa (JSON)</summary>
       <pre className="mt-2 text-[11px] text-[#d4d4d4] whitespace-pre-wrap break-all max-h-[420px] overflow-auto">
         {JSON.stringify(data, null, 2)}
@@ -44,10 +44,10 @@ function RawJson({ data }) {
 
 function TabelaGenerica({ linhas, selecionados, onToggle, onToggleTodos, colunas, acoesPorLinha }) {
   return (
-    <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
+    <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md">
       <table className="w-full text-xs">
         <thead>
-          <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
+          <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
             <th className="text-left px-3 py-2 w-8">
               <input type="checkbox" checked={linhas.length > 0 && selecionados.size === linhas.length} onChange={onToggleTodos} />
             </th>
@@ -61,7 +61,7 @@ function TabelaGenerica({ linhas, selecionados, onToggle, onToggleTodos, colunas
           {linhas.map((item, i) => {
             const ck = chaveDaLinha(item, i)
             return (
-              <tr key={ck + '-' + i} className="border-t border-[#1a1a1a] text-[#d4d4d4]">
+              <tr key={ck + '-' + i} className="border-t border-[#484848] text-[#d4d4d4]">
                 <td className="px-3 py-2">
                   <input type="checkbox" checked={selecionados.has(ck)} onChange={() => onToggle(ck)} />
                 </td>
@@ -242,7 +242,7 @@ function SolicitarReivindicacaoCard() {
           </div>
         </div>
 
-        <form onSubmit={handleSolicitarReivindicacao} className="space-y-2 border-t border-[#1a1a1a] pt-4">
+        <form onSubmit={handleSolicitarReivindicacao} className="space-y-2 border-t border-[#484848] pt-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
             <Field label="Chave Pix">
               <input className={inputCls} value={chave} onChange={(e) => setChave(e.target.value)} disabled={loadingSolicitar} />
@@ -387,7 +387,7 @@ function ReivindicacoesCard() {
       {linhas.length > 0 && (
         <>
           {selecionados.size > 0 && (
-            <div className="mt-2 flex items-center justify-between bg-[#111111] border border-[#2a2a2a] rounded-md px-3 py-2">
+            <div className="mt-2 flex items-center justify-between bg-[#353535] border border-[#555555] rounded-md px-3 py-2">
               <p className="text-xs text-[#d1d1d1]">{selecionados.size} reivindicação(ões) selecionada(s)</p>
               <SecondaryButton type="button" onClick={handleCancelar} disabled={cancelando}>
                 {cancelando ? 'Enviando...' : 'Cancelar selecionadas'}
@@ -406,7 +406,7 @@ function ReivindicacoesCard() {
 
       <RawJson data={resposta?.raw} />
 
-      <div className="mt-3 border-t border-[#1a1a1a] pt-4">
+      <div className="mt-3 border-t border-[#484848] pt-4">
         <p className="text-xs font-medium text-[#d1d1d1] mb-2">Consultar reivindicação específica</p>
         <div className="flex gap-2 items-end">
           <div className="flex-1">
@@ -420,7 +420,7 @@ function ReivindicacoesCard() {
         </div>
 
         {detalheConsulta && (
-          <div className="mt-2 text-xs text-[#d4d4d4] bg-[#111111] border border-[#2a2a2a] rounded-md p-2 space-y-1">
+          <div className="mt-2 text-xs text-[#d4d4d4] bg-[#353535] border border-[#555555] rounded-md p-2 space-y-1">
             <p><span className="text-[#b3b3b3]">Chave:</span> {detalheConsulta?.raw?.chave ?? '—'}</p>
             <p><span className="text-[#b3b3b3]">Status:</span> {STATUS_REIVINDICACAO[detalheConsulta?.raw?.statusReivindicacao] ?? detalheConsulta?.raw?.statusReivindicacao ?? '—'}</p>
             <p><span className="text-[#b3b3b3]">Prazo resolução:</span> {formatDataHora(detalheConsulta?.raw?.prazoResolucao)}</p>
@@ -566,7 +566,7 @@ function ContestacoesCard() {
       {linhas.length > 0 && (
         <>
           {selecionados.size > 0 && (
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 bg-[#111111] border border-[#2a2a2a] rounded-md px-3 py-2">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 bg-[#353535] border border-[#555555] rounded-md px-3 py-2">
               <p className="text-xs text-[#d1d1d1]">{selecionados.size} contestação(ões) selecionada(s)</p>
               <div className="flex gap-2 items-center">
                 <input
@@ -594,7 +594,7 @@ function ContestacoesCard() {
 
       <RawJson data={resposta?.raw} />
 
-      <div className="mt-3 border-t border-[#1a1a1a] pt-4">
+      <div className="mt-3 border-t border-[#484848] pt-4">
         <p className="text-xs font-medium text-[#d1d1d1] mb-2">Consultar contestação específica</p>
         <div className="flex gap-2 items-end">
           <div className="flex-1">
@@ -608,7 +608,7 @@ function ContestacoesCard() {
         </div>
 
         {detalheConsulta && (
-          <div className="mt-2 text-xs text-[#d4d4d4] bg-[#111111] border border-[#2a2a2a] rounded-md p-2 space-y-1">
+          <div className="mt-2 text-xs text-[#d4d4d4] bg-[#353535] border border-[#555555] rounded-md p-2 space-y-1">
             <p><span className="text-[#b3b3b3]">Ticket:</span> {detalheConsulta?.raw?.codigoTicket ?? '—'}</p>
             <p><span className="text-[#b3b3b3]">Nº pedido:</span> {detalheConsulta?.raw?.numPedido ?? '—'}</p>
             <p><span className="text-[#b3b3b3]">Recebedor:</span> {detalheConsulta?.raw?.nomeRecebedor ?? '—'}</p>
@@ -769,7 +769,7 @@ function TransacoesAptasCard() {
       {linhas.length > 0 && (
         <>
           {selecionados.size > 0 && (
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 bg-[#111111] border border-[#2a2a2a] rounded-md px-3 py-2">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 bg-[#353535] border border-[#555555] rounded-md px-3 py-2">
               <p className="text-xs text-[#d1d1d1]">{selecionados.size} transação(ões) selecionada(s)</p>
               <div className="flex gap-2 items-center flex-wrap">
                 <select className={selectCls + ' w-64'} value={motivoContestacao} onChange={(e) => setMotivoContestacao(e.target.value)} disabled={solicitando}>
@@ -800,7 +800,7 @@ function TransacoesAptasCard() {
               <button
                 type="button"
                 onClick={() => abrirDetalhes(item)}
-                className="w-7 h-7 inline-flex items-center justify-center rounded-md text-[#d1d1d1] hover:text-white hover:bg-[#1f1f1f] transition"
+                className="w-7 h-7 inline-flex items-center justify-center rounded-md text-[#d1d1d1] hover:text-white hover:bg-[#414141] transition"
                 title="Ver detalhes"
               >
                 ⋯

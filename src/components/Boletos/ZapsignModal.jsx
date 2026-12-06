@@ -54,12 +54,12 @@ export default function ZapsignModal({ qtd, initialMode, onClose, onSubmit }) {
     enviar('com', sacado)
   }
 
-  const inputCls = 'w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-sm focus:border-white outline-none transition'
+  const inputCls = 'w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-sm focus:border-white outline-none transition'
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[60] p-4">
-      <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg max-w-lg w-full max-h-[90vh] flex flex-col">
-        <div className="border-b border-[#1f1f1f] px-5 py-3 flex items-center justify-between">
+      <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg max-w-lg w-full max-h-[90vh] flex flex-col">
+        <div className="border-b border-[#4c4c4c] px-5 py-3 flex items-center justify-between">
           <div>
             <h2 className="text-base font-semibold text-white">Assinar (ZapSign)</h2>
             <p className="text-xs text-[#b3b3b3]">{qtd} título(s) selecionado(s)</p>
@@ -77,14 +77,14 @@ export default function ZapsignModal({ qtd, initialMode, onClose, onSubmit }) {
               <p className="text-sm text-[#d1d1d1]">Como deseja enviar para assinatura?</p>
               <button
                 onClick={() => escolher('com')}
-                className="w-full text-left p-4 bg-[#111111] border border-[#2a2a2a] rounded-lg hover:border-white transition"
+                className="w-full text-left p-4 bg-[#353535] border border-[#555555] rounded-lg hover:border-white transition"
               >
                 <div className="text-white font-medium text-sm">Com Sacado</div>
                 <div className="text-xs text-[#b3b3b3] mt-1">Um documento (Duplicatas + Boletos) assinado por 3 partes: CAPT, cedente e sacado.</div>
               </button>
               <button
                 onClick={() => escolher('sem')}
-                className="w-full text-left p-4 bg-[#111111] border border-[#2a2a2a] rounded-lg hover:border-white transition"
+                className="w-full text-left p-4 bg-[#353535] border border-[#555555] rounded-lg hover:border-white transition"
               >
                 <div className="text-white font-medium text-sm">Sem Sacado</div>
                 <div className="text-xs text-[#b3b3b3] mt-1">Dois documentos: (1) Duplicatas + Boletos e (2) Borderô, assinados por CAPT e cedente.</div>
@@ -97,14 +97,14 @@ export default function ZapsignModal({ qtd, initialMode, onClose, onSubmit }) {
               <p className="text-sm text-[#d1d1d1]">Incluir boletos no link de assinatura?</p>
               <button
                 onClick={() => responderBoletos(true)}
-                className="w-full text-left p-4 bg-[#111111] border border-[#2a2a2a] rounded-lg hover:border-white transition"
+                className="w-full text-left p-4 bg-[#353535] border border-[#555555] rounded-lg hover:border-white transition"
               >
                 <div className="text-white font-medium text-sm">Sim</div>
                 <div className="text-xs text-[#b3b3b3] mt-1">Inclui as fichas de boleto junto com as duplicatas e cessão.</div>
               </button>
               <button
                 onClick={() => responderBoletos(false)}
-                className="w-full text-left p-4 bg-[#111111] border border-[#2a2a2a] rounded-lg hover:border-white transition"
+                className="w-full text-left p-4 bg-[#353535] border border-[#555555] rounded-lg hover:border-white transition"
               >
                 <div className="text-white font-medium text-sm">Não</div>
                 <div className="text-xs text-[#b3b3b3] mt-1">Gera apenas cessão de direitos + borderô + duplicatas (2 por página), sem as fichas de boleto.</div>
@@ -148,7 +148,7 @@ export default function ZapsignModal({ qtd, initialMode, onClose, onSubmit }) {
                 <div className="space-y-2">
                   <p className="text-xs text-[#b3b3b3] uppercase font-semibold">Links de assinatura</p>
                   {result.links.map((l, i) => (
-                    <div key={i} className="p-2 bg-[#111111] border border-[#1f1f1f] rounded text-xs">
+                    <div key={i} className="p-2 bg-[#353535] border border-[#4c4c4c] rounded text-xs">
                       <div className="text-[#d1d1d1] mb-1">{l.label}</div>
                       <a href={l.url} target="_blank" rel="noreferrer" className="text-[#6aa3ff] break-all hover:underline">{l.url}</a>
                     </div>
@@ -161,13 +161,13 @@ export default function ZapsignModal({ qtd, initialMode, onClose, onSubmit }) {
           )}
         </div>
 
-        <div className="border-t border-[#1f1f1f] px-5 py-3 flex justify-end gap-3">
+        <div className="border-t border-[#4c4c4c] px-5 py-3 flex justify-end gap-3">
           {step === 'perguntaBoletos' && (
-            <button onClick={() => { setErro(''); if (initialMode) { onClose() } else { setStep('choose') } }} className="px-5 py-2 bg-transparent text-white text-sm font-medium border border-[#2a2a2a] rounded hover:bg-[#111111] transition">{initialMode ? 'Cancelar' : 'Voltar'}</button>
+            <button onClick={() => { setErro(''); if (initialMode) { onClose() } else { setStep('choose') } }} className="px-5 py-2 bg-transparent text-white text-sm font-medium border border-[#555555] rounded hover:bg-[#353535] transition">{initialMode ? 'Cancelar' : 'Voltar'}</button>
           )}
           {step === 'sacadoForm' && (
             <>
-              <button onClick={() => { setErro(''); setStep('perguntaBoletos') }} className="px-5 py-2 bg-transparent text-white text-sm font-medium border border-[#2a2a2a] rounded hover:bg-[#111111] transition">Voltar</button>
+              <button onClick={() => { setErro(''); setStep('perguntaBoletos') }} className="px-5 py-2 bg-transparent text-white text-sm font-medium border border-[#555555] rounded hover:bg-[#353535] transition">Voltar</button>
               <button onClick={confirmarSacado} className="px-5 py-2 bg-white text-black text-sm font-medium rounded hover:opacity-90 transition">Gerar links</button>
             </>
           )}

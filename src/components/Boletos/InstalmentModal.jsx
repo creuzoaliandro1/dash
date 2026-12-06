@@ -165,9 +165,9 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-start justify-center z-[60] p-4 pt-20">
-      <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg max-w-lg w-full max-h-[75vh] flex flex-col">
+      <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg max-w-lg w-full max-h-[75vh] flex flex-col">
         {/* Header */}
-        <div className="border-b border-[#1f1f1f] p-6">
+        <div className="border-b border-[#4c4c4c] p-6">
           <h3 className="text-lg font-semibold text-white">
             Parcelar: {item.NUM_TITULO}
           </h3>
@@ -180,7 +180,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                 value={baseDate}
                 onChange={(e) => setBaseDate(mascararDataDigitada(e.target.value))}
                 placeholder="dd/mm/aaaa"
-                className="w-full px-3 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-sm focus:border-white outline-none transition text-center"
+                className="w-full px-3 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-sm focus:border-white outline-none transition text-center"
               />
             </div>
             {/* Valor total */}
@@ -198,7 +198,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                 onBlur={(e) => {
                   setTotalValue(parseValorFlex(e.target.value))
                 }}
-                className="w-full px-3 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-sm focus:border-white outline-none transition text-center"
+                className="w-full px-3 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-sm focus:border-white outline-none transition text-center"
               />
             </div>
             {/* Quantidade de Parcelas */}
@@ -210,7 +210,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                 max="120"
                 value={numInstalments}
                 onChange={(e) => setNumInstalments(e.target.value)}
-                className="w-full px-3 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-sm focus:border-white outline-none transition text-center"
+                className="w-full px-3 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-sm focus:border-white outline-none transition text-center"
               />
             </div>
           </div>
@@ -245,7 +245,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                       value={frequencyType === 'days' ? frequencyValue : ''}
                       onChange={(e) => setFrequencyValue(e.target.value)}
                       disabled={frequencyType !== 'days'}
-                      className="w-16 px-2 py-1 bg-[#111111] border border-[#2a2a2a] rounded text-white text-sm focus:border-white outline-none disabled:opacity-40 text-center"
+                      className="w-16 px-2 py-1 bg-[#353535] border border-[#555555] rounded text-white text-sm focus:border-white outline-none disabled:opacity-40 text-center"
                     />
                     <span className="text-white text-sm whitespace-nowrap">dia(s)</span>
                   </label>
@@ -271,7 +271,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                       value={monthlyDay}
                       onChange={(e) => setMonthlyDay(e.target.value)}
                       disabled={frequencyType !== 'monthly'}
-                      className="w-14 px-2 py-1 bg-[#111111] border border-[#2a2a2a] rounded text-white text-sm focus:border-white outline-none disabled:opacity-40 text-center ml-1"
+                      className="w-14 px-2 py-1 bg-[#353535] border border-[#555555] rounded text-white text-sm focus:border-white outline-none disabled:opacity-40 text-center ml-1"
                     />
                   </label>
                 </div>
@@ -294,7 +294,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
               {instalments.map((inst, idx) => (
                 <div
                   key={idx}
-                  className="p-4 bg-[#111111] border border-[#1f1f1f] rounded-lg"
+                  className="p-4 bg-[#353535] border border-[#4c4c4c] rounded-lg"
                   style={{ marginBottom: '1px' }}
                 >
                   <div className="grid grid-cols-4 gap-4 text-sm">
@@ -311,7 +311,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                           onChange={(e) => setEditValues({ ...editValues, value: e.target.value })}
                           onBlur={handleSaveEdit}
                           onKeyDown={(e) => e.key === 'Enter' && handleSaveEdit()}
-                          className="w-full px-2 py-1 bg-[#1a1a1a] border border-white rounded text-white text-sm"
+                          className="w-full px-2 py-1 bg-[#3c3c3c] border border-white rounded text-white text-sm"
                         />
                       ) : (
                         <p className="text-white font-mono font-semibold">{inst.number}</p>
@@ -331,7 +331,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                           onChange={(e) => setEditValues({ ...editValues, value: e.target.value })}
                           onBlur={handleSaveEdit}
                           onKeyDown={(e) => e.key === 'Enter' && handleSaveEdit()}
-                          className="w-full px-2 py-1 bg-[#1a1a1a] border border-white rounded text-white text-sm"
+                          className="w-full px-2 py-1 bg-[#3c3c3c] border border-white rounded text-white text-sm"
                         />
                       ) : (
                         <p className="text-white font-mono">R$ {inst.value.toFixed(2)}</p>
@@ -350,7 +350,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                           onChange={(e) => setEditValues({ ...editValues, value: mascararDataDigitada(e.target.value) })}
                           onBlur={handleSaveEdit}
                           onKeyDown={(e) => e.key === 'Enter' && handleSaveEdit()}
-                          className="w-full px-2 py-1 bg-[#1a1a1a] border border-white rounded text-white text-sm"
+                          className="w-full px-2 py-1 bg-[#3c3c3c] border border-white rounded text-white text-sm"
                         />
                       ) : (
                         <p className="text-white">{inst.dueDate}</p>
@@ -364,7 +364,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                 </div>
               ))}
 
-              <div className="pt-4 border-t border-[#1f1f1f]">
+              <div className="pt-4 border-t border-[#4c4c4c]">
                 <p className="text-sm text-[#d1d1d1]">
                   Total: R$ {instalments.reduce((sum, inst) => sum + inst.value, 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} em {instalments.length} parcela{instalments.length > 1 ? 's' : ''}
                 </p>
@@ -374,17 +374,17 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
         </div>
 
         {/* Footer */}
-        <div className="border-t border-[#1f1f1f] p-6 flex gap-3 justify-end">
+        <div className="border-t border-[#4c4c4c] p-6 flex gap-3 justify-end">
           <button
             onClick={onCancel}
-            className="px-6 py-2 bg-transparent text-white text-sm font-medium border border-[#2a2a2a] rounded hover:bg-[#111111] transition"
+            className="px-6 py-2 bg-transparent text-white text-sm font-medium border border-[#555555] rounded hover:bg-[#353535] transition"
           >
             Cancelar
           </button>
           {instalments.length === 0 ? (
             <button
               onClick={calculateInstalments}
-              className="px-6 py-2 bg-[#1a1a1a] text-white text-sm font-medium border border-[#2a2a2a] rounded hover:bg-[#2a2a2a] transition"
+              className="px-6 py-2 bg-[#3c3c3c] text-white text-sm font-medium border border-[#555555] rounded hover:bg-[#4a4a4a] transition"
             >
               Calcular Parcelas
             </button>

@@ -4,9 +4,9 @@ import { getExtratoContaCorrente, dcSaldo } from '../services/relatorioContaCorr
 import { generateExtratoContaCorrentePDF } from '../utils/relatorioContaCorrentePdf'
 import CedenteCombo from '../components/Relatorios/CedenteCombo'
 
-const inputCls = 'px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition w-full'
+const inputCls = 'px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition w-full'
 const labelCls = 'text-xs font-semibold text-[#d1d1d1] uppercase tracking-wider'
-const cardCls = 'bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg'
+const cardCls = 'bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg'
 
 const fmtValor = (v) =>
   Math.abs(parseFloat(v) || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -135,13 +135,13 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
               {carregando ? (cedenteFixo ? 'Atualizando...' : 'Gerando...') : (cedenteFixo ? 'Atualizar' : 'Gerar')}
             </button>
             <div ref={acoesRef} className="relative">
-              <button type="button" onClick={() => setAcoesAberto((v) => !v)} className="px-4 py-2 bg-[#1a1a1a] border border-[#2a2a2a] text-white text-sm font-medium rounded hover:bg-[#222] transition flex items-center gap-2">
+              <button type="button" onClick={() => setAcoesAberto((v) => !v)} className="px-4 py-2 bg-[#3c3c3c] border border-[#555555] text-white text-sm font-medium rounded hover:bg-[#434343] transition flex items-center gap-2">
                 Ações
                 <svg className={`w-3 h-3 transition ${acoesAberto ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
               </button>
               {acoesAberto && (
-                <div className="absolute right-0 z-20 mt-1 w-56 bg-[#111111] border border-[#2a2a2a] rounded shadow-lg py-1">
-                  <button type="button" onClick={imprimir} disabled={!extrato} className="w-full text-left px-3 py-2 text-xs text-white hover:bg-[#1a1a1a] disabled:text-[#aaaaaa] disabled:hover:bg-transparent">
+                <div className="absolute right-0 z-20 mt-1 w-56 bg-[#353535] border border-[#555555] rounded shadow-lg py-1">
+                  <button type="button" onClick={imprimir} disabled={!extrato} className="w-full text-left px-3 py-2 text-xs text-white hover:bg-[#3c3c3c] disabled:text-[#aaaaaa] disabled:hover:bg-transparent">
                     Imprimir extrato
                   </button>
                 </div>
@@ -164,10 +164,10 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
               <span className={corDC(dcSaldo(extrato.saldoFinal))}>{fmtValor(extrato.saldoFinal)} {dcSaldo(extrato.saldoFinal)}</span>
             </p>
           </div>
-          <div ref={tabelaRef} className="overflow-auto flex-1 min-h-0 border border-[#1f1f1f] rounded">
+          <div ref={tabelaRef} className="overflow-auto flex-1 min-h-0 border border-[#4c4c4c] rounded">
             <table className="w-full text-xs">
-              <thead className="sticky top-0 bg-[#0f0f0f] z-10">
-                <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#1f1f1f]">
+              <thead className="sticky top-0 bg-[#333333] z-10">
+                <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#4c4c4c]">
                   <th className="py-2 px-2 text-left font-semibold">Data</th>
                   <th className="py-2 px-2 text-right font-semibold">Valor</th>
                   <th className="py-2 px-1 w-6" />
@@ -178,7 +178,7 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
               </thead>
               <tbody>
                 {/* Do mais antigo (saldo anterior, no topo) ao mais recente, que fica embaixo */}
-                <tr className="border-b border-[#161616] text-[#d1d1d1]">
+                <tr className="border-b border-[#454545] text-[#d1d1d1]">
                   <td className="py-1.5 px-2 whitespace-nowrap">{fmtData(extrato.dtSaldoAnterior)}</td>
                   <td />
                   <td />
@@ -187,7 +187,7 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
                   <td className={`py-1.5 px-1 text-center ${corDC(dcSaldo(extrato.saldoAnterior))}`}>{dcSaldo(extrato.saldoAnterior)}</td>
                 </tr>
                 {extrato.lancamentos.map((l) => (
-                  <tr key={l.ID} className="border-b border-[#161616] text-[#d4d4d4] hover:bg-[#111111]">
+                  <tr key={l.ID} className="border-b border-[#454545] text-[#d4d4d4] hover:bg-[#353535]">
                     <td className="py-1.5 px-2 whitespace-nowrap">{fmtData(l.DATA)}</td>
                     <td className="py-1.5 px-2 text-right whitespace-nowrap">{fmtValor(l.VALOR)}</td>
                     <td className={`py-1.5 px-1 text-center ${corDC(l.DC)}`}>{l.DC}</td>
@@ -209,9 +209,9 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
             <span className="text-[#d1d1d1]">Lançamentos futuros: <span className="text-white">{extrato.futuros.length}</span></span>
           </div>
           {extrato.futuros.length > 0 && (
-            <table className="w-full text-xs border border-[#1f1f1f] rounded">
+            <table className="w-full text-xs border border-[#4c4c4c] rounded">
               <thead>
-                <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#1f1f1f]">
+                <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#4c4c4c]">
                   <th className="py-2 px-2 text-left font-semibold">Data</th>
                   <th className="py-2 px-2 text-right font-semibold">Valor</th>
                   <th className="py-2 px-1 w-6" />
@@ -220,7 +220,7 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
               </thead>
               <tbody>
                 {extrato.futuros.map((l) => (
-                  <tr key={l.ID} className="border-b border-[#161616] text-[#d4d4d4]">
+                  <tr key={l.ID} className="border-b border-[#454545] text-[#d4d4d4]">
                     <td className="py-1.5 px-2 whitespace-nowrap">{fmtData(l.DATA)}</td>
                     <td className="py-1.5 px-2 text-right whitespace-nowrap">{fmtValor(l.VALOR)}</td>
                     <td className={`py-1.5 px-1 text-center ${corDC(l.DC)}`}>{l.DC}</td>
@@ -243,7 +243,7 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
               <button onClick={baixar} className="px-4 py-1.5 bg-white text-black text-xs font-medium rounded hover:opacity-90 transition">Baixar PDF</button>
             </div>
           </div>
-          <iframe title="Extrato conta corrente" src={pdfUrl} className="h-[600px] w-full rounded-lg border border-[#1f1f1f] bg-white" />
+          <iframe title="Extrato conta corrente" src={pdfUrl} className="h-[600px] w-full rounded-lg border border-[#4c4c4c] bg-white" />
         </div>
       )}
     </div>

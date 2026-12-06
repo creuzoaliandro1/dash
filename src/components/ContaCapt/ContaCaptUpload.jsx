@@ -150,8 +150,8 @@ export default function ContaCaptUpload({ onShowPreview }) {
         onDrop={handleDrop}
         className={`relative border-2 border-dashed rounded-lg p-12 text-center transition ${
           isDragging
-            ? 'border-white bg-[#111111]'
-            : 'border-[#2a2a2a] bg-[#0f0f0f] hover:border-[#3a3a3a]'
+            ? 'border-white bg-[#353535]'
+            : 'border-[#555555] bg-[#333333] hover:border-[#616161]'
         }`}
       >
         <input
@@ -199,13 +199,13 @@ export default function ContaCaptUpload({ onShowPreview }) {
 
       {/* Error Message */}
       {error && (
-        <div className="p-4 bg-[#1a1a1a] border border-[#404040] rounded text-[#ff6b6b] text-sm">
+        <div className="p-4 bg-[#3c3c3c] border border-[#666666] rounded text-[#ff6b6b] text-sm">
           {error}
         </div>
       )}
 
       {/* Info Card */}
-      <div className="p-4 bg-[#111111] border border-[#2a2a2a] rounded">
+      <div className="p-4 bg-[#353535] border border-[#555555] rounded">
         <p className="text-[#d1d1d1] text-sm">
           <strong>ℹ️ Dica:</strong> Use o relatório de gestão de boletos exportado da Capt Capital.
           O sistema irá mapear automaticamente os campos e permitir revisão antes de importar.

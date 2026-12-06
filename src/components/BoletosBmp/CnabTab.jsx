@@ -10,7 +10,7 @@ const novaIdempotencyKey = () => {
 function RawJson({ data }) {
   if (!data) return null
   return (
-    <details className="mt-2 bg-[#111111] border border-[#2a2a2a] rounded-md p-2">
+    <details className="mt-2 bg-[#353535] border border-[#555555] rounded-md p-2">
       <summary className="text-xs text-[#d1d1d1] cursor-pointer select-none">Resposta completa (JSON)</summary>
       <pre className="mt-2 text-[11px] text-[#d4d4d4] whitespace-pre-wrap break-all max-h-[420px] overflow-auto">
         {JSON.stringify(data, null, 2)}
@@ -140,7 +140,7 @@ function EnviarCnab400Card() {
         <Feedback feedback={feedback} />
 
         {resultado && (
-          <div className="p-3 rounded-md text-xs border bg-[#111111] border-[#2a2a2a] text-[#d4d4d4] space-y-1">
+          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#555555] text-[#d4d4d4] space-y-1">
             <p><span className="text-[#d1d1d1]">Código importação:</span> {resultado.codigoImportaArquivo ?? '—'}</p>
           </div>
         )}
@@ -246,10 +246,10 @@ function ConsultarArquivosCard() {
       </form>
 
       {itens.length > 0 && (
-        <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
+        <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
+              <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Nome do arquivo</th>
                 <th className="text-left px-3 py-2">Origem</th>
                 <th className="text-left px-3 py-2">Tipo CNAB</th>
@@ -258,7 +258,7 @@ function ConsultarArquivosCard() {
             </thead>
             <tbody>
               {itens.map((item, i) => (
-                <tr key={(item?.nomeArquivo ?? i) + '-' + i} className="border-t border-[#1a1a1a] text-[#d4d4d4]">
+                <tr key={(item?.nomeArquivo ?? i) + '-' + i} className="border-t border-[#484848] text-[#d4d4d4]">
                   <td className="px-3 py-2 break-all">{item?.nomeArquivo ?? '—'}</td>
                   <td className="px-3 py-2">{item?.origem ?? '—'}</td>
                   <td className="px-3 py-2">{item?.tipoCNAB === 1 ? 'CNAB 240' : item?.tipoCNAB === 2 ? 'CNAB 400' : (item?.tipoCNAB ?? '—')}</td>
@@ -337,7 +337,7 @@ function ImportarCnab240Card() {
         <Feedback feedback={feedback} />
 
         {resultado && (
-          <div className="p-3 rounded-md text-xs border bg-[#111111] border-[#2a2a2a] text-[#d4d4d4] space-y-1">
+          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#555555] text-[#d4d4d4] space-y-1">
             <p><span className="text-[#d1d1d1]">Código importação:</span> {resultado.codigoImportaArquivo ?? '—'}</p>
           </div>
         )}
@@ -453,10 +453,10 @@ function Listar240Card() {
       </form>
 
       {itens.length > 0 && (
-        <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
+        <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
+              <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Nome</th>
                 <th className="text-left px-3 py-2">Situação</th>
                 <th className="text-left px-3 py-2">Tipo retorno</th>
@@ -466,7 +466,7 @@ function Listar240Card() {
             </thead>
             <tbody>
               {itens.map((item, i) => (
-                <tr key={(item?.codigo ?? i) + '-' + i} className="border-t border-[#1a1a1a] text-[#d4d4d4]">
+                <tr key={(item?.codigo ?? i) + '-' + i} className="border-t border-[#484848] text-[#d4d4d4]">
                   <td className="px-3 py-2 break-all">{item?.nome ?? '—'}</td>
                   <td className="px-3 py-2">{item?.situacao === 1 ? 'Gerado' : item?.situacao === 0 ? 'Pendente' : (item?.situacao ?? '—')}</td>
                   <td className="px-3 py-2">{item?.tipoRetorno ?? '—'}</td>
@@ -569,10 +569,10 @@ function LogsArquivosCard() {
       </form>
 
       {itens.length > 0 && (
-        <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
+        <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
+              <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Arquivo remessa</th>
                 <th className="text-left px-3 py-2">Arquivo retorno</th>
                 <th className="text-left px-3 py-2">Evento</th>
@@ -583,7 +583,7 @@ function LogsArquivosCard() {
             </thead>
             <tbody>
               {itens.map((item, i) => (
-                <tr key={i} className="border-t border-[#1a1a1a] text-[#d4d4d4]">
+                <tr key={i} className="border-t border-[#484848] text-[#d4d4d4]">
                   <td className="px-3 py-2 break-all">{item?.arquivoRemessa ?? '—'}</td>
                   <td className="px-3 py-2 break-all">{item?.arquivoRetorno ?? '—'}</td>
                   <td className="px-3 py-2">{eventoLabel[item?.tipoEvento] ?? item?.tipoEvento ?? '—'}</td>

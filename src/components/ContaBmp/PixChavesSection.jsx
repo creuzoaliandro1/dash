@@ -34,7 +34,7 @@ function encontrarPrimeiraLista(obj, profundidadeMax = 3) {
 function RawJson({ data }) {
   if (!data) return null
   return (
-    <details className="mt-2 bg-[#111111] border border-[#2a2a2a] rounded-md p-3">
+    <details className="mt-2 bg-[#353535] border border-[#555555] rounded-md p-3">
       <summary className="text-xs text-[#d1d1d1] cursor-pointer select-none">Resposta completa (JSON)</summary>
       <pre className="mt-2 text-[11px] text-[#d4d4d4] whitespace-pre-wrap break-all max-h-[420px] overflow-auto">
         {JSON.stringify(data, null, 2)}
@@ -45,10 +45,10 @@ function RawJson({ data }) {
 
 function TabelaGenerica({ linhas, colunas, chaveLinha }) {
   return (
-    <div className="mt-2 w-full overflow-x-auto border border-[#2a2a2a] rounded-md">
+    <div className="mt-2 w-full overflow-x-auto border border-[#555555] rounded-md">
       <table className="w-full text-xs">
         <thead>
-          <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
+          <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
             {colunas.map((c) => (
               <th key={c.key} className="text-left px-3 py-2">{c.label}</th>
             ))}
@@ -56,7 +56,7 @@ function TabelaGenerica({ linhas, colunas, chaveLinha }) {
         </thead>
         <tbody>
           {linhas.map((item, i) => (
-            <tr key={(chaveLinha ? chaveLinha(item, i) : i) + '-' + i} className="border-t border-[#1a1a1a] text-[#d4d4d4]">
+            <tr key={(chaveLinha ? chaveLinha(item, i) : i) + '-' + i} className="border-t border-[#484848] text-[#d4d4d4]">
               {colunas.map((c) => (
                 <td key={c.key} className="px-3 py-2 break-all">{c.render ? c.render(item) : (item?.[c.key] ?? '—')}</td>
               ))}

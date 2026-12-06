@@ -95,11 +95,11 @@ function ConsultarRegistroAction({ boleto }) {
       </form>
 
       {registro && rows.length > 0 && (
-        <div className="mt-2 border border-[#2a2a2a] rounded-md overflow-hidden">
+        <div className="mt-2 border border-[#555555] rounded-md overflow-hidden">
           <table className="w-full text-xs">
             <tbody>
               {rows.map(([label, value], i) => (
-                <tr key={i} className={i % 2 === 0 ? 'bg-[#0a0a0a]' : 'bg-[#111111]'}>
+                <tr key={i} className={i % 2 === 0 ? 'bg-[#2f2f2f]' : 'bg-[#353535]'}>
                   <td className="px-3 py-2 text-[#d1d1d1] w-1/3">{label}</td>
                   <td className="px-3 py-2 text-white break-all">{value === null || value === undefined || value === '' ? '—' : String(value)}</td>
                 </tr>
@@ -179,10 +179,10 @@ function CancelarAction({ boleto }) {
       </form>
 
       {itens.length > 0 && (
-        <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
+        <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
+              <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Código de registro</th>
                 <th className="text-left px-3 py-2">Código de cancelamento</th>
                 <th className="text-left px-3 py-2">Situação</th>
@@ -192,7 +192,7 @@ function CancelarAction({ boleto }) {
             </thead>
             <tbody>
               {itens.map((item, i) => (
-                <tr key={i} className="border-t border-[#1a1a1a] text-[#d4d4d4]">
+                <tr key={i} className="border-t border-[#484848] text-[#d4d4d4]">
                   <td className="px-3 py-2">{item.codigoRegistroBoleto ?? '—'}</td>
                   <td className="px-3 py-2">{item.codigoCancelamento ?? '—'}</td>
                   <td className="px-3 py-2">{item.situacaoBoleto ?? '—'}</td>
@@ -272,10 +272,10 @@ function ConsultarCancelamentoAction({ boleto }) {
       </form>
 
       {cancelamentos && cancelamentos.length > 0 && (
-        <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
+        <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
+              <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Código de cancelamento</th>
                 <th className="text-left px-3 py-2">Situação</th>
                 <th className="text-left px-3 py-2">Código de barras</th>
@@ -283,7 +283,7 @@ function ConsultarCancelamentoAction({ boleto }) {
             </thead>
             <tbody>
               {cancelamentos.map((item, i) => (
-                <tr key={i} className="border-t border-[#1a1a1a] text-[#d4d4d4]">
+                <tr key={i} className="border-t border-[#484848] text-[#d4d4d4]">
                   <td className="px-3 py-2">{item.codigoCancelamento ?? '—'}</td>
                   <td className="px-3 py-2">{item.situacao ?? '—'}</td>
                   <td className="px-3 py-2 break-all">{item.numCodBarras ?? '—'}</td>
@@ -498,7 +498,7 @@ function AtualizarAction({ boleto }) {
       </form>
 
       {resultado && (
-        <pre className="mt-2 p-3 bg-[#111111] border border-[#2a2a2a] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[420px]">
+        <pre className="mt-2 p-3 bg-[#353535] border border-[#555555] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[420px]">
           {JSON.stringify(resultado, null, 2)}
         </pre>
       )}
@@ -575,23 +575,23 @@ function AlteracoesAction({ boleto }) {
         <div className="mt-2">
           <p className="text-xs text-[#d1d1d1] mb-2">Última alteração</p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
-            <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
+            <div className="p-3 bg-[#353535] border border-[#555555] rounded-md">
               <div className="text-[#d1d1d1] mb-1">Situação</div>
               <div className="text-white">{ultima?.situacao ?? '—'}</div>
             </div>
-            <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
+            <div className="p-3 bg-[#353535] border border-[#555555] rounded-md">
               <div className="text-[#d1d1d1] mb-1">Vencimento</div>
               <div className="text-white">{formatData(ultima?.dtVencTit)}</div>
             </div>
-            <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
+            <div className="p-3 bg-[#353535] border border-[#555555] rounded-md">
               <div className="text-[#d1d1d1] mb-1">Valor do título</div>
               <div className="text-white">{formatMoeda(ultima?.vlrTit)}</div>
             </div>
-            <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
+            <div className="p-3 bg-[#353535] border border-[#555555] rounded-md">
               <div className="text-[#d1d1d1] mb-1">Data do movimento</div>
               <div className="text-white">{formatDataHora(ultima?.dtMovto)}</div>
             </div>
-            <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md col-span-2">
+            <div className="p-3 bg-[#353535] border border-[#555555] rounded-md col-span-2">
               <div className="text-[#d1d1d1] mb-1">Mensagem</div>
               <div className="text-white">{ultima?.msgSituacao ?? '—'}</div>
             </div>
@@ -602,10 +602,10 @@ function AlteracoesAction({ boleto }) {
       {alteracoes && alteracoes.length > 0 && (
         <div className="mt-2">
           <p className="text-xs text-[#d1d1d1] mb-2">Histórico completo</p>
-          <div className="overflow-auto max-h-[320px] border border-[#2a2a2a] rounded-md">
+          <div className="overflow-auto max-h-[320px] border border-[#555555] rounded-md">
             <table className="w-full text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#2a2a2a] text-[#d1d1d1] text-left">
+                <tr className="border-b border-[#555555] text-[#d1d1d1] text-left">
                   <th className="py-2 px-3">Código</th>
                   <th className="py-2 px-3">Situação</th>
                   <th className="py-2 px-3">Vencimento</th>
@@ -615,7 +615,7 @@ function AlteracoesAction({ boleto }) {
               </thead>
               <tbody>
                 {alteracoes.map((item, idx) => (
-                  <tr key={item?.codigo ?? idx} className="border-b border-[#1a1a1a] text-[#d4d4d4]">
+                  <tr key={item?.codigo ?? idx} className="border-b border-[#484848] text-[#d4d4d4]">
                     <td className="py-2 px-3">{item?.codigo ?? '—'}</td>
                     <td className="py-2 px-3">{item?.situacao ?? '—'}</td>
                     <td className="py-2 px-3">{formatData(item?.dtVencTit)}</td>
@@ -713,7 +713,7 @@ function ImprimirAction({ boleto }) {
       )}
 
       {jsonConteudo && (
-        <pre className="mt-2 p-3 bg-[#111111] border border-[#2a2a2a] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[420px]">
+        <pre className="mt-2 p-3 bg-[#353535] border border-[#555555] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[420px]">
           {JSON.stringify(jsonConteudo, null, 2)}
         </pre>
       )}
@@ -741,7 +741,7 @@ export function BoletoActionsMenu({ boleto, onSelect }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-7 h-7 flex items-center justify-center rounded-md text-[#d1d1d1] hover:text-white hover:bg-[#1f1f1f] transition"
+        className="w-7 h-7 flex items-center justify-center rounded-md text-[#d1d1d1] hover:text-white hover:bg-[#414141] transition"
         title="Ações"
       >
         ⋯
@@ -749,7 +749,7 @@ export function BoletoActionsMenu({ boleto, onSelect }) {
       {open && (
         <>
           <div className="fixed inset-0 z-10" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 z-20 mt-1 w-52 bg-[#141414] border border-[#2a2a2a] rounded-md shadow-lg py-1">
+          <div className="absolute right-0 z-20 mt-1 w-52 bg-[#373737] border border-[#555555] rounded-md shadow-lg py-1">
             {ROW_ACTIONS.map((a) => (
               <button
                 key={a.id}
@@ -758,7 +758,7 @@ export function BoletoActionsMenu({ boleto, onSelect }) {
                   setOpen(false)
                   onSelect(a.id)
                 }}
-                className="w-full text-left px-3 py-2 text-xs text-[#d4d4d4] hover:bg-[#1f1f1f] hover:text-white transition"
+                className="w-full text-left px-3 py-2 text-xs text-[#d4d4d4] hover:bg-[#414141] hover:text-white transition"
               >
                 {a.label}
               </button>

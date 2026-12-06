@@ -145,9 +145,9 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="sticky top-0 flex items-center justify-between p-3 border-b border-[#2a2a2a] bg-[#0a0a0a]">
+        <div className="sticky top-0 flex items-center justify-between p-3 border-b border-[#555555] bg-[#2f2f2f]">
           <h2 className="text-white text-sm font-medium">
             {viewMode === 'details' ? 'Detalhes do Boleto' : `Preview - ${selectedFile?.nome_arquivo}`}
           </h2>
@@ -165,7 +165,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
             <div className="space-y-4">
               <button
                 onClick={() => setViewMode('details')}
-                className="px-4 py-2 bg-[#2a2a2a] text-white rounded hover:bg-[#3a3a3a] transition"
+                className="px-4 py-2 bg-[#4a4a4a] text-white rounded hover:bg-[#585858] transition"
               >
                 ← Voltar para Detalhes
               </button>
@@ -179,13 +179,13 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
               {fileType === 'pdf' && fileUrl && (
                 <iframe
                   src={fileUrl + '#navpanes=0&zoom=75'}
-                  className="w-full h-[950px] border border-[#2a2a2a] rounded"
+                  className="w-full h-[950px] border border-[#555555] rounded"
                   title="PDF Preview"
                 />
               )}
 
               {fileType === 'xml' && fileContent && (
-                <pre className="bg-[#111111] border border-[#2a2a2a] rounded p-4 text-[#51cf66] text-sm overflow-auto max-h-[950px] font-mono">
+                <pre className="bg-[#353535] border border-[#555555] rounded p-4 text-[#51cf66] text-sm overflow-auto max-h-[950px] font-mono">
                   {fileContent}
                 </pre>
               )}
@@ -202,7 +202,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
                           className={`px-3 py-1 text-sm rounded transition ${
                             currentSheet === index
                               ? 'bg-white text-black font-medium'
-                              : 'bg-[#2a2a2a] text-white hover:bg-[#3a3a3a]'
+                              : 'bg-[#4a4a4a] text-white hover:bg-[#585858]'
                           }`}
                         >
                           {sheetName}
@@ -212,14 +212,14 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
                   )}
 
                   {/* Excel Table */}
-                  <div className="overflow-auto border border-[#2a2a2a] rounded bg-[#111111] max-h-[950px]">
+                  <div className="overflow-auto border border-[#555555] rounded bg-[#353535] max-h-[950px]">
                     <table className="text-sm table-fixed">
                       <thead>
-                        <tr className="border-b border-[#2a2a2a] bg-[#1a1a1a]">
+                        <tr className="border-b border-[#555555] bg-[#3c3c3c]">
                           {excelData[currentSheet]?.[0]?.map((cell, idx) => (
                             <th
                               key={idx}
-                              className="px-1 py-2 text-left font-medium text-white border-r border-[#2a2a2a] last:border-r-0 max-w-[20px] overflow-visible"
+                              className="px-1 py-2 text-left font-medium text-white border-r border-[#555555] last:border-r-0 max-w-[20px] overflow-visible"
                             >
                               <div className="whitespace-nowrap" title={cell !== null && cell !== undefined ? String(cell) : ''}>
                                 {cell !== null && cell !== undefined ? String(cell) : '—'}
@@ -230,11 +230,11 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
                       </thead>
                       <tbody>
                         {excelData[currentSheet]?.slice(1).map((row, rowIdx) => (
-                          <tr key={rowIdx} className="border-b border-[#2a2a2a] hover:bg-[#1a1a1a] transition">
+                          <tr key={rowIdx} className="border-b border-[#555555] hover:bg-[#3c3c3c] transition">
                             {row?.map((cell, cellIdx) => (
                               <td
                                 key={cellIdx}
-                                className="px-1 py-2 text-[#d1d1d1] border-r border-[#2a2a2a] last:border-r-0 max-w-[20px] overflow-visible"
+                                className="px-1 py-2 text-[#d1d1d1] border-r border-[#555555] last:border-r-0 max-w-[20px] overflow-visible"
                               >
                                 <div className="whitespace-nowrap" title={cell !== null && cell !== undefined ? String(cell) : ''}>
                                   {cell !== null && cell !== undefined ? String(cell) : '—'}
@@ -293,7 +293,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
               </div>
 
               {/* Dados do Sacado */}
-              <div className="border-t border-[#2a2a2a] pt-4">
+              <div className="border-t border-[#555555] pt-4">
                 <h3 className="text-white font-medium mb-4">Dados do Sacado</h3>
                 <div className="grid gap-4" style={{ gridTemplateColumns: '1fr 0.5fr 0.5fr 0.5fr' }}>
                   <div>
@@ -337,7 +337,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
 
               {/* Dados do Avalista */}
               {(boleto.avalista_nome || boleto.avalista_cic) && (
-                <div className="border-t border-[#2a2a2a] pt-4">
+                <div className="border-t border-[#555555] pt-4">
                   <h3 className="text-white font-medium mb-4">Dados do Avalista</h3>
                   <div className="grid gap-4" style={{ gridTemplateColumns: '1fr 0.5fr 0.5fr 0.5fr' }}>
                     <div>
@@ -354,14 +354,14 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
 
               {/* Código de Barras */}
               {boleto.codigo_barras && (
-                <div className="border-t border-[#2a2a2a] pt-4">
+                <div className="border-t border-[#555555] pt-4">
                   <label className="text-[#b3b3b3] text-sm">Código de Barras</label>
                   <p className="text-white font-mono text-sm break-all">{boleto.codigo_barras}</p>
                 </div>
               )}
 
               {/* Anexos */}
-              <div className="border-t border-[#2a2a2a] pt-4">
+              <div className="border-t border-[#555555] pt-4">
                 <h3 className="text-white font-medium mb-4">📎 Arquivos Anexados</h3>
                 {isLoadingAnexos ? (
                   <p className="text-[#b3b3b3] text-sm">Carregando anexos...</p>
@@ -372,7 +372,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
                     {anexos.map((anexo) => (
                       <div
                         key={anexo.id}
-                        className="flex items-center justify-between p-3 bg-[#111111] border border-[#2a2a2a] rounded"
+                        className="flex items-center justify-between p-3 bg-[#353535] border border-[#555555] rounded"
                       >
                         <div className="flex-1 min-w-0">
                           <p className="text-white text-sm font-medium truncate">{anexo.nome_arquivo}</p>
@@ -383,7 +383,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
                         <div className="flex gap-2 ml-4 flex-shrink-0">
                           <button
                             onClick={() => handleViewFile(anexo)}
-                            className="px-3 py-1 text-sm bg-[#2a2a2a] text-white rounded hover:bg-[#3a3a3a] transition"
+                            className="px-3 py-1 text-sm bg-[#4a4a4a] text-white rounded hover:bg-[#585858] transition"
                             title="Visualizar arquivo"
                           >
                             👁️ Ver

@@ -89,10 +89,10 @@ export default function ConsultarCancelamentoTab() {
         </form>
 
         {cancelamentos && cancelamentos.length > 0 && (
-          <div className="mt-5 overflow-x-auto border border-[#2a2a2a] rounded-md">
+          <div className="mt-5 overflow-x-auto border border-[#555555] rounded-md">
             <table className="w-full text-xs">
               <thead>
-                <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
+                <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
                   <th className="text-left px-3 py-2">Código de cancelamento</th>
                   <th className="text-left px-3 py-2">Situação</th>
                   <th className="text-left px-3 py-2">Código de barras</th>
@@ -100,7 +100,7 @@ export default function ConsultarCancelamentoTab() {
               </thead>
               <tbody>
                 {cancelamentos.map((item, i) => (
-                  <tr key={i} className="border-t border-[#1a1a1a] text-[#d4d4d4]">
+                  <tr key={i} className="border-t border-[#484848] text-[#d4d4d4]">
                     <td className="px-3 py-2">{item.codigoCancelamento ?? '—'}</td>
                     <td className="px-3 py-2">{item.situacao ?? '—'}</td>
                     <td className="px-3 py-2 break-all">{item.numCodBarras ?? '—'}</td>

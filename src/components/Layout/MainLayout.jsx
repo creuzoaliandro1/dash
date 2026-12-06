@@ -96,16 +96,16 @@ export default function MainLayout({ children, currentPage, setCurrentPage }) {
 
       {/* User Menu */}
       {showUserMenu && (
-        <div className="absolute top-16 right-6 bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg shadow-lg p-2 w-52 z-50">
+        <div className="absolute top-16 right-6 bg-[#3c3c3c] border border-[#555555] rounded-lg shadow-lg p-2 w-52 z-50">
           <button
             onClick={() => { setShowUserMenu(false); setShowMeuWhatsApp(true) }}
-            className="w-full text-left px-3 py-2 text-sm text-white hover:bg-[#2a2a2a] rounded transition"
+            className="w-full text-left px-3 py-2 text-sm text-white hover:bg-[#4a4a4a] rounded transition"
           >
             💬 Conectar WhatsApp
           </button>
           <button
             onClick={handleLogout}
-            className="w-full text-left px-3 py-2 text-sm text-white hover:bg-[#2a2a2a] rounded transition"
+            className="w-full text-left px-3 py-2 text-sm text-white hover:bg-[#4a4a4a] rounded transition"
           >
             Sair
           </button>

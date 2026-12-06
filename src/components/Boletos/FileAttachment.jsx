@@ -90,14 +90,14 @@ export default function FileAttachment({ boletoId, contaId, onAttachmentsChange 
 
   if (!boletoId) {
     return (
-      <div className="p-4 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg">
+      <div className="p-4 bg-[#2f2f2f] border border-[#555555] rounded-lg">
         <p className="text-[#b3b3b3] text-sm">💾 Salve o boleto primeiro para adicionar anexos</p>
       </div>
     )
   }
 
   return (
-    <div className="p-4 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg">
+    <div className="p-4 bg-[#2f2f2f] border border-[#555555] rounded-lg">
       <h3 className="text-white font-medium mb-4">📎 Anexos</h3>
 
       {/* Mensagem de status */}
@@ -123,7 +123,7 @@ export default function FileAttachment({ boletoId, contaId, onAttachmentsChange 
           />
           <span className={`inline-block px-4 py-2 rounded text-sm font-medium transition cursor-pointer whitespace-nowrap ${
             uploading
-              ? 'bg-[#2a2a2a] text-[#b3b3b3] cursor-not-allowed'
+              ? 'bg-[#4a4a4a] text-[#b3b3b3] cursor-not-allowed'
               : 'bg-white text-black hover:opacity-90'
           }`}>
             {uploading ? '⏳ Anexando...' : '➕ Anexar arquivo'}
@@ -140,7 +140,7 @@ export default function FileAttachment({ boletoId, contaId, onAttachmentsChange 
       ) : (
         <div className="space-y-2">
           {anexos.map((anexo) => (
-            <div key={anexo.id} className="flex items-center justify-between p-3 bg-[#111111] border border-[#2a2a2a] rounded">
+            <div key={anexo.id} className="flex items-center justify-between p-3 bg-[#353535] border border-[#555555] rounded">
               <div className="flex-1 min-w-0">
                 <p className="text-white text-sm font-medium truncate">{anexo.nome_arquivo}</p>
                 <p className="text-[#b3b3b3] text-xs">

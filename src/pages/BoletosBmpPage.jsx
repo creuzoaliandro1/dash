@@ -31,13 +31,13 @@ export default function BoletosBmpPage() {
         </p>
       </div>
 
-      <div className="flex gap-1 mb-6 border-b border-[#1f1f1f] overflow-x-auto">
+      <div className="flex gap-1 mb-6 border-b border-[#4c4c4c] overflow-x-auto">
         {TABS.map(([id, label]) => (
           <button
             key={id}
             onClick={() => setTab(id)}
             className={`px-4 py-2.5 text-sm font-medium transition rounded-t-md whitespace-nowrap ${
-              tab === id ? 'bg-[#1a1a1a] text-white' : 'text-[#d1d1d1] hover:text-white'
+              tab === id ? 'bg-[#3c3c3c] text-white' : 'text-[#d1d1d1] hover:text-white'
             }`}
           >
             {label}

@@ -95,11 +95,11 @@ export default function ConsultarRegistroTab() {
         </form>
 
         {registro && rows.length > 0 && (
-          <div className="mt-5 border border-[#2a2a2a] rounded-md overflow-hidden">
+          <div className="mt-5 border border-[#555555] rounded-md overflow-hidden">
             <table className="w-full text-xs">
               <tbody>
                 {rows.map(([label, value], i) => (
-                  <tr key={i} className={i % 2 === 0 ? 'bg-[#0a0a0a]' : 'bg-[#111111]'}>
+                  <tr key={i} className={i % 2 === 0 ? 'bg-[#2f2f2f]' : 'bg-[#353535]'}>
                     <td className="px-3 py-2 text-[#d1d1d1] w-1/3">{label}</td>
                     <td className="px-3 py-2 text-white break-all">{value === null || value === undefined || value === '' ? '—' : String(value)}</td>
                   </tr>

@@ -149,9 +149,9 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
   ]
 
   return (
-    <aside className="w-[230px] bg-[#0a0a0a] border-r border-[#1f1f1f] flex flex-col h-screen sticky top-0">
+    <aside className="w-[230px] bg-[#2f2f2f] border-r border-[#4c4c4c] flex flex-col h-screen sticky top-0">
       {/* Brand */}
-      <div className="h-16 flex items-center gap-3 px-4 border-b border-[#1f1f1f] flex-shrink-0">
+      <div className="h-16 flex items-center gap-3 px-4 border-b border-[#4c4c4c] flex-shrink-0">
         <div className="flex flex-col flex-1 leading-tight">
           <h1 className="font-semibold text-sm text-white">Capt</h1>
           <p className="text-xs text-[#b3b3b3] uppercase tracking-wider">Gestão de Boletos</p>
@@ -166,7 +166,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
           <select
             value={activeContaId}
             onChange={handleContaChange}
-            className="w-full px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-[#444] outline-none transition cursor-pointer"
+            className="w-full px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-[#696969] outline-none transition cursor-pointer"
           >
             {allContas.map(conta => (
               <option key={conta.id} value={String(conta.id)}>
@@ -188,8 +188,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
             onClick={() => setCurrentPage(item.id)}
             className={`flex items-center gap-3 px-3 py-2 rounded text-sm font-medium transition ${
               currentPage === item.id
-                ? 'bg-[#1a1a1a] text-white'
-                : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
+                ? 'bg-[#3c3c3c] text-white'
+                : 'text-[#d1d1d1] hover:bg-[#353535] hover:text-white'
             }`}
           >
             {item.label}
@@ -198,14 +198,14 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
       </nav>
 
       {/* Operations Section - visible to all users (Retorno) and Master (Conta Capt, E-Factor) */}
-      <div className="px-3 py-2 mt-4 flex flex-col gap-1 border-t border-[#1f1f1f] pt-4">
+      <div className="px-3 py-2 mt-4 flex flex-col gap-1 border-t border-[#4c4c4c] pt-4">
         <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2">Operações</p>
 
         {/* Importar with submenu */}
         <div className="flex flex-col gap-1">
           <button
             onClick={() => setExpandedMenu(expandedMenu === 'importar' ? null : 'importar')}
-            className="flex items-center justify-between px-3 py-2 text-sm font-medium text-[#d1d1d1] hover:bg-[#111111] hover:text-white rounded transition w-full"
+            className="flex items-center justify-between px-3 py-2 text-sm font-medium text-[#d1d1d1] hover:bg-[#353535] hover:text-white rounded transition w-full"
           >
             <span>Importar</span>
             <svg
@@ -226,8 +226,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                     onClick={() => setCurrentPage('conta-capt')}
                     className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                       currentPage === 'conta-capt'
-                        ? 'bg-[#1a1a1a] text-white'
-                        : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
+                        ? 'bg-[#3c3c3c] text-white'
+                        : 'text-[#d1d1d1] hover:bg-[#353535] hover:text-white'
                     }`}
                   >
                     Conta Capt
@@ -236,8 +236,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                     onClick={() => setCurrentPage('efactor')}
                     className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                       currentPage === 'efactor'
-                        ? 'bg-[#1a1a1a] text-white'
-                        : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
+                        ? 'bg-[#3c3c3c] text-white'
+                        : 'text-[#d1d1d1] hover:bg-[#353535] hover:text-white'
                     }`}
                   >
                     E-Factor
@@ -248,8 +248,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                 onClick={() => setCurrentPage('retorno')}
                 className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                   currentPage === 'retorno'
-                    ? 'bg-[#1a1a1a] text-white'
-                    : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
+                    ? 'bg-[#3c3c3c] text-white'
+                    : 'text-[#d1d1d1] hover:bg-[#353535] hover:text-white'
                 }`}
               >
                 Retorno
@@ -259,8 +259,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                   onClick={() => setCurrentPage('remessas')}
                   className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                     currentPage === 'remessas'
-                      ? 'bg-[#1a1a1a] text-white'
-                      : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
+                      ? 'bg-[#3c3c3c] text-white'
+                      : 'text-[#d1d1d1] hover:bg-[#353535] hover:text-white'
                   }`}
                 >
                   Remessas
@@ -271,8 +271,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                   onClick={() => setCurrentPage('troca-cedente')}
                   className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                     currentPage === 'troca-cedente'
-                      ? 'bg-[#1a1a1a] text-white'
-                      : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
+                      ? 'bg-[#3c3c3c] text-white'
+                      : 'text-[#d1d1d1] hover:bg-[#353535] hover:text-white'
                   }`}
                 >
                   Troca Cedente
@@ -287,8 +287,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
             onClick={() => setCurrentPage('sincronizar')}
             className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
               currentPage === 'sincronizar'
-                ? 'bg-[#1a1a1a] text-white'
-                : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
+                ? 'bg-[#3c3c3c] text-white'
+                : 'text-[#d1d1d1] hover:bg-[#353535] hover:text-white'
             }`}
           >
             Sincronizar
@@ -300,7 +300,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
           <div className="flex flex-col gap-1">
             <button
               onClick={() => setExpandedMenu(expandedMenu === 'relatorios' ? null : 'relatorios')}
-              className="flex items-center justify-between px-3 py-2 text-sm font-medium text-[#d1d1d1] hover:bg-[#111111] hover:text-white rounded transition w-full"
+              className="flex items-center justify-between px-3 py-2 text-sm font-medium text-[#d1d1d1] hover:bg-[#353535] hover:text-white rounded transition w-full"
             >
               <span>Relatórios</span>
               <svg
@@ -319,8 +319,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                   onClick={() => setCurrentPage('relatorio-borderos')}
                   className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                     currentPage === 'relatorio-borderos'
-                      ? 'bg-[#1a1a1a] text-white'
-                      : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
+                      ? 'bg-[#3c3c3c] text-white'
+                      : 'text-[#d1d1d1] hover:bg-[#353535] hover:text-white'
                   }`}
                 >
                   Borderôs
@@ -329,8 +329,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                   onClick={() => setCurrentPage('relatorio-inadimplencia')}
                   className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                     currentPage === 'relatorio-inadimplencia'
-                      ? 'bg-[#1a1a1a] text-white'
-                      : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
+                      ? 'bg-[#3c3c3c] text-white'
+                      : 'text-[#d1d1d1] hover:bg-[#353535] hover:text-white'
                   }`}
                 >
                   Responsabilidade
@@ -339,8 +339,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                   onClick={() => setCurrentPage('relatorio-conta-corrente')}
                   className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                     currentPage === 'relatorio-conta-corrente'
-                      ? 'bg-[#1a1a1a] text-white'
-                      : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
+                      ? 'bg-[#3c3c3c] text-white'
+                      : 'text-[#d1d1d1] hover:bg-[#353535] hover:text-white'
                   }`}
                 >
                   Conta Corrente
@@ -349,8 +349,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                   onClick={() => setCurrentPage('consulta-cpf')}
                   className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                     currentPage === 'consulta-cpf'
-                      ? 'bg-[#1a1a1a] text-white'
-                      : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
+                      ? 'bg-[#3c3c3c] text-white'
+                      : 'text-[#d1d1d1] hover:bg-[#353535] hover:text-white'
                   }`}
                 >
                   Consulta CPF
@@ -365,8 +365,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
             onClick={() => setCurrentPage('acessos')}
             className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
               currentPage === 'acessos'
-                ? 'bg-[#1a1a1a] text-white'
-                : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
+                ? 'bg-[#3c3c3c] text-white'
+                : 'text-[#d1d1d1] hover:bg-[#353535] hover:text-white'
             }`}
           >
             Acessos
@@ -375,9 +375,9 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
       </div>
 
       {/* Footer */}
-      <div className="mt-auto px-3 py-3 border-t border-[#1f1f1f]">
+      <div className="mt-auto px-3 py-3 border-t border-[#4c4c4c]">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 bg-[#1a1a1a] border border-[#2a2a2a] rounded-full flex items-center justify-center text-white text-xs font-semibold flex-shrink-0">
+          <div className="w-7 h-7 bg-[#3c3c3c] border border-[#555555] rounded-full flex items-center justify-center text-white text-xs font-semibold flex-shrink-0">
             {initials}
           </div>
           <div className="flex-1 min-w-0">

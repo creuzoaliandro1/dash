@@ -7,11 +7,11 @@ export default {
     extend: {
       colors: {
         'dark-bg': '#000000',
-        'dark-surface': '#0a0a0a',
-        'dark-surface-2': '#111111',
-        'dark-surface-3': '#1a1a1a',
-        'dark-border': '#1f1f1f',
-        'dark-border-strong': '#2a2a2a',
+        'dark-surface': '#2f2f2f',
+        'dark-surface-2': '#353535',
+        'dark-surface-3': '#3c3c3c',
+        'dark-border': '#4c4c4c',
+        'dark-border-strong': '#555555',
       },
       fontFamily: {
         'inter': ["'Inter', -apple-system, BlinkMacSystemFont, sans-serif"],
