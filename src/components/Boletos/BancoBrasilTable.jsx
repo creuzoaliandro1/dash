@@ -4,11 +4,15 @@ import { listarBoletosBB } from '../../services/bbCobrancaService'
 
 // Boletos registrados no Banco do Brasil, consultados ao vivo na API Cobranças v2
 // (GET /boletos via Edge Function bb-registrar-boleto) — o estado é o do BB no momento.
+// Mostra só os títulos em situação NORMAL (em ser, sem baixa, liquidação ou cartório).
 
 const brl = (v) => (v == null ? '—' : Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }))
 const dataBr = (iso) => (iso ? String(iso).slice(0, 10).split('-').reverse().join('/') : '—')
 
 // Cores por estado do título no BB (codigoEstadoTituloCobranca)
+// Situação NORMAL do BB (codigoEstadoTituloCobranca 1)
+const ehNormal = (b) => b.codigoEstado === 1 || String(b.estado || "").trim().toUpperCase() === "NORMAL"
+
 const corEstado = (b) => {
   const e = String(b.estado || '').toUpperCase()
   if (b.codigoEstado === 6 || e.includes('LIQUIDADO')) return 'bg-[#123d12] text-[#7ee07e] border-[#1f6b1f]'
@@ -21,7 +25,6 @@ const corEstado = (b) => {
 }
 
 export default function BancoBrasilTable() {
-  const [situacao, setSituacao] = useState('todos')
   const [vencInicio, setVencInicio] = useState('')
   const [vencFim, setVencFim] = useState('')
   const [busca, setBusca] = useState('')
@@ -35,7 +38,7 @@ export default function BancoBrasilTable() {
     setErro(null)
     try {
       const data = await listarBoletosBB({
-        situacao,
+        situacao: 'A', // em ser: é onde ficam os títulos em situação normal
         vencimentoInicio: vencInicio || undefined,
         vencimentoFim: vencFim || undefined,
       })
@@ -46,14 +49,14 @@ export default function BancoBrasilTable() {
     } finally {
       setLoading(false)
     }
-  }, [situacao, vencInicio, vencFim])
+  }, [vencInicio, vencFim])
 
-  // Consulta ao abrir e quando a situação muda (datas: botão Consultar)
+  // Consulta ao abrir (datas: botão Consultar)
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  useEffect(() => { consultar() }, [situacao])
+  useEffect(() => { consultar() }, [])
 
   const boletos = useMemo(() => {
-    const lista = resultado?.boletos || []
+    const lista = (resultado?.boletos || []).filter(ehNormal)
     const t = busca.trim().toLowerCase()
     if (!t) return lista
     return lista.filter((b) =>
@@ -104,11 +107,7 @@ export default function BancoBrasilTable() {
     <div className="flex-1 min-h-0 flex flex-col gap-2">
       {/* Filtros */}
       <div className="flex flex-wrap items-center gap-2 text-xs text-[#aaaaaa]">
-        <select value={situacao} onChange={(e) => setSituacao(e.target.value)} className={inputCls} disabled={loading}>
-          <option value="todos">Todos</option>
-          <option value="A">Em ser (em aberto)</option>
-          <option value="B">Baixados / Liquidados</option>
-        </select>
+        <span className="px-2 py-1.5 rounded border border-[#1f456b] bg-[#12263d] text-[#7eb6f0]">Situação: Normal</span>
         <span>Vencimento</span>
         <input type="date" value={vencInicio} onChange={(e) => setVencInicio(e.target.value)} className={inputCls} />
         <span>até</span>
