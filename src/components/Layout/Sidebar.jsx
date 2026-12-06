@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import logoCapt from '../../assets/logo-capt-digital.svg'
 
 export default function Sidebar({ currentPage, setCurrentPage, allContas = [], onContaSwitch }) {
   const [expandedMenu, setExpandedMenu] = useState(null)
@@ -151,11 +152,10 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
   return (
     <aside className="w-[230px] bg-[#2f2f2f] border-r border-[#4c4c4c] flex flex-col h-screen sticky top-0">
       {/* Brand */}
-      <div className="h-16 flex items-center gap-3 px-4 border-b border-[#4c4c4c] flex-shrink-0">
-        <div className="flex flex-col flex-1 leading-tight">
-          <h1 className="font-semibold text-sm text-white">Capt</h1>
-          <p className="text-xs text-[#b3b3b3] uppercase tracking-wider">Gestão de Boletos</p>
-          <p className="text-[10px] text-[#aaaaaa] text-right mt-0.5" title="Data e hora do build (DDMM.HHMM.AA)">Versão {__APP_VERSION__}</p>
+      <div className="flex items-center gap-3 px-4 pt-4 pb-2 border-b border-[#4c4c4c] flex-shrink-0">
+        <div className="flex flex-col flex-1 items-center leading-tight">
+          <img src={logoCapt} alt="Capt Digital" className="h-20 w-auto select-none" draggable={false} />
+          <p className="self-end text-[10px] text-[#aaaaaa] text-right mt-0.5" title="Data e hora do build (DDMM.HHMM.AA)">Versão {__APP_VERSION__}</p>
         </div>
       </div>
 

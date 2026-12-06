@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { contarPendentesBB, assinarMudancasBB } from '../../services/bbCobrancaService'
 import PendenciasRegistroBBModal from '../Boletos/PendenciasRegistroBBModal'
-import logoCapt from '../../assets/logo-capt-digital.svg'
 
 export default function Header({ showUserMenu, setShowUserMenu, onLogout, allContas, onContaSwitch }) {
   const user = JSON.parse(localStorage.getItem('user') || '{}')
@@ -66,8 +65,7 @@ export default function Header({ showUserMenu, setShowUserMenu, onLogout, allCon
 
   return (
     <>
-    <header className="h-16 bg-[#2f2f2f] border-b border-[#4c4c4c] flex items-center justify-between px-8 sticky top-0 z-40 backdrop-blur-lg">
-      <img src={logoCapt} alt="Capt Digital" className="h-11 w-auto select-none" draggable={false} />
+    <header className="h-16 bg-[#2f2f2f] border-b border-[#4c4c4c] flex items-center justify-end px-8 sticky top-0 z-40 backdrop-blur-lg">
 
       <div className="flex items-center gap-3">
         {isTipoM && pendentesBB.total > 0 && (
