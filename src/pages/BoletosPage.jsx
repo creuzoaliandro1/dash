@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import * as XLSX from 'xlsx'
 import BoletoFormModal from '../components/Boletos/BoletoFormModal'
-import BoletoTable, { getAntecipaStatus, getContaStatus, getAssinaStatus, getCedenteStatus } from '../components/Boletos/BoletoTable'
+import BoletoTable, { getAntecipaStatus, getContaStatus, getAssinaStatus } from '../components/Boletos/BoletoTable'
 import FileUpload from '../components/Boletos/FileUpload'
 import ImportPreview from '../components/Boletos/ImportPreview'
 import { processFilesForPreview } from '../services/importService'
@@ -156,7 +156,7 @@ export default function BoletosPage() {
   // Filtro de flags por checkbox (Antecipa / Registro / Assina — todos iniciam marcados).
   // Regra: checkbox marcado = não filtra por essa flag (mostra os "sim" e os "não");
   // checkbox desmarcado = mostra somente os que NÃO têm aquela flag confirmada (estado "verde").
-  const [statusFlags, setStatusFlags] = useState({ antecipa: true, registro: true, assina: true, cedente: true })
+  const [statusFlags, setStatusFlags] = useState({ antecipa: true, registro: true, assina: true })
   const [efactorActive, setEfactorActive] = useState(false)
   const [contaCaptActive, setContaCaptActive] = useState(false)
   const [captReloadKey, setCaptReloadKey] = useState(0)
@@ -655,11 +655,9 @@ export default function BoletosPage() {
       const antecipado = getAntecipaStatus(boleto).color === 'green'
       const registrado = getContaStatus(boleto).color === 'green'
       const assinado = getAssinaStatus(boleto).color === 'green'
-      const cedenteVerde = getCedenteStatus(boleto).color === 'green'
       if (!statusFlags.antecipa && antecipado) return false
       if (!statusFlags.registro && registrado) return false
       if (!statusFlags.assina && assinado) return false
-      if (!statusFlags.cedente && cedenteVerde) return false
       return true
     })
 
@@ -2492,15 +2490,6 @@ export default function BoletosPage() {
                         className="w-4 h-4 cursor-pointer accent-white"
                       />
                       <span className="text-xs text-white">Assina</span>
-                    </label>
-                    <label className="flex items-center gap-1.5 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={statusFlags.cedente}
-                        onChange={(e) => setStatusFlags({ ...statusFlags, cedente: e.target.checked })}
-                        className="w-4 h-4 cursor-pointer accent-white"
-                      />
-                      <span className="text-xs text-white">Cedente</span>
                     </label>
                   </div>
 
