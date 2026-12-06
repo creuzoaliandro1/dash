@@ -17,7 +17,7 @@ const semZerosEsquerda = (s: string) => s.replace(/^0+(?=.)/, "")
 // BB aceita só A-Z, 0-9, espaço, hífen e apóstrofo nos textos livres.
 const textoBB = (v: unknown, max: number) =>
   String(v ?? "")
-    .normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .toUpperCase()
     .replace(/[^A-Z0-9 '\-]/g, " ")
     .replace(/\s+/g, " ")
