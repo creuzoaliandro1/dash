@@ -3,6 +3,7 @@ import { generateSingleBoletoPDF } from '../../utils/boleto'
 import { getContaInfo } from '../../services/boletoService'
 import { supabase } from '../../lib/supabase'
 import { waEnviarDocumento, waMeuEnviarDocumento } from '../../services/whatsappApi'
+import MeuWhatsAppModal from '../Layout/MeuWhatsAppModal'
 
 // Converte Blob -> data URL (base64)
 const blobToDataUrl = (blob) => new Promise((resolve, reject) => {
@@ -28,7 +29,8 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
   const [telefone, setTelefone] = useState(boleto?.sacado_telefone || boleto?.sacado_celular || '')
 
   const [enviando, setEnviando] = useState(null) // 'email' | 'whatsapp' | null
-  const [feedback, setFeedback] = useState(null) // { tipo:'ok'|'erro', msg }
+  const [feedback, setFeedback] = useState(null) // { tipo:'ok'|'erro', msg, conectar? }
+  const [conectarWhats, setConectarWhats] = useState(false)
   const objectUrlRef = useRef(null)
 
   const nomeArquivo = `boleto_${(boleto?.numero_documento || boleto?.nosso_numero || 'documento')
@@ -121,7 +123,12 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
       setFeedback({ tipo: 'ok', msg: `Boleto enviado pelo seu WhatsApp para ${telefone}.` })
     } catch (e) {
       const extra = e?.offline ? ' (servidor do WhatsApp indisponível)' : ''
-      setFeedback({ tipo: 'erro', msg: 'Erro ao enviar pelo seu WhatsApp: ' + (e?.message || e) + extra })
+      const msg = String(e?.message || e)
+      if (/não está conectado|foi desconectado/i.test(msg)) {
+        setFeedback({ tipo: 'erro', msg: 'Seu WhatsApp não está conectado.', conectar: true })
+      } else {
+        setFeedback({ tipo: 'erro', msg: 'Erro ao enviar pelo seu WhatsApp: ' + msg + extra })
+      }
     } finally {
       setEnviando(null)
     }
@@ -197,8 +204,18 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
             feedback.tipo === 'ok' ? 'text-green-400 bg-green-900/15' : 'text-red-400 bg-red-900/15'
           }`}>
             {feedback.msg}
+            {feedback.conectar && (
+              <button
+                onClick={() => setConectarWhats(true)}
+                className="ml-3 px-3 py-1 bg-green-600 hover:bg-green-500 text-white text-xs rounded transition"
+              >
+                Conectar meu WhatsApp
+              </button>
+            )}
           </div>
         )}
+
+        {conectarWhats && <MeuWhatsAppModal onClose={() => { setConectarWhats(false); setFeedback(null) }} />}
 
         {/* Preview do PDF — ocupa 100% do espaço restante */}
         <div className="flex-1 bg-[#111] min-h-0">
