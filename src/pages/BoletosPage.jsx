@@ -1520,6 +1520,15 @@ export default function BoletosPage() {
     XLSX.writeFile(wb, `relatorio_boletos_${dd}${mm}${yyyy}_${hh}${min}.xlsx`)
   }
 
+  // Boleto registrado (ou com remessa enviada) e/ou antecipado (ou com antecipação
+  // solicitada) não pode ser excluído: mesma regra dos pontos Registro/Antecipa da tabela.
+  const motivoBloqueioExclusao = (b) => {
+    const motivos = []
+    if (getContaStatus(b).color !== 'red') motivos.push('registrado')
+    if (getAntecipaStatus(b).color !== 'red') motivos.push('antecipado')
+    return motivos.join(' e ')
+  }
+
   const handleDeleteSingleBoleto = async (boleto) => {
     // Proteger registros OPEITE
     if (boleto._ORIGEM === 'OPEITE') {
@@ -1529,6 +1538,11 @@ export default function BoletosPage() {
     // Na visão unificada, só deleta quando há boleto real em capt_boletos.
     if (boleto._fontes && boleto._hasCapt === false) {
       alert('Este registro não está em capt_boletos (origem: ' + boleto._fontes.join(' + ') + '). Não há boleto local para deletar.')
+      return
+    }
+    const bloqueio = motivoBloqueioExclusao(boleto)
+    if (bloqueio) {
+      alert(`Não é possível excluir: o boleto está ${bloqueio}.`)
       return
     }
 
@@ -1677,6 +1691,7 @@ export default function BoletosPage() {
   }
 
   const handleRetornarAntecipacao = async () => {
+    if (userType !== 'M') return // só usuário Master retorna antecipação
     if (selectedRows.size === 0) {
       alert('Selecione pelo menos um boleto')
       return
@@ -2026,8 +2041,16 @@ export default function BoletosPage() {
     // Separar registros sem boleto local (OPEITE/capt_registrado) dos boletos locais.
     // Só é possível excluir o que existe de fato em capt_boletos.
     const semBoletoLocal = (b) => b._ORIGEM === 'OPEITE' || (b._fontes && b._hasCapt === false)
-    const boletosPorExcluir = boletosParaDeletar.filter(b => !semBoletoLocal(b))
+    const locais = boletosParaDeletar.filter(b => !semBoletoLocal(b))
     const boletosOpeite = boletosParaDeletar.filter(b => semBoletoLocal(b))
+    // Registrados e/ou antecipados não podem ser excluídos.
+    const bloqueados = locais.filter(b => motivoBloqueioExclusao(b))
+    const boletosPorExcluir = locais.filter(b => !motivoBloqueioExclusao(b))
+    if (bloqueados.length > 0) {
+      alert(`${bloqueados.length} boleto(s) registrado(s) e/ou antecipado(s) não pode(m) ser excluído(s)` +
+        (boletosPorExcluir.length ? `. Só os outros ${boletosPorExcluir.length} serão excluídos.` : '.'))
+      if (boletosPorExcluir.length === 0) return
+    }
 
     // Se houver registros OPEITE, avisar o usuário
     if (boletosOpeite.length > 0) {
@@ -2196,13 +2219,16 @@ export default function BoletosPage() {
                   >
                     {processandoAntecipacao ? '⏳ Processando...' : '💰 Antecipar'}
                   </button>
-                  <button
-                    onClick={handleRetornarAntecipacao}
-                    disabled={retornandoAntecipacao}
-                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#2a2a2a] transition border-b border-[#2a2a2a] disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    {retornandoAntecipacao ? '⏳ Retornando...' : '↩️ Retornar Antecipação'}
-                  </button>
+                  {/* Retornar Antecipação: somente usuário Master */}
+                  {userType === 'M' && (
+                    <button
+                      onClick={handleRetornarAntecipacao}
+                      disabled={retornandoAntecipacao}
+                      className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#2a2a2a] transition border-b border-[#2a2a2a] disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {retornandoAntecipacao ? '⏳ Retornando...' : '↩️ Retornar Antecipação'}
+                    </button>
+                  )}
                   <button
                     onClick={() => setShowAssinarSub(!showAssinarSub)}
                     disabled={assinandoZapsign}

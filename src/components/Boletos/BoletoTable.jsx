@@ -621,12 +621,6 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                           2ª via do boleto
                         </button>
                         <button
-                          onClick={() => { setEnviarBoleto(boleto); setOpenMenu(null) }}
-                          className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#2a2a2a] transition border-b border-[#2a2a2a]"
-                        >
-                          📤 Enviar
-                        </button>
-                        <button
                           onClick={() => handleGenerateDuplicata(boleto)}
                           className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#2a2a2a] transition border-b border-[#2a2a2a]"
                         >
@@ -697,6 +691,14 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
               <div className="sticky top-0 flex items-center justify-between p-3 border-b border-[#2a2a2a] bg-[#0a0a0a]">
                 <h2 className="text-white text-sm font-medium">2ª Via do Boleto</h2>
                 <div className="flex items-center gap-2">
+                  {pdfPreviewBoleto && (
+                    <button
+                      onClick={() => setEnviarBoleto(pdfPreviewBoleto)}
+                      className="text-xs text-[#d1d1d1] hover:text-white border border-[#2a2a2a] hover:border-[#444] px-3 py-1 rounded transition"
+                    >
+                      📤 Enviar (E-mail / WhatsApp)
+                    </button>
+                  )}
                   {pdfPreviewUrl && pdfPreviewBoleto && (
                     <a
                       href={pdfPreviewUrl}
