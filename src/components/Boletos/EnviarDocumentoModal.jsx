@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { generateSingleBoletoPDF } from '../../utils/boleto'
 import { getContaInfo } from '../../services/boletoService'
 import { supabase } from '../../lib/supabase'
-import { waEnviarDocumento, waMeuEnviarDocumento } from '../../services/whatsappApi'
+import { waCaptEnviarDocumento, waMeuEnviarDocumento } from '../../services/whatsappApi'
 import MeuWhatsAppModal from '../Layout/MeuWhatsAppModal'
 
 // Converte Blob -> data URL (base64)
@@ -99,11 +99,11 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
     setEnviando('whatsapp')
     try {
       const doc = boleto?.numero_documento || boleto?.nosso_numero || ''
-      await waEnviarDocumento(tel, pdfDataUrl, nomeArquivo, `Segue o boleto ${doc}.`)
-      setFeedback({ tipo: 'ok', msg: `Boleto enviado pelo nosso WhatsApp para ${telefone}.` })
+      // WhatsApp da CAPT, conectado no Elus pela página WhatsApp (Master)
+      await waCaptEnviarDocumento(tel, pdfDataUrl, nomeArquivo, `Segue o boleto ${doc}.`)
+      setFeedback({ tipo: 'ok', msg: `Boleto enviado pelo WhatsApp da CAPT para ${telefone}.` })
     } catch (e) {
-      const extra = e?.offline ? ' (verifique se o WhatsApp está conectado na página WhatsApp)' : ''
-      setFeedback({ tipo: 'erro', msg: 'Erro ao enviar por WhatsApp: ' + (e?.message || e) + extra })
+      setFeedback({ tipo: 'erro', msg: 'Erro ao enviar pelo WhatsApp da CAPT: ' + (e?.message || e) })
     } finally {
       setEnviando(null)
     }
@@ -191,7 +191,7 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
             <button
               onClick={enviarWhatsApp}
               disabled={busy || gerando}
-              title="Envia o PDF automaticamente pelo WhatsApp conectado no sistema"
+              title="Envia o PDF pelo WhatsApp da CAPT (conectado pelo Master na página WhatsApp)"
               className="px-4 py-2 bg-green-600 hover:bg-green-500 text-white text-sm rounded transition disabled:opacity-50 whitespace-nowrap"
             >
               {enviando === 'whatsapp' ? 'Enviando…' : '🟢 Enviar'}

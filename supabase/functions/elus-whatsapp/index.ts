@@ -12,6 +12,8 @@
 //   manter    → sinal de vida (enquanto o usuário está logado no site)
 //   enviar    → { telefone, pdfBase64, nome, legenda } envia o PDF pelo WhatsApp do usuário
 //   encerrar  → desvincula o aparelho (logout)
+// Com { sistema: true } as ações valem para o WhatsApp da CAPT ("nosso"), uma
+// sessão compartilhada (referencia "capt-sistema"); conectar/encerrar só Master.
 import { createClient } from "npm:@supabase/supabase-js@2"
 
 const cors = {
@@ -62,6 +64,35 @@ Deno.serve(async (req) => {
   if (!ELUS_URL || !ELUS_KEY) return json({ error: "Elus não configurado (secrets ELUS_URL / ELUS_WA_KEY)" }, 500)
 
   const url = Deno.env.get("SUPABASE_URL")!
+
+  // Agendamento (pg_cron, a cada 3 min): sinal de vida de TODAS as sessões salvas,
+  // para o WhatsApp continuar conectado mesmo sem ninguém com o site aberto.
+  const tokenCron = req.headers.get("x-cron-token")
+  if (tokenCron) {
+    const adm = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!)
+    const { data: cfg } = await adm.from("elus_wa_cron").select("token").eq("id", 1).maybeSingle()
+    if (!cfg?.token || cfg.token !== tokenCron) return json({ error: "token inválido" }, 401)
+    const [{ data: us }, { data: sis }] = await Promise.all([
+      adm.from("elus_wa_sessoes").select("user_id, sessao_id"),
+      adm.from("elus_wa_sistema").select("chave, sessao_id"),
+    ])
+    const alvos = [
+      ...(us || []).map((r) => ({ tabela: "elus_wa_sessoes", col: "user_id", val: r.user_id, id: r.sessao_id, quem: String(r.user_id).slice(0, 8) })),
+      ...(sis || []).map((r) => ({ tabela: "elus_wa_sistema", col: "chave", val: r.chave, id: r.sessao_id, quem: "CAPT" })),
+    ]
+    let ok = 0
+    for (const a of alvos) {
+      try { await elus("POST", `/api/wa-temp/sessoes/${a.id}/manter`); ok++ }
+      catch (e) {
+        if (e instanceof ElusErro && e.status === 404) {
+          console.log(`[elus-whatsapp] ${a.quem} sessão removida: cron 404 (encerrada no Elus)`)
+          await adm.from(a.tabela).delete().eq(a.col, a.val)
+        } else console.error(`[elus-whatsapp] cron ${a.quem}:`, (e as Error).message)
+      }
+    }
+    return json({ ok: true, sessoes: alvos.length, mantidas: ok })
+  }
+
   const auth = req.headers.get("Authorization") || ""
   const userClient = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: auth } } })
   const { data: u } = await userClient.auth.getUser()
@@ -69,27 +100,45 @@ Deno.serve(async (req) => {
   if (!userId) return json({ error: "Sessão expirada. Faça login novamente." }, 401)
 
   const db = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!)
-  const salvar = async (sessao_id: string, status: string | null, numero: string | null) => {
-    const { error } = await db.from("elus_wa_sessoes").upsert({ user_id: userId, sessao_id, status, numero, updated_at: new Date().toISOString() })
-    if (error) console.error("[elus-whatsapp] falha ao salvar sessão:", error.message)
-  }
-  const quem = userId.slice(0, 8)
-  const apagar = async (motivo: string) => {
-    console.log(`[elus-whatsapp] ${quem} sessão removida: ${motivo}`)
-    await db.from("elus_wa_sessoes").delete().eq("user_id", userId)
-  }
-  const minhaSessao = async () => {
-    const { data } = await db.from("elus_wa_sessoes").select("sessao_id").eq("user_id", userId).maybeSingle()
-    return data?.sessao_id as string | undefined
-  }
 
   let body: Record<string, unknown> = {}
   try { body = await req.json() } catch { /* sem corpo */ }
   const acao = String(body.acao || "status")
 
+  // sistema=true → WhatsApp da CAPT ("nosso"), uma sessão compartilhada por todos;
+  // conectar/encerrar essa sessão é só para usuário Master.
+  const sistema = body.sistema === true
+  const tabela = sistema ? "elus_wa_sistema" : "elus_wa_sessoes"
+  const chave = sistema ? { chave: "capt" } : { user_id: userId }
+  const [colChave, valChave] = Object.entries(chave)[0]
+  const referencia = sistema ? "capt-sistema" : userId
+  const quem = sistema ? "CAPT" : userId.slice(0, 8)
+
+  if (sistema && (acao === "conectar" || acao === "encerrar")) {
+    const email = u?.user?.email || ""
+    const { data: conta } = await db.from("CONTAS").select("tipo").ilike("email", email).limit(1).maybeSingle()
+    if (conta?.tipo !== "M") return json({ error: "Somente usuário Master pode conectar ou desconectar o WhatsApp da CAPT." }, 403)
+  }
+
+  const salvar = async (sessao_id: string, status: string | null, numero: string | null) => {
+    const { error } = await db.from(tabela).upsert({ ...chave, sessao_id, status, numero, updated_at: new Date().toISOString() })
+    if (error) console.error("[elus-whatsapp] falha ao salvar sessão:", error.message)
+  }
+  const apagar = async (motivo: string) => {
+    console.log(`[elus-whatsapp] ${quem} sessão removida: ${motivo}`)
+    await db.from(tabela).delete().eq(colChave, valChave)
+  }
+  const minhaSessao = async () => {
+    const { data } = await db.from(tabela).select("sessao_id").eq(colChave, valChave).maybeSingle()
+    return data?.sessao_id as string | undefined
+  }
+  const naoConectado = sistema
+    ? "O WhatsApp da CAPT não está conectado. Um usuário Master precisa conectá-lo na página WhatsApp."
+    : "Seu WhatsApp não está conectado. Clique no seu avatar → Conectar WhatsApp."
+
   try {
     if (acao === "conectar") {
-      const s = await elus("POST", "/api/wa-temp/sessoes", { referencia: userId, modo: "login" })
+      const s = await elus("POST", "/api/wa-temp/sessoes", { referencia, modo: "login" })
       console.log(`[elus-whatsapp] ${quem} conectar → ${s.status}${s.reutilizada ? " (reaproveitada)" : ""}`)
       await salvar(s.id, s.status, s.numero ?? null)
       return json({ status: s.status, numero: s.numero ?? null, paginaQr: s.paginaQr, urlBase: ELUS_URL })
@@ -97,7 +146,7 @@ Deno.serve(async (req) => {
 
     const id = await minhaSessao()
     if (!id) {
-      if (acao === "enviar") return json({ error: "Seu WhatsApp não está conectado. Clique no seu avatar → Conectar WhatsApp." }, 409)
+      if (acao === "enviar") return json({ error: naoConectado }, 409)
       return json({ status: "sem_sessao" })
     }
 
@@ -138,7 +187,7 @@ Deno.serve(async (req) => {
           const s = await elus("GET", `/api/wa-temp/sessoes/${id}`).catch(() => null)
           if (!s || s.status === "encerrada") {
             await apagar("enviar: sessão encerrada")
-            return json({ error: "Seu WhatsApp foi desconectado. Clique no seu avatar → Conectar WhatsApp." }, 409)
+            return json({ error: naoConectado }, 409)
           }
         }
         throw e

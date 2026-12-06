@@ -55,6 +55,16 @@ export const waMeuDesconectar = () => elus('encerrar')
 export const waMeuEnviarDocumento = (telefone, base64, nome, legenda) =>
   elus('enviar', { telefone, pdfBase64: base64, nome, legenda })
 
+// ---- WhatsApp da CAPT ("nosso"), via Elus: uma sessão compartilhada ----
+// Conectar/desconectar: só Master (página WhatsApp). Enviar: todos os usuários.
+const sis = { sistema: true }
+export const waCaptStatus = () => elus('status', sis)
+export const waCaptConectar = () => elus('conectar', sis)
+export const waCaptManter = () => elus('manter', sis)
+export const waCaptDesconectar = () => elus('encerrar', sis)
+export const waCaptEnviarDocumento = (telefone, base64, nome, legenda) =>
+  elus('enviar', { ...sis, telefone, pdfBase64: base64, nome, legenda })
+
 // Carrega (uma vez) o script do componente de QR do Elus
 let scriptElus = null
 export const carregarScriptElus = (urlBase) => {

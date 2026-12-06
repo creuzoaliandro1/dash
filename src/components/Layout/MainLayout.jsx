@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import Sidebar from './Sidebar'
 import Header from './Header'
 import MeuWhatsAppModal from './MeuWhatsAppModal'
-import { waMeuManter, waMeuDesconectar } from '../../services/whatsappApi'
+import { waMeuManter, waCaptManter } from '../../services/whatsappApi'
 import { signOut } from '../../lib/supabase'
 import { getAllContas, getContaInfo } from '../../services/boletoService'
 
@@ -33,15 +33,16 @@ export default function MainLayout({ children, currentPage, setCurrentPage }) {
   // WhatsApp próprio (Elus): sinal de vida enquanto o usuário está logado,
   // para a conexão não cair (sem sinal, o Elus encerra em ~15 min).
   useEffect(() => {
-    const manter = () => waMeuManter().catch(() => {})
+    // também mantém viva a sessão do WhatsApp da CAPT (compartilhada)
+    const manter = () => { waMeuManter().catch(() => {}); waCaptManter().catch(() => {}) }
     manter()
     const t = setInterval(manter, 4 * 60 * 1000)
     return () => clearInterval(t)
   }, [])
 
   const handleLogout = async () => {
-    // Sair desvincula o WhatsApp próprio do usuário (recomendação do Elus)
-    await waMeuDesconectar().catch(() => {})
+    // O WhatsApp do usuário continua conectado após o Sair (conecta uma vez só);
+    // para desvincular, use avatar → Conectar WhatsApp → Desconectar.
     localStorage.removeItem('activeContaId')
     await signOut()
     window.location.reload()

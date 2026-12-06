@@ -1,10 +1,18 @@
 import { useState, useEffect, useRef } from 'react'
-import { waMeuStatus, waMeuConectar, waMeuDesconectar, carregarScriptElus } from '../../services/whatsappApi'
+import {
+  waMeuStatus, waMeuConectar, waMeuDesconectar,
+  waCaptStatus, waCaptConectar, waCaptDesconectar,
+  carregarScriptElus,
+} from '../../services/whatsappApi'
 
 // Conecta o WhatsApp PRÓPRIO do usuário logado pelo Elus: o QR do Elus aparece
 // embutido aqui. A conexão vale enquanto o usuário estiver logado no site
 // (o MainLayout manda o sinal de vida); no "Sair" a sessão é encerrada.
-export default function MeuWhatsAppModal({ onClose }) {
+// sistema=true → WhatsApp da CAPT ("nosso"), compartilhado por todos (só Master conecta).
+export default function MeuWhatsAppModal({ onClose, sistema = false }) {
+  const api = sistema
+    ? { status: waCaptStatus, conectar: waCaptConectar, desconectar: waCaptDesconectar }
+    : { status: waMeuStatus, conectar: waMeuConectar, desconectar: waMeuDesconectar }
   const [status, setStatus] = useState('carregando') // carregando | aguardando_qr | conectando | conectado | encerrada | erro
   const [numero, setNumero] = useState(null)
   const [erro, setErro] = useState('')
@@ -20,7 +28,7 @@ export default function MeuWhatsAppModal({ onClose }) {
   const montarQr = async () => {
     setErro(''); setLoading(true)
     try {
-      const s = await waMeuConectar()
+      const s = await api.conectar()
       setNumero(s.numero || null)
       if (s.status === 'conectado') { setStatus('conectado'); return }
       setStatus(s.status || 'aguardando_qr')
@@ -54,7 +62,7 @@ export default function MeuWhatsAppModal({ onClose }) {
     let vivo = true
     ;(async () => {
       try {
-        const s = await waMeuStatus()
+        const s = await api.status()
         if (!vivo) return
         if (s.status === 'conectado') { setStatus('conectado'); setNumero(s.numero || null) }
         else montarQr()
@@ -67,9 +75,9 @@ export default function MeuWhatsAppModal({ onClose }) {
   }, [])
 
   const desconectar = async () => {
-    if (!confirm('Desconectar o seu WhatsApp do sistema?')) return
+    if (!confirm(sistema ? 'Desconectar o WhatsApp da CAPT? Ninguém conseguirá usar o botão Enviar até conectar de novo.' : 'Desconectar o seu WhatsApp do sistema?')) return
     setErro(''); setLoading(true)
-    try { await waMeuDesconectar(); setStatus('encerrada'); setNumero(null) }
+    try { await api.desconectar(); setStatus('encerrada'); setNumero(null) }
     catch (e) { setErro(e.message) }
     finally { setLoading(false) }
   }
@@ -89,7 +97,7 @@ export default function MeuWhatsAppModal({ onClose }) {
               conectado ? 'bg-green-500' : status === 'erro' ? 'bg-yellow-500' : status === 'encerrada' ? 'bg-red-500' : 'bg-blue-500'
             }`} />
             <div>
-              <h2 className="text-white text-sm font-semibold">Meu WhatsApp</h2>
+              <h2 className="text-white text-sm font-semibold">{sistema ? 'WhatsApp da CAPT' : 'Meu WhatsApp'}</h2>
               <p className="text-xs text-[#666666]">{rotulo}</p>
             </div>
           </div>
@@ -124,8 +132,13 @@ export default function MeuWhatsAppModal({ onClose }) {
           {conectado && (
             <>
               <div className="text-sm text-green-400 bg-green-900/20 border border-green-800 rounded p-3">
-                Seu WhatsApp está conectado enquanto você estiver logado no sistema. Ao enviar um boleto pelo
-                botão <b>WhatsApp</b>, ele sai deste número. Ao clicar em <b>Sair</b>, ele é desconectado.
+                {sistema ? (
+                  <>O WhatsApp da CAPT está conectado. O botão <b>Enviar</b> de todos os usuários sai por este
+                  número.</>
+                ) : (
+                  <>Seu WhatsApp está conectado e fica vinculado ao seu usuário, mesmo depois de Sair. Ao enviar
+                  um boleto pelo botão <b>WhatsApp</b>, ele sai deste número.</>
+                )}
               </div>
               <button
                 onClick={desconectar}
