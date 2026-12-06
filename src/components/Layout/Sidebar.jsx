@@ -20,14 +20,6 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
     return () => window.removeEventListener('contaSwitched', sync)
   }, [user.id])
 
-  const handleContaChange = (e) => {
-    const contaId = e.target.value
-    setActiveContaId(contaId)
-    localStorage.setItem('activeContaId', contaId)
-    // NÃO dispara contaSwitched aqui — MainLayout faz isso após atualizar localStorage.user
-    if (onContaSwitch) onContaSwitch(contaId)
-  }
-
   const activeConta = allContas.find(c => String(c.id) === String(activeContaId))
   const activeNome = activeConta?.nome_correntista || user.nome || user.name || ''
   const initials = activeNome
@@ -158,28 +150,8 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
         </div>
       </div>
 
-      {/* Perfil Ativo */}
-      <div className="px-4 py-3 mt-4">
-        <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider mb-2">Perfil Ativo</p>
-        {allContas.length > 0 ? (
-          <select
-            value={activeContaId}
-            onChange={handleContaChange}
-            className="w-full px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-[#7b7b7b] outline-none transition cursor-pointer"
-          >
-            {allContas.map(conta => (
-              <option key={conta.id} value={String(conta.id)}>
-                {conta.nome_correntista}
-              </option>
-            ))}
-          </select>
-        ) : (
-          <p className="text-xs text-[#d1d1d1] truncate">{activeNome || 'Carregando...'}</p>
-        )}
-      </div>
-
       {/* Navigation */}
-      <nav className="px-3 py-2 flex flex-col gap-1">
+      <nav className="px-3 py-2 mt-4 flex flex-col gap-1">
         {navItems.map((item) => (
           <button
             key={item.id}

@@ -757,16 +757,6 @@ export default function BoletosPage() {
     setDataGeradoFim('')
   }
 
-  const handleChangePerfil = (contaId) => {
-    console.log('[BoletosPage] Mudando para conta:', contaId)
-    localStorage.setItem('activeContaId', contaId)
-    // Disparar evento para recarregar dados
-    window.dispatchEvent(new Event('contaSwitched'))
-    // Recarregar dados
-    loadBoletos()
-    loadContaData()
-  }
-
   // Enviar (E-mail/WhatsApp) — abre o modal para UM boleto selecionado.
   const handleEnviarSelecionado = () => {
     if (selectedRows.size !== 1) {
@@ -2150,32 +2140,6 @@ export default function BoletosPage() {
           <p className="text-sm text-[#b3b3b3] mt-1">Emissão, consulta e gestão de títulos</p>
         </div>
 
-        {/* Seletor de Perfil Ativo (apenas para Master) */}
-        {(() => {
-          const shouldShow = userType === 'M' && allContas.length > 0
-          console.log('[BoletosPage] render - Perfil Ativo visibility check:', {
-            userType,
-            allContasLength: allContas.length,
-            shouldShow,
-            allContasSample: allContas.slice(0, 2)
-          })
-          return shouldShow && (
-            <div className="flex flex-col gap-1 ml-6">
-              <label className="text-xs text-[#b3b3b3] uppercase font-semibold">Perfil Ativo</label>
-              <select
-                value={getActiveContaId()}
-                onChange={(e) => handleChangePerfil(e.target.value)}
-                className="px-3 py-2 bg-[#353535] border border-[#696969] rounded text-white text-sm focus:border-white focus:bg-[#3c3c3c] outline-none transition w-72"
-              >
-                {allContas.map((conta) => (
-                  <option key={conta.id} value={conta.id}>
-                    {conta.nome_correntista} ({conta.cedente || conta.conta})
-                  </option>
-                ))}
-              </select>
-            </div>
-          )
-        })()}
       </div>
 
       {/* Upload Area + Action Buttons na mesma linha */}

@@ -46,15 +46,17 @@ export default function Header({ showUserMenu, setShowUserMenu, onLogout, allCon
     return () => window.removeEventListener('contaSwitched', handleStorageChange)
   }, [user.id])
 
+  // Troca do Perfil Ativo (Master). O evento contaSwitched é disparado pelo
+  // MainLayout depois de atualizar localStorage.user.
   const handleSwitch = (contaId) => {
     localStorage.setItem('activeContaId', contaId)
     setActiveContaId(contaId)
     setDropdownOpen(false)
     if (onContaSwitch) onContaSwitch(contaId)
-    window.dispatchEvent(new Event('contaSwitched'))
   }
 
-  const activeNome = allContas?.find(c => c.id === activeContaId)?.nome_correntista
+  const activeNome = allContas?.find(c => String(c.id) === String(activeContaId))?.nome_correntista
+    || user.nome
     || user.name
     || user.cic
     || '—'
@@ -81,6 +83,23 @@ export default function Header({ showUserMenu, setShowUserMenu, onLogout, allCon
               </span>
             )}
           </button>
+        )}
+        {/* Perfil Ativo: Master escolhe a conta; usuário vê a própria */}
+        {isTipoM && allContas?.length > 0 ? (
+          <select
+            value={String(activeContaId)}
+            onChange={(e) => handleSwitch(e.target.value)}
+            title="Perfil Ativo"
+            className="max-w-[280px] px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-[#7b7b7b] outline-none transition cursor-pointer"
+          >
+            {allContas.map(conta => (
+              <option key={conta.id} value={String(conta.id)}>
+                {conta.nome_correntista}{conta.cedente || conta.conta ? ` (${conta.cedente || conta.conta})` : ''}
+              </option>
+            ))}
+          </select>
+        ) : (
+          <span className="max-w-[280px] truncate text-xs text-[#d1d1d1]" title="Perfil Ativo">{activeNome}</span>
         )}
         <button
           onClick={() => setShowUserMenu(!showUserMenu)}
