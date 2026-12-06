@@ -69,9 +69,15 @@ Deno.serve(async (req) => {
   if (!userId) return json({ error: "Sessão expirada. Faça login novamente." }, 401)
 
   const db = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!)
-  const salvar = (sessao_id: string, status: string | null, numero: string | null) =>
-    db.from("elus_wa_sessoes").upsert({ user_id: userId, sessao_id, status, numero, updated_at: new Date().toISOString() })
-  const apagar = () => db.from("elus_wa_sessoes").delete().eq("user_id", userId)
+  const salvar = async (sessao_id: string, status: string | null, numero: string | null) => {
+    const { error } = await db.from("elus_wa_sessoes").upsert({ user_id: userId, sessao_id, status, numero, updated_at: new Date().toISOString() })
+    if (error) console.error("[elus-whatsapp] falha ao salvar sessão:", error.message)
+  }
+  const quem = userId.slice(0, 8)
+  const apagar = async (motivo: string) => {
+    console.log(`[elus-whatsapp] ${quem} sessão removida: ${motivo}`)
+    await db.from("elus_wa_sessoes").delete().eq("user_id", userId)
+  }
   const minhaSessao = async () => {
     const { data } = await db.from("elus_wa_sessoes").select("sessao_id").eq("user_id", userId).maybeSingle()
     return data?.sessao_id as string | undefined
@@ -84,6 +90,7 @@ Deno.serve(async (req) => {
   try {
     if (acao === "conectar") {
       const s = await elus("POST", "/api/wa-temp/sessoes", { referencia: userId, modo: "login" })
+      console.log(`[elus-whatsapp] ${quem} conectar → ${s.status}${s.reutilizada ? " (reaproveitada)" : ""}`)
       await salvar(s.id, s.status, s.numero ?? null)
       return json({ status: s.status, numero: s.numero ?? null, paginaQr: s.paginaQr, urlBase: ELUS_URL })
     }
@@ -97,18 +104,19 @@ Deno.serve(async (req) => {
     if (acao === "status") {
       try {
         const s = await elus("GET", `/api/wa-temp/sessoes/${id}`)
-        if (s.status === "encerrada") await apagar()
+        console.log(`[elus-whatsapp] ${quem} status → ${s.status}${s.motivoFim ? ` (${s.motivoFim})` : ""}`)
+        if (s.status === "encerrada") await apagar("encerrada: " + (s.motivoFim || "?"))
         else await salvar(id, s.status, s.numero ?? null)
         return json({ status: s.status, numero: s.numero ?? null, motivoFim: s.motivoFim ?? null })
       } catch (e) {
-        if (e instanceof ElusErro && e.status === 404) { await apagar(); return json({ status: "sem_sessao" }) }
+        if (e instanceof ElusErro && e.status === 404) { await apagar("status 404"); return json({ status: "sem_sessao" }) }
         throw e
       }
     }
 
     if (acao === "manter") {
       try { await elus("POST", `/api/wa-temp/sessoes/${id}/manter`) }
-      catch (e) { if (e instanceof ElusErro && e.status === 404) { await apagar(); return json({ status: "sem_sessao" }) } throw e }
+      catch (e) { if (e instanceof ElusErro && e.status === 404) { await apagar("manter 404"); return json({ status: "sem_sessao" }) } throw e }
       return json({ ok: true })
     }
 
@@ -129,18 +137,19 @@ Deno.serve(async (req) => {
         if (e instanceof ElusErro && e.status === 404) {
           const s = await elus("GET", `/api/wa-temp/sessoes/${id}`).catch(() => null)
           if (!s || s.status === "encerrada") {
-            await apagar()
+            await apagar("enviar: sessão encerrada")
             return json({ error: "Seu WhatsApp foi desconectado. Clique no seu avatar → Conectar WhatsApp." }, 409)
           }
         }
         throw e
       }
+      console.log(`[elus-whatsapp] ${quem} PDF enviado`)
       return json({ ok: true })
     }
 
     if (acao === "encerrar") {
       await elus("DELETE", `/api/wa-temp/sessoes/${id}`).catch(() => {})
-      await apagar()
+      await apagar("encerrar (Sair/Desconectar)")
       return json({ ok: true })
     }
 
