@@ -304,6 +304,8 @@ export const renderCessaoDireitos = (doc, boleto, conta, startY = 159, pageBotto
 // existente (sem Cessão de Direitos).
 // ============================================================
 export const renderDuplicataOnDoc = async (pdf, boleto, conta, startY = 10) => {
+  // Rótulos (nomes de campo, títulos, assinaturas) em negrito; valores em fonte normal.
+  const rotulo = (...a) => { pdf.setFont(undefined, 'bold'); pdf.text(...a); pdf.setFont(undefined, 'normal') }
   // Dimensões da Duplicata
   const duplicataWidth = 190 // 19cm em mm
   const duplicataHeight = 120 // 12cm em mm
@@ -406,18 +408,18 @@ export const renderDuplicataOnDoc = async (pdf, boleto, conta, startY = 10) => {
   const cnpjMaxWidth = (card1X + card1Width) - colBN_X - 1
 
   pdf.setFont(undefined, 'normal')
-  pdf.text('RAZÃO SOCIAL:', colS_X, gridRowY(2), { baseline: 'middle' })
+  rotulo('RAZÃO SOCIAL:', colS_X, gridRowY(2), { baseline: 'middle' })
   pdf.text((conta?.nome_correntista || 'EMPRESA').toUpperCase(), colS_X, gridRowY(4), { baseline: 'middle', maxWidth: razaoMaxWidth })
-  pdf.text('ENDEREÇO:', colS_X, gridRowY(6), { baseline: 'middle' })
+  rotulo('ENDEREÇO:', colS_X, gridRowY(6), { baseline: 'middle' })
   pdf.text((conta?.endereco || 'RUA').toUpperCase(), colS_X, gridRowY(8), { baseline: 'middle', maxWidth: razaoMaxWidth })
-  pdf.text('CNPJ:', colBN_X, gridRowY(2), { baseline: 'middle' })
+  rotulo('CNPJ:', colBN_X, gridRowY(2), { baseline: 'middle' })
   pdf.text((conta?.cic || '00.000.000/0000-00').toUpperCase(), colBN_X, gridRowY(4), { baseline: 'middle', maxWidth: cnpjMaxWidth })
   pdf.setFont(undefined, 'normal')
-  pdf.text('MUNICÍPIO:', colS_X, gridRowY(10), { baseline: 'middle' })
+  rotulo('MUNICÍPIO:', colS_X, gridRowY(10), { baseline: 'middle' })
   pdf.text(((conta?.cidade || '') + ' - ' + (conta?.uf || '')).toUpperCase(), colS_X, gridRowY(12), { baseline: 'middle', maxWidth: colAL_X - colS_X - 2 })
-  pdf.text('CEP:', colAL_X, gridRowY(10), { baseline: 'middle' })
+  rotulo('CEP:', colAL_X, gridRowY(10), { baseline: 'middle' })
   pdf.text((conta?.cep || '00000-000').toUpperCase(), colAL_X, gridRowY(12), { baseline: 'middle', maxWidth: colAW_X - colAL_X - 2 })
-  pdf.text('TELEFONE:', colAW_X, gridRowY(10), { baseline: 'middle' })
+  rotulo('TELEFONE:', colAW_X, gridRowY(10), { baseline: 'middle' })
   pdf.text((conta?.telefone || '').toUpperCase(), colAW_X, gridRowY(12), { baseline: 'middle', maxWidth: (card1X + card1Width) - colAW_X - 1 })
 
   const card3Positions = [6,12].map(cell => getCellPosition(cell, cols))
@@ -431,7 +433,7 @@ export const renderDuplicataOnDoc = async (pdf, boleto, conta, startY = 10) => {
   const card3Height = (card3MaxRow - card3MinRow + 1) * rowHeight - spacing * 2
   pdf.setFontSize(8)
   pdf.setFont(undefined, 'normal')
-  pdf.text('DUPLICATA', card3X + card3Width / 2, card3Y + card3Height / 2, { align: 'center', baseline: 'middle' })
+  rotulo('DUPLICATA', card3X + card3Width / 2, card3Y + card3Height / 2, { align: 'center', baseline: 'middle' })
 
   const card5Positions = [20,21,22,23,26,27,28,29].map(cell => getCellPosition(cell, cols))
   const card5MinCol = Math.min(...card5Positions.map(p => p.col))
@@ -456,15 +458,15 @@ export const renderDuplicataOnDoc = async (pdf, boleto, conta, startY = 10) => {
   pdf.setFontSize(8)
   pdf.setFont(undefined, 'normal')
   const col1CenterX = card5X + (card5Col1X - card5X) / 2
-  pdf.text('NF-FATURA', col1CenterX, card5LabelY, { align: 'center', baseline: 'middle' })
+  rotulo('NF-FATURA', col1CenterX, card5LabelY, { align: 'center', baseline: 'middle' })
   const col2CenterX = card5Col1X + (card5Col2X - card5Col1X) / 2
-  pdf.text('DUPLICATA', col2CenterX, card5LabelY, { align: 'center', baseline: 'middle' })
-  pdf.text('VALOR R$', col2CenterX, card5LabelY + 3, { align: 'center', baseline: 'middle' })
+  rotulo('DUPLICATA', col2CenterX, card5LabelY, { align: 'center', baseline: 'middle' })
+  rotulo('VALOR R$', col2CenterX, card5LabelY + 3, { align: 'center', baseline: 'middle' })
   const col3CenterX = card5Col2X + (card5Col3X - card5Col2X) / 2
-  pdf.text('DUPLICATA', col3CenterX, card5LabelY, { align: 'center', baseline: 'middle' })
-  pdf.text('Nº', col3CenterX, card5LabelY + 3, { align: 'center', baseline: 'middle' })
+  rotulo('DUPLICATA', col3CenterX, card5LabelY, { align: 'center', baseline: 'middle' })
+  rotulo('Nº', col3CenterX, card5LabelY + 3, { align: 'center', baseline: 'middle' })
   const col4CenterX = card5Col3X + (card5X + card5Width - card5Col3X) / 2
-  pdf.text('VENCIMENTO', col4CenterX, card5LabelY, { align: 'center', baseline: 'middle' })
+  rotulo('VENCIMENTO', col4CenterX, card5LabelY, { align: 'center', baseline: 'middle' })
   pdf.setFontSize(8)
   pdf.setFont(undefined, 'normal')
   pdf.text(formatMoeda(boleto?.valor || 0), colAL_X, gridRowY(21), { baseline: 'middle' })
@@ -477,7 +479,15 @@ export const renderDuplicataOnDoc = async (pdf, boleto, conta, startY = 10) => {
   const card4Height = rowHeight - spacing * 2
   pdf.setFontSize(8)
   pdf.setFont(undefined, 'normal')
-  pdf.text('DATA EMISSÃO: ' + formatDate(boleto?.data_emissao), card4X + card4Width / 2, card4Y + card4Height / 2, { align: 'center', baseline: 'middle' })
+  {
+    // Rótulo em negrito + data normal, o conjunto centralizado no card.
+    const rot = 'DATA EMISSÃO: ', data = formatDate(boleto?.data_emissao)
+    pdf.setFont(undefined, 'bold'); const wRot = pdf.getTextWidth(rot)
+    pdf.setFont(undefined, 'normal'); const wData = pdf.getTextWidth(data)
+    const x0 = card4X + (card4Width - wRot - wData) / 2, yMeio = card4Y + card4Height / 2
+    rotulo(rot, x0, yMeio, { baseline: 'middle' })
+    pdf.text(data, x0 + wRot, yMeio, { baseline: 'middle' })
+  }
 
   const card6Positions = [24,30,36].map(cell => getCellPosition(cell, cols))
   const card6MinCol = Math.min(...card6Positions.map(p => p.col))
@@ -490,12 +500,12 @@ export const renderDuplicataOnDoc = async (pdf, boleto, conta, startY = 10) => {
   const card6Height = (card6MaxRow - card6MinRow + 1) * rowHeight - spacing * 2
   pdf.setFontSize(8)
   pdf.setFont(undefined, 'normal')
-  pdf.text('USO DA INSTITUIÇÃO', card6X + card6Width / 2, card6Y + card6Height / 6, { align: 'center', baseline: 'middle' })
+  rotulo('USO DA INSTITUIÇÃO', card6X + card6Width / 2, card6Y + card6Height / 6, { align: 'center', baseline: 'middle' })
 
   pdf.setFontSize(8)
   pdf.setFont(undefined, 'normal')
-  pdf.text('DESCONTO DE             %                    SOBRE R$                     ATÉ', colS_X, gridRowY(25), { baseline: 'middle' })
-  pdf.text('CONDIÇÕES ESPECIAIS', colS_X, gridRowY(27), { baseline: 'middle' })
+  rotulo('DESCONTO DE             %                    SOBRE R$                     ATÉ', colS_X, gridRowY(25), { baseline: 'middle' })
+  rotulo('CONDIÇÕES ESPECIAIS', colS_X, gridRowY(27), { baseline: 'middle' })
 
   const card8Positions = [19,25,31,37,43,49,55,61,67,73,79].map(cell => getCellPosition(cell, cols))
   const card8MinCol = Math.min(...card8Positions.map(p => p.col))
@@ -514,7 +524,7 @@ export const renderDuplicataOnDoc = async (pdf, boleto, conta, startY = 10) => {
   pdf.line(card8LineX, card8SignatureLineStartY, card8LineX, card8SignatureLineEndY)
   pdf.setFontSize(8)
   pdf.setFont(undefined, 'normal')
-  pdf.text('ASSINATURA DO EMITENTE', 56, startY + 92, { align: 'center', baseline: 'middle', angle: 90 })
+  rotulo('ASSINATURA DO EMITENTE', 56, startY + 92, { align: 'center', baseline: 'middle', angle: 90 })
   pdf.setTextColor(255, 255, 255)
   pdf.text('<<cedente>>', card8LineX - 6, card8Y + card8Height / 2, { align: 'center' })
   pdf.setTextColor(0, 0, 0)
@@ -530,20 +540,20 @@ export const renderDuplicataOnDoc = async (pdf, boleto, conta, startY = 10) => {
   const card9Height = (card9MaxRow - card9MinRow + 1) * rowHeight - spacing * 2
   pdf.setFont(undefined, 'normal')
   pdf.setFontSize(8)
-  pdf.text('DADOS DO SACADO:', colS_X, gridRowY(30), { baseline: 'middle' })
-  pdf.text('RAZÃO SOCIAL:', colS_X, gridRowY(33), { baseline: 'middle' })
+  rotulo('DADOS DO SACADO:', colS_X, gridRowY(30), { baseline: 'middle' })
+  rotulo('RAZÃO SOCIAL:', colS_X, gridRowY(33), { baseline: 'middle' })
   pdf.text((boleto.sacado_nome || '').toUpperCase().substring(0, 50), colS_X, gridRowY(35), { baseline: 'middle' })
-  pdf.text('CNPJ/CPF:', colBH_X, gridRowY(33), { baseline: 'middle' })
+  rotulo('CNPJ/CPF:', colBH_X, gridRowY(33), { baseline: 'middle' })
   pdf.text((boleto.sacado_cic || '').toUpperCase(), colBH_X, gridRowY(35), { baseline: 'middle', maxWidth: (startX + duplicataWidth) - colBH_X - 2 })
-  pdf.text('ENDEREÇO:', colS_X, gridRowY(37), { baseline: 'middle' })
+  rotulo('ENDEREÇO:', colS_X, gridRowY(37), { baseline: 'middle' })
   pdf.text((boleto.sacado_endereco || '').toUpperCase(), colS_X, gridRowY(39), { baseline: 'middle', maxWidth: colCA_X - colS_X })
-  pdf.text('MUNICÍPIO/UF:', colS_X, gridRowY(41), { baseline: 'middle' })
+  rotulo('MUNICÍPIO/UF:', colS_X, gridRowY(41), { baseline: 'middle' })
   pdf.text(((boleto.sacado_cidade || '') + ' - ' + (boleto.sacado_uf || '')).toUpperCase(), colS_X, gridRowY(43), { baseline: 'middle', maxWidth: colCA_X - colS_X })
-  pdf.text('CEP:', colS_X, gridRowY(45), { baseline: 'middle' })
+  rotulo('CEP:', colS_X, gridRowY(45), { baseline: 'middle' })
   pdf.text((boleto.sacado_cep || '').toUpperCase(), colS_X, gridRowY(47), { baseline: 'middle', maxWidth: colBH_X - colS_X - 2 })
-  pdf.text('CEL:', colBH_X, gridRowY(45), { baseline: 'middle' })
+  rotulo('CEL:', colBH_X, gridRowY(45), { baseline: 'middle' })
   pdf.text((boleto.sacado_celular || '').toUpperCase(), colBH_X, gridRowY(47), { baseline: 'middle', maxWidth: colCA_X - colBH_X - 2 })
-  pdf.text('TELEFONE:', colCA_X, gridRowY(45), { baseline: 'middle' })
+  rotulo('TELEFONE:', colCA_X, gridRowY(45), { baseline: 'middle' })
   pdf.text((boleto.sacado_telefone || '').toUpperCase(), colCA_X, gridRowY(47), { baseline: 'middle', maxWidth: (startX + duplicataWidth) - colCA_X - 1 })
 
   const card10Positions = [68,69,70,71,72].map(cell => getCellPosition(cell, cols))
@@ -561,7 +571,7 @@ export const renderDuplicataOnDoc = async (pdf, boleto, conta, startY = 10) => {
   pdf.line(card10DivX, card10Y, card10DivX, card10Y + card10Height)
   pdf.setFontSize(8)
   pdf.setFont(undefined, 'normal')
-  pdf.text('VALOR EXTENSO', colS_X, gridRowY(53), { baseline: 'middle' })
+  rotulo('VALOR EXTENSO', colS_X, gridRowY(53), { baseline: 'middle' })
   const valorExtenso = converterNumeroParaExtenso(boleto?.valor || 0)
   pdf.text((valorExtenso || '').toUpperCase(), colAH_X, gridRowY(53), { baseline: 'middle', maxWidth: (startX + duplicataWidth) - colAH_X - 2 })
   pdf.setFontSize(8)
@@ -570,9 +580,9 @@ export const renderDuplicataOnDoc = async (pdf, boleto, conta, startY = 10) => {
 
   pdf.setFontSize(8)
   pdf.setFont(undefined, 'normal')
-  pdf.text('DATA DO ACEITE EM ____/____/_____', colS_X, gridRowY(64), { baseline: 'middle' })
+  rotulo('DATA DO ACEITE EM ____/____/_____', colS_X, gridRowY(64), { baseline: 'middle' })
   pdf.text('______________________________________________', colBE_X, gridRowY(62), { baseline: 'middle' })
-  pdf.text('ASSINATURA DO SACADO', colBN_X, gridRowY(64), { baseline: 'middle' })
+  rotulo('ASSINATURA DO SACADO', colBN_X, gridRowY(64), { baseline: 'middle' })
   pdf.setTextColor(255, 255, 255)
   pdf.text('<<sacado>>', colBN_X, gridRowY(61), { baseline: 'middle' })
   pdf.setTextColor(0, 0, 0)
