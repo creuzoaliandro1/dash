@@ -62,8 +62,8 @@ const CnabProgressBar = ({ label, status }) => {
         />
       </div>
       <div className="flex justify-between items-center gap-3">
-        <span className="text-[#a3a3a3] text-xs">{label}</span>
-        <span className="text-[#666666] text-xs font-mono">{Math.round(shown)}%</span>
+        <span className="text-[#d1d1d1] text-xs">{label}</span>
+        <span className="text-[#b3b3b3] text-xs font-mono">{Math.round(shown)}%</span>
       </div>
     </div>
   )
@@ -2079,7 +2079,7 @@ export default function BoletosPage() {
       <div className="flex items-center justify-between mb-2">
         <div>
           <h1 className="text-2xl font-bold text-white">Boletos</h1>
-          <p className="text-sm text-[#666666] mt-1">Emissão, consulta e gestão de títulos</p>
+          <p className="text-sm text-[#b3b3b3] mt-1">Emissão, consulta e gestão de títulos</p>
         </div>
 
         {/* Seletor de Perfil Ativo (apenas para Master) */}
@@ -2093,7 +2093,7 @@ export default function BoletosPage() {
           })
           return shouldShow && (
             <div className="flex flex-col gap-1 ml-6">
-              <label className="text-xs text-[#666666] uppercase font-semibold">Perfil Ativo</label>
+              <label className="text-xs text-[#b3b3b3] uppercase font-semibold">Perfil Ativo</label>
               <select
                 value={getActiveContaId()}
                 onChange={(e) => handleChangePerfil(e.target.value)}
@@ -2120,9 +2120,9 @@ export default function BoletosPage() {
               placeholder="Buscar por documento, cliente, nosso número..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+              className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
             />
-            <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#b3b3b3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
@@ -2158,7 +2158,7 @@ export default function BoletosPage() {
                 style={{ height: '36px', width: '110px' }}
                 className={`flex items-center justify-center text-sm font-medium rounded transition ${
                   selectedRows.size === 0 || generatingZip
-                    ? 'bg-[#1a1a1a] text-[#666666] border border-[#2a2a2a] cursor-not-allowed'
+                    ? 'bg-[#1a1a1a] text-[#b3b3b3] border border-[#2a2a2a] cursor-not-allowed'
                     : 'bg-[#1a1a1a] text-white border border-[#2a2a2a] hover:bg-[#222222]'
                 }`}
               >
@@ -2209,7 +2209,7 @@ export default function BoletosPage() {
                     className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#2a2a2a] transition border-b border-[#2a2a2a] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between"
                   >
                     <span>{assinandoZapsign ? '⏳ Enviando...' : '✍️ Assinar (ZapSign)'}</span>
-                    <span className="text-[#666666]">{showAssinarSub ? '▾' : '▸'}</span>
+                    <span className="text-[#b3b3b3]">{showAssinarSub ? '▾' : '▸'}</span>
                   </button>
                   {showAssinarSub && (
                     <div className="bg-[#141414] border-b border-[#2a2a2a]">
@@ -2248,7 +2248,7 @@ export default function BoletosPage() {
                         className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#2a2a2a] transition border-b border-[#2a2a2a] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between"
                       >
                         <span>{generatingCNAB400 ? '⏳ Gerando...' : '📄 CNAB400'}</span>
-                        <span className="text-[#666666]">{showCnab400Sub ? '▾' : '▸'}</span>
+                        <span className="text-[#b3b3b3]">{showCnab400Sub ? '▾' : '▸'}</span>
                       </button>
                       {showCnab400Sub && (
                         <div className="bg-[#141414] border-b border-[#2a2a2a]">
@@ -2293,7 +2293,7 @@ export default function BoletosPage() {
                     className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#2a2a2a] transition border-b border-[#2a2a2a] flex items-center justify-between"
                   >
                     <span>📊 Gerar Relatório</span>
-                    <span className="text-[#666666]">{showRelatorioSub ? '▾' : '▸'}</span>
+                    <span className="text-[#b3b3b3]">{showRelatorioSub ? '▾' : '▸'}</span>
                   </button>
                   {showRelatorioSub && (
                     <div className="bg-[#141414] border-b border-[#2a2a2a]">
@@ -2335,7 +2335,7 @@ export default function BoletosPage() {
                 <div className="absolute right-0 top-full mt-1 bg-[#1a1a1a] border border-[#2a2a2a] rounded shadow-lg z-50 p-4 min-w-72 max-h-[80vh] overflow-y-auto">
                   {/* Vencimento */}
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">Vencimento</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Vencimento</label>
                     <div className="flex gap-2">
                       <input
                         type="date"
@@ -2356,7 +2356,7 @@ export default function BoletosPage() {
 
                   {/* Registro */}
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">Registro</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Registro</label>
                     <div className="flex gap-2">
                       <input
                         type="date"
@@ -2377,7 +2377,7 @@ export default function BoletosPage() {
 
                   {/* Antecipado */}
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">Antecipado</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Antecipado</label>
                     <div className="flex gap-2">
                       <input
                         type="date"
@@ -2398,7 +2398,7 @@ export default function BoletosPage() {
 
                   {/* Dt. Ocorrência */}
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">Dt. Ocorrência</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Dt. Ocorrência</label>
                     <div className="flex gap-2">
                       <input type="date" value={dataOcorrenciaInicio} onChange={(e) => setDataOcorrenciaInicio(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" title="Início" />
                       <input type="date" value={dataOcorrenciaFim} onChange={(e) => setDataOcorrenciaFim(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" title="Final" />
@@ -2407,7 +2407,7 @@ export default function BoletosPage() {
 
                   {/* Nº de Lançamento */}
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">Nº de Lançamento</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Nº de Lançamento</label>
                     <div className="flex gap-2">
                       <input type="number" value={numLancInicio} onChange={(e) => setNumLancInicio(e.target.value)} placeholder="De" className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" />
                       <input type="number" value={numLancFim} onChange={(e) => setNumLancFim(e.target.value)} placeholder="Até" className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" />
@@ -2416,7 +2416,7 @@ export default function BoletosPage() {
 
                   {/* VR Título */}
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">VR Título (R$)</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">VR Título (R$)</label>
                     <div className="flex gap-2">
                       <input type="number" step="0.01" value={vrTituloInicio} onChange={(e) => setVrTituloInicio(e.target.value)} placeholder="Mín" className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" />
                       <input type="number" step="0.01" value={vrTituloFim} onChange={(e) => setVrTituloFim(e.target.value)} placeholder="Máx" className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" />
@@ -2426,7 +2426,7 @@ export default function BoletosPage() {
                   {/* Cedente — só para o perfil master */}
                   {userType === 'M' && (
                     <div className="mb-3">
-                      <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">Cedente</label>
+                      <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Cedente</label>
                       <select value={cedenteFiltro} onChange={(e) => setCedenteFiltro(e.target.value)} className="w-full px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition">
                         <option value="">Todos</option>
                         {cedenteOptions.map(ced => {
@@ -2439,7 +2439,7 @@ export default function BoletosPage() {
 
                   {/* Ocorrência */}
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">Ocorrência</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Ocorrência</label>
                     <select value={ocorrenciaFiltro} onChange={(e) => setOcorrenciaFiltro(e.target.value)} className="w-full px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition">
                       <option value="">Todas</option>
                       {ocorrenciaOptions.map(cod => (
@@ -2521,7 +2521,7 @@ export default function BoletosPage() {
                       />
                       <span className="text-xs text-white">Devolvidos</span>
                     </label>
-                    <p className="text-[10px] text-[#666666] mt-1">Títulos devolvidos ao cedente de origem (Status da negociação = "Devolvida para o cedente anterior").</p>
+                    <p className="text-[10px] text-[#b3b3b3] mt-1">Títulos devolvidos ao cedente de origem (Status da negociação = "Devolvida para o cedente anterior").</p>
                   </div>
 
                   {/* Limpar filtros */}
@@ -2538,7 +2538,7 @@ export default function BoletosPage() {
                       setStatusFlags({ antecipa: true, registro: true, assina: true, cedente: true })
                       setShowDevolvidos(false)
                     }}
-                    className="mt-3 w-full px-3 py-1.5 text-xs text-[#666666] border border-[#2a2a2a] rounded hover:text-white hover:border-[#444444] transition"
+                    className="mt-3 w-full px-3 py-1.5 text-xs text-[#b3b3b3] border border-[#2a2a2a] rounded hover:text-white hover:border-[#444444] transition"
                   >
                     Limpar filtros
                   </button>
@@ -2626,7 +2626,7 @@ export default function BoletosPage() {
 
             {efactorImportStep === 'choice' ? (
               <>
-                <p className="text-sm text-[#a3a3a3] mb-6">
+                <p className="text-sm text-[#d1d1d1] mb-6">
                   Deseja importar os {efactorImportRecords.length} registro(s) selecionado(s) em <span className="text-white font-medium">outro cedente</span>?
                 </p>
                 <div className="flex justify-end gap-3">
@@ -2652,7 +2652,7 @@ export default function BoletosPage() {
               </>
             ) : (
               <>
-                <p className="text-sm text-[#a3a3a3] mb-3">
+                <p className="text-sm text-[#d1d1d1] mb-3">
                   Selecione o perfil (cedente) que receberá os {efactorImportRecords.length} registro(s):
                 </p>
                 <select
@@ -2674,7 +2674,7 @@ export default function BoletosPage() {
                   ))}
                 </select>
                 {allContas.length === 0 && (
-                  <p className="text-xs text-[#666666] mb-2">Nenhum perfil disponível para seleção.</p>
+                  <p className="text-xs text-[#b3b3b3] mb-2">Nenhum perfil disponível para seleção.</p>
                 )}
                 <div className="flex justify-between gap-3 mt-4">
                   <button
@@ -2706,9 +2706,9 @@ export default function BoletosPage() {
               <div className="space-y-4">
                 <div className="p-4 bg-[#111111] border border-[#1f1f1f] rounded">
                   <p className="text-2xl font-bold text-white">{importStatus.importedCount || importStatus.totalImported}</p>
-                  <p className="text-sm text-[#666666] mt-1">Boleto(s) importado(s) com sucesso</p>
+                  <p className="text-sm text-[#b3b3b3] mt-1">Boleto(s) importado(s) com sucesso</p>
                   {importStatus.errorCount > 0 && (
-                    <p className="text-sm text-[#a3a3a3] mt-2">
+                    <p className="text-sm text-[#d1d1d1] mt-2">
                       {importStatus.errorCount} erro(s) ao processar
                     </p>
                   )}
@@ -2728,7 +2728,7 @@ export default function BoletosPage() {
               </div>
             ) : (
               <div className="p-4 bg-[#1a1a1a] border border-[#404040] rounded">
-                <p className="text-[#a3a3a3] text-sm whitespace-pre-wrap">{importStatus.message}</p>
+                <p className="text-[#d1d1d1] text-sm whitespace-pre-wrap">{importStatus.message}</p>
               </div>
             )}
 
@@ -2757,19 +2757,19 @@ export default function BoletosPage() {
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[70] p-4">
           <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg max-w-md w-full p-6 space-y-4">
             <h3 className="text-white font-semibold text-base">⚠️ Remessa já Gerada</h3>
-            <p className="text-[#a3a3a3] text-sm">
+            <p className="text-[#d1d1d1] text-sm">
               O(s) título(s) abaixo já possuem <span className="text-white font-medium">Nosso Número</span>, <span className="text-white font-medium">código de barras</span> e uma <span className="text-white font-medium">remessa</span> gerados anteriormente:
             </p>
             <ul className="space-y-1 max-h-48 overflow-y-auto">
               {cnab400Regenerar.titulos.map((boleto, i) => (
                 <li key={i} className="text-sm text-white bg-[#111111] border border-[#2a2a2a] rounded px-3 py-1.5 font-mono">
                   {boleto.numero_documento || boleto.id}
-                  <span className="text-[#666666] ml-2 font-sans">Nosso Nº {boleto.nosso_numero}</span>
-                  {boleto.sacado_nome ? <span className="text-[#666666] ml-2 font-sans">{boleto.sacado_nome}</span> : null}
+                  <span className="text-[#b3b3b3] ml-2 font-sans">Nosso Nº {boleto.nosso_numero}</span>
+                  {boleto.sacado_nome ? <span className="text-[#b3b3b3] ml-2 font-sans">{boleto.sacado_nome}</span> : null}
                 </li>
               ))}
             </ul>
-            <p className="text-[#a3a3a3] text-sm">
+            <p className="text-[#d1d1d1] text-sm">
               Deseja gerar um novo Nosso Número e código de barras (mesma rotina de um boleto novo) ou manter os dados anteriores?
             </p>
             <div className="flex gap-3 justify-end pt-2">
@@ -2838,18 +2838,18 @@ export default function BoletosPage() {
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[70] p-4">
           <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg max-w-md w-full p-6 space-y-4">
             <h3 className="text-white font-semibold text-base">⚠️ Títulos já Registrados</h3>
-            <p className="text-[#a3a3a3] text-sm">
+            <p className="text-[#d1d1d1] text-sm">
               Os seguintes títulos já constam em <span className="text-white font-medium">capt_registrado</span> e podem ter sido processados pelo banco:
             </p>
             <ul className="space-y-1 max-h-48 overflow-y-auto">
               {cnab400Confirm.titulos.map(({ boleto }, i) => (
                 <li key={i} className="text-sm text-white bg-[#111111] border border-[#2a2a2a] rounded px-3 py-1.5 font-mono">
                   {boleto.num_titulo || boleto.numero_documento || boleto.id}
-                  {boleto.sacado_nome ? <span className="text-[#666666] ml-2 font-sans">{boleto.sacado_nome}</span> : null}
+                  {boleto.sacado_nome ? <span className="text-[#b3b3b3] ml-2 font-sans">{boleto.sacado_nome}</span> : null}
                 </li>
               ))}
             </ul>
-            <p className="text-[#a3a3a3] text-sm">Deseja gerar a remessa mesmo assim?</p>
+            <p className="text-[#d1d1d1] text-sm">Deseja gerar a remessa mesmo assim?</p>
             <div className="flex gap-3 justify-end pt-2">
               <button
                 onClick={() => setCnab400Confirm(null)}

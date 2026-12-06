@@ -143,7 +143,7 @@ export default function ContaRegistradoModal({ onClose }) {
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#1f1f1f]">
           <div>
             <h2 className="text-lg font-semibold text-white">Conta Capt — Registros</h2>
-            <p className="text-xs text-[#666666] mt-0.5">
+            <p className="text-xs text-[#b3b3b3] mt-0.5">
               Tabela capt_registrado · {loading ? 'carregando…' : `${filtrados.length} de ${registros.length} registro(s)`}
             </p>
           </div>
@@ -162,20 +162,20 @@ export default function ContaRegistradoModal({ onClose }) {
             placeholder="Buscar por nosso número, seu número, documento, pagador, CPF/CNPJ, status…"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+            className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
           />
         </div>
 
         {/* Conteúdo */}
         <div className="flex-1 min-h-0 overflow-auto">
           {loading ? (
-            <div className="flex items-center justify-center h-full text-[#666666] text-sm">Carregando registros…</div>
+            <div className="flex items-center justify-center h-full text-[#b3b3b3] text-sm">Carregando registros…</div>
           ) : error ? (
-            <div className="flex items-center justify-center h-full text-[#a3a3a3] text-sm px-6 text-center">
+            <div className="flex items-center justify-center h-full text-[#d1d1d1] text-sm px-6 text-center">
               Erro ao carregar: {error}
             </div>
           ) : filtrados.length === 0 ? (
-            <div className="flex items-center justify-center h-full text-[#666666] text-sm">
+            <div className="flex items-center justify-center h-full text-[#b3b3b3] text-sm">
               {registros.length === 0 ? 'Nenhum registro em capt_registrado.' : 'Nenhum registro corresponde à busca.'}
             </div>
           ) : (
@@ -185,7 +185,7 @@ export default function ContaRegistradoModal({ onClose }) {
                   {COLUMNS.map((c) => (
                     <th
                       key={c.key}
-                      className="text-left font-semibold text-[#a3a3a3] px-3 py-2 border-b border-[#2a2a2a] whitespace-nowrap"
+                      className="text-left font-semibold text-[#d1d1d1] px-3 py-2 border-b border-[#2a2a2a] whitespace-nowrap"
                     >
                       {c.label}
                     </th>

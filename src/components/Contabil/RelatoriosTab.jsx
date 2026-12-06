@@ -3,7 +3,7 @@ import * as ctb from '../../services/contabilService'
 import { formatDate, formatCurrency } from '../../utils/formatters'
 
 const inputCls = 'px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-[#444] outline-none'
-const thCls = 'px-3 py-2.5 font-semibold text-[#666666] uppercase tracking-wider text-xs'
+const thCls = 'px-3 py-2.5 font-semibold text-[#b3b3b3] uppercase tracking-wider text-xs'
 
 const primeiroDiaMes = () => new Date().toISOString().slice(0, 8) + '01'
 const hoje = () => new Date().toISOString().slice(0, 10)
@@ -104,7 +104,7 @@ export default function RelatoriosTab() {
       <div className="flex gap-1 mb-4 border-b border-[#1f1f1f]">
         {SUBS.map(([id, label]) => (
           <button key={id} onClick={() => setSub(id)}
-            className={`px-3 py-2 text-xs font-medium transition border-b-2 -mb-px ${sub === id ? 'text-white border-white' : 'text-[#666666] border-transparent hover:text-white'}`}>
+            className={`px-3 py-2 text-xs font-medium transition border-b-2 -mb-px ${sub === id ? 'text-white border-white' : 'text-[#b3b3b3] border-transparent hover:text-white'}`}>
             {label}
           </button>
         ))}
@@ -113,17 +113,17 @@ export default function RelatoriosTab() {
       <div className="flex flex-wrap items-end gap-3 mb-4">
         {sub !== 'balanco' && (
           <div>
-            <label className="text-xs text-[#666666] block mb-1">De</label>
+            <label className="text-xs text-[#b3b3b3] block mb-1">De</label>
             <input type="date" value={de} onChange={e => setDe(e.target.value)} className={inputCls} />
           </div>
         )}
         <div>
-          <label className="text-xs text-[#666666] block mb-1">{sub === 'balanco' ? 'Posição em' : 'Até'}</label>
+          <label className="text-xs text-[#b3b3b3] block mb-1">{sub === 'balanco' ? 'Posição em' : 'Até'}</label>
           <input type="date" value={ate} onChange={e => setAte(e.target.value)} className={inputCls} />
         </div>
         {sub === 'razao' && (
           <div className="flex-1 min-w-[220px]">
-            <label className="text-xs text-[#666666] block mb-1">Conta</label>
+            <label className="text-xs text-[#b3b3b3] block mb-1">Conta</label>
             <select value={contaRazao} onChange={e => setContaRazao(e.target.value)} className={inputCls + ' w-full'}>
               <option value="">— selecione —</option>
               {analiticas.map(c => <option key={c.id} value={c.id}>{c.codigo} — {c.nome}</option>)}
@@ -136,7 +136,7 @@ export default function RelatoriosTab() {
         </button>
         {dados && (
           <button onClick={exportar}
-            className="px-3 py-1.5 border border-[#2a2a2a] text-[#a3a3a3] rounded text-xs hover:text-white transition">
+            className="px-3 py-1.5 border border-[#2a2a2a] text-[#d1d1d1] rounded text-xs hover:text-white transition">
             Exportar XLSX
           </button>
         )}
@@ -159,8 +159,8 @@ export default function RelatoriosTab() {
             <tbody>
               {dados.map(r => (
                 <tr key={r.conta_id} className="border-b border-[#141414] hover:bg-[#111111]">
-                  <td className="px-3 py-2 text-[#a3a3a3]"><span className="text-[#666666] mr-2">{r.codigo}</span>{r.nome}</td>
-                  <td className="px-3 py-2 text-right text-[#a3a3a3]">{formatCurrency(saldoExibicao(r.saldo_anterior, r.natureza))}</td>
+                  <td className="px-3 py-2 text-[#d1d1d1]"><span className="text-[#b3b3b3] mr-2">{r.codigo}</span>{r.nome}</td>
+                  <td className="px-3 py-2 text-right text-[#d1d1d1]">{formatCurrency(saldoExibicao(r.saldo_anterior, r.natureza))}</td>
                   <td className="px-3 py-2 text-right text-white">{formatCurrency(r.debitos)}</td>
                   <td className="px-3 py-2 text-right text-white">{formatCurrency(r.creditos)}</td>
                   <td className="px-3 py-2 text-right text-white font-medium">{formatCurrency(saldoExibicao(r.saldo_final, r.natureza))}</td>
@@ -168,7 +168,7 @@ export default function RelatoriosTab() {
               ))}
               <tr className="bg-[#111111] font-semibold">
                 <td className="px-3 py-2 text-white">TOTAIS</td>
-                <td className="px-3 py-2 text-right text-[#a3a3a3]">—</td>
+                <td className="px-3 py-2 text-right text-[#d1d1d1]">—</td>
                 <td className="px-3 py-2 text-right text-white">{formatCurrency(dados.reduce((s, r) => s + Number(r.debitos), 0))}</td>
                 <td className="px-3 py-2 text-right text-white">{formatCurrency(dados.reduce((s, r) => s + Number(r.creditos), 0))}</td>
                 <td className="px-3 py-2 text-right">
@@ -198,7 +198,7 @@ export default function RelatoriosTab() {
             </tr></thead>
             <tbody>
               <tr className="border-b border-[#141414] bg-[#0d0d0d]">
-                <td colSpan="5" className="px-3 py-2 text-[#a3a3a3]">Saldo anterior</td>
+                <td colSpan="5" className="px-3 py-2 text-[#d1d1d1]">Saldo anterior</td>
                 <td className="px-3 py-2 text-right text-white">{formatCurrency(dados.saldo_anterior)}</td>
               </tr>
               {(() => {
@@ -207,9 +207,9 @@ export default function RelatoriosTab() {
                   saldo += m.tipo === 'D' ? Number(m.valor) : -Number(m.valor)
                   return (
                     <tr key={i} className="border-b border-[#141414] hover:bg-[#111111]">
-                      <td className="px-3 py-2 text-[#a3a3a3]">{formatDate(m.data)}</td>
-                      <td className="px-3 py-2 text-[#666666]">{m.numero}</td>
-                      <td className="px-3 py-2 text-[#a3a3a3] max-w-[300px] truncate">{m.historico}</td>
+                      <td className="px-3 py-2 text-[#d1d1d1]">{formatDate(m.data)}</td>
+                      <td className="px-3 py-2 text-[#b3b3b3]">{m.numero}</td>
+                      <td className="px-3 py-2 text-[#d1d1d1] max-w-[300px] truncate">{m.historico}</td>
                       <td className="px-3 py-2 text-right text-white">{m.tipo === 'D' ? formatCurrency(m.valor) : ''}</td>
                       <td className="px-3 py-2 text-right text-white">{m.tipo === 'C' ? formatCurrency(m.valor) : ''}</td>
                       <td className="px-3 py-2 text-right text-white">{formatCurrency(saldo)}</td>
@@ -229,15 +229,15 @@ export default function RelatoriosTab() {
             <div key={l.id} className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg p-4">
               <div className="flex justify-between text-xs mb-2">
                 <span className="text-white font-medium">Nº {l.numero} — {formatDate(l.data_competencia)}</span>
-                <span className="text-[#666666]">{l.origem_tipo}{l.status === 'estornado' ? ' · ESTORNADO' : ''}</span>
+                <span className="text-[#b3b3b3]">{l.origem_tipo}{l.status === 'estornado' ? ' · ESTORNADO' : ''}</span>
               </div>
-              <p className="text-xs text-[#a3a3a3] mb-2">{l.historico}</p>
+              <p className="text-xs text-[#d1d1d1] mb-2">{l.historico}</p>
               <table className="w-full text-xs">
                 <tbody>
                   {(l.ctb_lancamento_item || []).map(i => (
                     <tr key={i.id}>
-                      <td className="py-0.5 text-[#666666] w-8">{i.tipo}</td>
-                      <td className="py-0.5 text-[#a3a3a3]">{i.ctb_conta_contabil?.codigo} — {i.ctb_conta_contabil?.nome}</td>
+                      <td className="py-0.5 text-[#b3b3b3] w-8">{i.tipo}</td>
+                      <td className="py-0.5 text-[#d1d1d1]">{i.ctb_conta_contabil?.codigo} — {i.ctb_conta_contabil?.nome}</td>
                       <td className="py-0.5 text-right text-white">{formatCurrency(i.valor)}</td>
                     </tr>
                   ))}
@@ -245,7 +245,7 @@ export default function RelatoriosTab() {
               </table>
             </div>
           ))}
-          {dados.length === 0 && <p className="text-xs text-[#666666] text-center py-6">Nenhum lançamento no período</p>}
+          {dados.length === 0 && <p className="text-xs text-[#b3b3b3] text-center py-6">Nenhum lançamento no período</p>}
         </div>
       )}
 
@@ -256,7 +256,7 @@ export default function RelatoriosTab() {
             <tbody>
               {dreLinhas.map(r => (
                 <tr key={r.grupo_id} className={`border-b border-[#141414] ${r.tipo_operacao === 'subtotal' ? 'bg-[#111111] font-semibold' : ''}`}>
-                  <td className="px-4 py-2 text-[#a3a3a3]">{r.descricao}</td>
+                  <td className="px-4 py-2 text-[#d1d1d1]">{r.descricao}</td>
                   <td className={`px-4 py-2 text-right ${r.tipo_operacao === 'subtotal' ? (r.exibicao >= 0 ? 'text-green-400' : 'text-red-400') : 'text-white'}`}>
                     {formatCurrency(r.exibicao)}
                   </td>
@@ -275,7 +275,7 @@ export default function RelatoriosTab() {
             <table className="w-full text-xs"><tbody>
               {bp.ativo.map(g => (
                 <tr key={g.grupo_id} className="border-b border-[#141414]">
-                  <td className="px-4 py-2 text-[#a3a3a3]">{g.descricao}</td>
+                  <td className="px-4 py-2 text-[#d1d1d1]">{g.descricao}</td>
                   <td className="px-4 py-2 text-right text-white">{formatCurrency(g.valor)}</td>
                 </tr>
               ))}
@@ -290,12 +290,12 @@ export default function RelatoriosTab() {
             <table className="w-full text-xs"><tbody>
               {bp.passivo.map(g => (
                 <tr key={g.grupo_id} className="border-b border-[#141414]">
-                  <td className="px-4 py-2 text-[#a3a3a3]">{g.descricao}</td>
+                  <td className="px-4 py-2 text-[#d1d1d1]">{g.descricao}</td>
                   <td className="px-4 py-2 text-right text-white">{formatCurrency(g.valor)}</td>
                 </tr>
               ))}
               <tr className="border-b border-[#141414]">
-                <td className="px-4 py-2 text-[#a3a3a3] italic">Resultado do Período (não encerrado)</td>
+                <td className="px-4 py-2 text-[#d1d1d1] italic">Resultado do Período (não encerrado)</td>
                 <td className="px-4 py-2 text-right text-white">{formatCurrency(bp.resultado)}</td>
               </tr>
               <tr className="bg-[#111111] font-semibold">
@@ -313,7 +313,7 @@ export default function RelatoriosTab() {
       )}
 
       {!dados && !erro && !carregando && (
-        <p className="text-xs text-[#666666] text-center py-8">Defina o período e clique em Gerar</p>
+        <p className="text-xs text-[#b3b3b3] text-center py-8">Defina o período e clique em Gerar</p>
       )}
     </div>
   )

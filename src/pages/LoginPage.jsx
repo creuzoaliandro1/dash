@@ -58,13 +58,13 @@ export default function LoginPage({ onLoginSuccess }) {
           {/* Brand */}
           <div className="mb-6">
             <h1 className="text-lg font-semibold text-white">Capt</h1>
-            <p className="text-xs text-[#666666] uppercase tracking-wider mt-1">Gestão de Boletos</p>
+            <p className="text-xs text-[#b3b3b3] uppercase tracking-wider mt-1">Gestão de Boletos</p>
           </div>
 
           {/* Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#a3a3a3] mb-1.5">
+              <label className="block text-xs font-medium text-[#d1d1d1] mb-1.5">
                 E-mail
               </label>
               <input
@@ -73,13 +73,13 @@ export default function LoginPage({ onLoginSuccess }) {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="seu@email.com"
                 autoComplete="username"
-                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
                 disabled={loading}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#a3a3a3] mb-1.5">
+              <label className="block text-xs font-medium text-[#d1d1d1] mb-1.5">
                 Senha
               </label>
               <input
@@ -88,7 +88,7 @@ export default function LoginPage({ onLoginSuccess }) {
                 onChange={(e) => setPass(e.target.value)}
                 placeholder="••••••••"
                 autoComplete="current-password"
-                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
                 disabled={loading}
               />
             </div>
@@ -119,7 +119,7 @@ export default function LoginPage({ onLoginSuccess }) {
             <button
               onClick={handleForgotPassword}
               disabled={sendingReset}
-              className="text-[#a3a3a3] hover:text-white transition disabled:opacity-50"
+              className="text-[#d1d1d1] hover:text-white transition disabled:opacity-50"
             >
               {sendingReset ? 'Enviando...' : 'Esqueci minha senha'}
             </button>

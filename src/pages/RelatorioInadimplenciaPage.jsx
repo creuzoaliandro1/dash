@@ -17,7 +17,7 @@ const FILTROS_INICIAIS = {
 }
 
 const inputCls = 'px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition w-full'
-const labelCls = 'text-xs font-semibold text-[#a3a3a3] uppercase tracking-wider'
+const labelCls = 'text-xs font-semibold text-[#d1d1d1] uppercase tracking-wider'
 const cardCls = 'bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg'
 
 const fmtMoeda = (v) => (parseFloat(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -54,7 +54,7 @@ function Intervalo({ label, tipo, de, ate, onDe, onAte, step }) {
       <span className={labelCls}>{label}</span>
       <div className="flex items-center gap-2">
         <input type={tipo} step={step} value={de} onChange={(e) => onDe(e.target.value)} className={inputCls} placeholder="De" />
-        <span className="text-xs text-[#666666]">até</span>
+        <span className="text-xs text-[#b3b3b3]">até</span>
         <input type={tipo} step={step} value={ate} onChange={(e) => onAte(e.target.value)} className={inputCls} placeholder="Até" />
       </div>
     </div>
@@ -79,7 +79,7 @@ function SecaoAnalise({ titulo, rows, soma }) {
   return (
     <>
       <tr className="border-b border-[#1a1a1a]">
-        <td colSpan={ANALISE_COLUNAS.length} className="pt-2 pb-1 px-2 pl-4 text-[#a3a3a3] font-semibold">{titulo}</td>
+        <td colSpan={ANALISE_COLUNAS.length} className="pt-2 pb-1 px-2 pl-4 text-[#d1d1d1] font-semibold">{titulo}</td>
       </tr>
       {rows.map((r) => (
         <tr key={r.KEY} className={`border-b border-[#161616] ${r.DO_BORDERO ? 'text-white' : 'text-[#c4c4c4]'}`}>
@@ -96,7 +96,7 @@ function SecaoAnalise({ titulo, rows, soma }) {
         </tr>
       ))}
       {rows.length === 0 && (
-        <tr className="border-b border-[#161616]"><td colSpan={ANALISE_COLUNAS.length} className="py-1 px-2 pl-6 text-[#666666]">Nenhum título</td></tr>
+        <tr className="border-b border-[#161616]"><td colSpan={ANALISE_COLUNAS.length} className="py-1 px-2 pl-6 text-[#b3b3b3]">Nenhum título</td></tr>
       )}
       <tr className="border-b border-[#2a2a2a] text-white font-semibold">
         <td colSpan={ANALISE_COLUNAS.length - 2} className="py-1.5 px-2 text-right">Subtotal ({soma.qtd} título{soma.qtd === 1 ? '' : 's'})</td>
@@ -141,7 +141,7 @@ function BorderoCombo({ borderos, carregando, value, onChange }) {
       {aberto && (
         <div className="absolute z-20 mt-1 w-full min-w-[22rem] max-h-72 overflow-auto bg-[#111111] border border-[#2a2a2a] rounded shadow-lg">
           <table className="w-full text-xs">
-            <thead className="sticky top-0 bg-[#111111] text-[#666666] uppercase tracking-wider">
+            <thead className="sticky top-0 bg-[#111111] text-[#b3b3b3] uppercase tracking-wider">
               <tr>
                 <th className="text-left py-1.5 px-3 font-semibold">Nº</th>
                 <th className="text-center py-1.5 px-2 font-semibold">Data</th>
@@ -150,7 +150,7 @@ function BorderoCombo({ borderos, carregando, value, onChange }) {
               </tr>
             </thead>
             <tbody>
-              <tr onClick={() => escolher('')} className={`cursor-pointer hover:bg-[#1a1a1a] ${value === '' ? 'text-white font-semibold' : 'text-[#a3a3a3]'}`}>
+              <tr onClick={() => escolher('')} className={`cursor-pointer hover:bg-[#1a1a1a] ${value === '' ? 'text-white font-semibold' : 'text-[#d1d1d1]'}`}>
                 <td colSpan={4} className="py-1.5 px-3">Todos</td>
               </tr>
               {borderos.map((b) => (
@@ -162,7 +162,7 @@ function BorderoCombo({ borderos, carregando, value, onChange }) {
                 </tr>
               ))}
               {!carregando && borderos.length === 0 && (
-                <tr><td colSpan={4} className="py-1.5 px-3 text-[#666666]">Nenhum borderô para este cedente</td></tr>
+                <tr><td colSpan={4} className="py-1.5 px-3 text-[#b3b3b3]">Nenhum borderô para este cedente</td></tr>
               )}
             </tbody>
           </table>
@@ -365,7 +365,7 @@ export default function RelatorioInadimplenciaPage() {
     <div className="flex flex-col gap-4 flex-1 min-h-0">
       <div>
         <h1 className="text-2xl font-bold text-white">{nomeAplicado}</h1>
-        <p className="text-sm text-[#666666] mt-1">Títulos de OPEITE (DUP, CHE e PRO) — Inadimplência: status IN · Responsabilidade: status DO e PR</p>
+        <p className="text-sm text-[#b3b3b3] mt-1">Títulos de OPEITE (DUP, CHE e PRO) — Inadimplência: status IN · Responsabilidade: status DO e PR</p>
       </div>
 
       {/* Filtros */}
@@ -426,7 +426,7 @@ export default function RelatorioInadimplenciaPage() {
             </label>
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => { setF(FILTROS_INICIAIS); setErro('') }} className="px-3 py-2 text-xs text-[#a3a3a3] hover:text-white transition">
+            <button type="button" onClick={() => { setF(FILTROS_INICIAIS); setErro('') }} className="px-3 py-2 text-xs text-[#d1d1d1] hover:text-white transition">
               Limpar filtros
             </button>
             <button type="submit" disabled={carregando} className="px-4 py-2 bg-white text-black text-sm font-medium rounded hover:opacity-90 transition disabled:opacity-50">
@@ -440,11 +440,11 @@ export default function RelatorioInadimplenciaPage() {
               {acoesAberto && (
                 <div className="absolute right-0 z-20 mt-1 w-72 bg-[#111111] border border-[#2a2a2a] rounded shadow-lg py-1">
                   {aplicado.analise ? (
-                  <button type="button" onClick={imprimirAnalise} disabled={analise.length === 0} className="w-full text-left px-3 py-2 text-xs text-white hover:bg-[#1a1a1a] disabled:text-[#555] disabled:hover:bg-transparent">
+                  <button type="button" onClick={imprimirAnalise} disabled={analise.length === 0} className="w-full text-left px-3 py-2 text-xs text-white hover:bg-[#1a1a1a] disabled:text-[#aaaaaa] disabled:hover:bg-transparent">
                     Imprimir análise ({analise.length} sacado{analise.length === 1 ? '' : 's'})
                   </button>
                   ) : (<>
-                  <button type="button" onClick={imprimir} disabled={sel.size === 0} className="w-full text-left px-3 py-2 text-xs text-white hover:bg-[#1a1a1a] disabled:text-[#555] disabled:hover:bg-transparent">
+                  <button type="button" onClick={imprimir} disabled={sel.size === 0} className="w-full text-left px-3 py-2 text-xs text-white hover:bg-[#1a1a1a] disabled:text-[#aaaaaa] disabled:hover:bg-transparent">
                     Imprimir títulos selecionados ({sel.size})
                   </button>
                   <button
@@ -452,7 +452,7 @@ export default function RelatorioInadimplenciaPage() {
                     onClick={imprimirTotal}
                     disabled={aplicado.codCedente !== '' || cedentesSel.length === 0}
                     title={aplicado.codCedente !== '' ? 'Disponível quando o filtro de cedente é Todos' : undefined}
-                    className="w-full text-left px-3 py-2 text-xs text-white hover:bg-[#1a1a1a] disabled:text-[#555] disabled:hover:bg-transparent"
+                    className="w-full text-left px-3 py-2 text-xs text-white hover:bg-[#1a1a1a] disabled:text-[#aaaaaa] disabled:hover:bg-transparent"
                   >
                     Imprimir total por cedente ({cedentesSel.length} cedente{cedentesSel.length === 1 ? '' : 's'})
                   </button>
@@ -471,12 +471,12 @@ export default function RelatorioInadimplenciaPage() {
         <div className={`${cardCls} p-5 flex flex-col gap-3 flex-shrink-0`}>
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-white">{nomeAplicado} por cedente</h2>
-            <span className="text-xs text-[#a3a3a3]">{porCedente.length} cedente(s) — <span className="text-white">{cedentesSel.length} marcado(s)</span></span>
+            <span className="text-xs text-[#d1d1d1]">{porCedente.length} cedente(s) — <span className="text-white">{cedentesSel.length} marcado(s)</span></span>
           </div>
           <div className="max-h-64 overflow-auto">
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-[#0a0a0a]">
-                <tr className="text-[#666666] uppercase tracking-wider border-b border-[#1f1f1f]">
+                <tr className="text-[#b3b3b3] uppercase tracking-wider border-b border-[#1f1f1f]">
                   <th className="py-2 px-2 w-8">
                     <input
                       type="checkbox"
@@ -496,7 +496,7 @@ export default function RelatorioInadimplenciaPage() {
               </thead>
               <tbody>
                 {porCedente.map((g) => (
-                  <tr key={g.COD_CEDENTE} onClick={() => toggleCed(g.COD_CEDENTE)} className={`border-b border-[#161616] cursor-pointer hover:bg-[#111111] ${selCed.has(g.COD_CEDENTE) ? 'text-[#d4d4d4]' : 'text-[#666]'}`}>
+                  <tr key={g.COD_CEDENTE} onClick={() => toggleCed(g.COD_CEDENTE)} className={`border-b border-[#161616] cursor-pointer hover:bg-[#111111] ${selCed.has(g.COD_CEDENTE) ? 'text-[#d4d4d4]' : 'text-[#b3b3b3]'}`}>
                     <td className="py-1.5 px-2 text-center" onClick={(e) => e.stopPropagation()}>
                       <input type="checkbox" checked={selCed.has(g.COD_CEDENTE)} onChange={() => toggleCed(g.COD_CEDENTE)} className="w-4 h-4 accent-white cursor-pointer" />
                     </td>
@@ -525,7 +525,7 @@ export default function RelatorioInadimplenciaPage() {
       {!aplicado.analise && (
       <div className={`${cardCls} p-5 flex flex-col gap-3 flex-1 min-h-[300px]`}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-[#a3a3a3]">
+          <p className="text-xs text-[#d1d1d1]">
             {rows.length} título(s) · {fmtMoeda(totalGeral)} (corrigido {fmtMoeda(corrigidoGeral)}) — <span className="text-white">{sel.size} selecionado(s) · {fmtMoeda(totalSel)} (corrigido {fmtMoeda(corrigidoSel)})</span>
           </p>
         </div>
@@ -533,7 +533,7 @@ export default function RelatorioInadimplenciaPage() {
         <div className="overflow-auto flex-1 min-h-0 border border-[#1f1f1f] rounded">
           <table className="w-full text-xs">
             <thead className="sticky top-0 bg-[#0f0f0f] z-10">
-              <tr className="text-[#888] uppercase tracking-wider border-b border-[#1f1f1f]">
+              <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#1f1f1f]">
                 <th className="py-2 px-2 w-8">
                   <input
                     type="checkbox"
@@ -561,7 +561,7 @@ export default function RelatorioInadimplenciaPage() {
                   </tr>
                 )}
                 {g.rows.map((r) => (
-                <tr key={r.KEY} onClick={() => toggleUm(r.KEY)} className={`border-b border-[#161616] cursor-pointer ${sel.has(r.KEY) ? 'text-[#e5e5e5]' : 'text-[#666]'} hover:bg-[#111111]`}>
+                <tr key={r.KEY} onClick={() => toggleUm(r.KEY)} className={`border-b border-[#161616] cursor-pointer ${sel.has(r.KEY) ? 'text-[#e5e5e5]' : 'text-[#b3b3b3]'} hover:bg-[#111111]`}>
                   <td className="py-1.5 px-2 text-center" onClick={(e) => e.stopPropagation()}>
                     <input type="checkbox" checked={sel.has(r.KEY)} onChange={() => toggleUm(r.KEY)} className="w-4 h-4 accent-white cursor-pointer" />
                   </td>
@@ -595,28 +595,28 @@ export default function RelatorioInadimplenciaPage() {
                 </Fragment>
               ))}
               {!carregando && rows.length === 0 && (
-                <tr><td colSpan={COLUNAS.length + 1} className="py-8 text-center text-[#666666]">Nenhum título inadimplente com esses filtros.</td></tr>
+                <tr><td colSpan={COLUNAS.length + 1} className="py-8 text-center text-[#b3b3b3]">Nenhum título inadimplente com esses filtros.</td></tr>
               )}
               {carregando && (
-                <tr><td colSpan={COLUNAS.length + 1} className="py-8 text-center text-[#666666]">Carregando...</td></tr>
+                <tr><td colSpan={COLUNAS.length + 1} className="py-8 text-center text-[#b3b3b3]">Carregando...</td></tr>
               )}
             </tbody>
           </table>
         </div>
-        <p className="text-[10px] text-[#555]">* vencimento prorrogado (DT_VENCI_NOVO). Emissão = data de lançamento (DT_LANCA). Corrigido = saldo × (1 + taxa)^(dias/30), com a taxa % a.m. de OPEITE.TAXA_OCORRE ou, se vazia, CEDENTE.TAXA_OCORRENCIA.</p>
+        <p className="text-[10px] text-[#aaaaaa]">* vencimento prorrogado (DT_VENCI_NOVO). Emissão = data de lançamento (DT_LANCA). Corrigido = saldo × (1 + taxa)^(dias/30), com a taxa % a.m. de OPEITE.TAXA_OCORRE ou, se vazia, CEDENTE.TAXA_OCORRENCIA.</p>
       </div>
       )}
 
       {/* Análise dos sacados do borderô */}
       {aplicado.analise && (
         <div className={`${cardCls} p-5 flex flex-col gap-3 flex-1 min-h-[300px]`}>
-          <p className="text-xs text-[#a3a3a3]">
+          <p className="text-xs text-[#d1d1d1]">
             Análise dos sacados do borderô <span className="text-white">{aplicado.codOperacao}</span> do cedente <span className="text-white">{aplicado.codCedente} - {nomeCedenteAplicado}</span> — {analise.length} sacado(s). Considera todos os títulos de cada sacado, em todos os cedentes.
           </p>
           <div className="overflow-auto flex-1 min-h-0 border border-[#1f1f1f] rounded">
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-[#0f0f0f] z-10">
-                <tr className="text-[#888] uppercase tracking-wider border-b border-[#1f1f1f]">
+                <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#1f1f1f]">
                   {ANALISE_COLUNAS.map((c) => <th key={c.label} className={`py-2 px-2 font-semibold whitespace-nowrap ${c.cls || 'text-left'}`}>{c.label}</th>)}
                 </tr>
               </thead>
@@ -635,15 +635,15 @@ export default function RelatorioInadimplenciaPage() {
                   </Fragment>
                 ))}
                 {!carregando && analise.length === 0 && (
-                  <tr><td colSpan={ANALISE_COLUNAS.length} className="py-8 text-center text-[#666666]">Nenhum sacado encontrado neste borderô.</td></tr>
+                  <tr><td colSpan={ANALISE_COLUNAS.length} className="py-8 text-center text-[#b3b3b3]">Nenhum sacado encontrado neste borderô.</td></tr>
                 )}
                 {carregando && (
-                  <tr><td colSpan={ANALISE_COLUNAS.length} className="py-8 text-center text-[#666666]">Carregando...</td></tr>
+                  <tr><td colSpan={ANALISE_COLUNAS.length} className="py-8 text-center text-[#b3b3b3]">Carregando...</td></tr>
                 )}
               </tbody>
             </table>
           </div>
-          <p className="text-[10px] text-[#555]">► título deste borderô. CO em dia = pago (OPEITE.DT_OCORRE) até o vencimento; vencimento em sábado/domingo vale até a segunda-feira. Dados dos sacados lidos do Firebird.</p>
+          <p className="text-[10px] text-[#aaaaaa]">► título deste borderô. CO em dia = pago (OPEITE.DT_OCORRE) até o vencimento; vencimento em sábado/domingo vale até a segunda-feira. Dados dos sacados lidos do Firebird.</p>
         </div>
       )}
 
@@ -651,9 +651,9 @@ export default function RelatorioInadimplenciaPage() {
       {pdfUrl && (
         <div className="flex flex-col gap-2 flex-shrink-0">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-[#a3a3a3]">{tituloPdf}</p>
+            <p className="text-xs text-[#d1d1d1]">{tituloPdf}</p>
             <div className="flex items-center gap-2">
-              <button onClick={() => setPdfUrl(null)} className="px-3 py-1.5 text-xs text-[#a3a3a3] hover:text-white transition">Fechar</button>
+              <button onClick={() => setPdfUrl(null)} className="px-3 py-1.5 text-xs text-[#d1d1d1] hover:text-white transition">Fechar</button>
               <button onClick={baixar} className="px-4 py-1.5 bg-white text-black text-xs font-medium rounded hover:opacity-90 transition">Baixar PDF</button>
             </div>
           </div>

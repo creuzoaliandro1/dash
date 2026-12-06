@@ -131,7 +131,7 @@ export default function DashboardPage() {
       tooltip: {
         backgroundColor: '#1a1a1a',
         titleColor: '#fff',
-        bodyColor: '#a3a3a3',
+        bodyColor: '#d1d1d1',
         borderColor: '#2a2a2a',
         borderWidth: 1,
       },
@@ -140,12 +140,12 @@ export default function DashboardPage() {
       y: {
         display: true,
         grid: { color: '#1f1f1f', drawBorder: false },
-        ticks: { color: '#666666', font: { size: 11 } },
+        ticks: { color: '#b3b3b3', font: { size: 11 } },
       },
       x: {
         display: true,
         grid: { display: false, drawBorder: false },
-        ticks: { color: '#666666', font: { size: 11 } },
+        ticks: { color: '#b3b3b3', font: { size: 11 } },
       },
     },
   }
@@ -243,39 +243,39 @@ export default function DashboardPage() {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-semibold text-white">Visão geral</h1>
-        <p className="text-sm text-[#666666] mt-1">Métricas e indicadores da operação de cobrança</p>
+        <p className="text-sm text-[#b3b3b3] mt-1">Métricas e indicadores da operação de cobrança</p>
       </div>
 
       {/* KPI Cards */}
       <div className="grid grid-cols-4 gap-4">
         <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg p-6">
-          <p className="text-xs font-semibold text-[#666666] uppercase tracking-wider mb-3">Boletos em aberto</p>
+          <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider mb-3">Boletos em aberto</p>
           <p className="text-3xl font-bold text-white mb-2">
             {loading ? '—' : `R$ ${stats.totalRecebido.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
           </p>
-          <p className="text-xs text-[#666666]">{loading ? 'Carregando...' : `${stats.inadimplentes} boletos atrasados`}</p>
+          <p className="text-xs text-[#b3b3b3]">{loading ? 'Carregando...' : `${stats.inadimplentes} boletos atrasados`}</p>
         </div>
 
         <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg p-6">
-          <p className="text-xs font-semibold text-[#666666] uppercase tracking-wider mb-3">Receita Recebida</p>
+          <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider mb-3">Receita Recebida</p>
           <p className="text-3xl font-bold text-white mb-2">
             {loading ? '—' : `R$ ${stats.aReceber.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
           </p>
-          <p className="text-xs text-[#666666]">{loading ? 'Carregando...' : 'Boletos pagos'}</p>
+          <p className="text-xs text-[#b3b3b3]">{loading ? 'Carregando...' : 'Boletos pagos'}</p>
         </div>
 
         <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg p-6">
-          <p className="text-xs font-semibold text-[#666666] uppercase tracking-wider mb-3">Inadimplentes</p>
+          <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider mb-3">Inadimplentes</p>
           <p className="text-3xl font-bold text-white mb-2">
             {loading ? '—' : `R$ ${stats.inadimplentes.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
           </p>
-          <p className="text-xs text-[#666666]">{loading ? 'Carregando...' : 'Vencidos (pendentes + registrados)'}</p>
+          <p className="text-xs text-[#b3b3b3]">{loading ? 'Carregando...' : 'Vencidos (pendentes + registrados)'}</p>
         </div>
 
         <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg p-6">
-          <p className="text-xs font-semibold text-[#666666] uppercase tracking-wider mb-3">Clientes Ativos</p>
+          <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider mb-3">Clientes Ativos</p>
           <p className="text-3xl font-bold text-white mb-2">{loading ? '—' : stats.clientesAtivos}</p>
-          <p className="text-xs text-[#666666]">{loading ? 'Carregando...' : 'Cadastrados na base'}</p>
+          <p className="text-xs text-[#b3b3b3]">{loading ? 'Carregando...' : 'Cadastrados na base'}</p>
         </div>
       </div>
 
@@ -303,7 +303,7 @@ export default function DashboardPage() {
                     legend: {
                       position: 'bottom',
                       labels: {
-                        color: '#a3a3a3',
+                        color: '#d1d1d1',
                         font: { size: 11 },
                         padding: 15,
                       },
@@ -311,7 +311,7 @@ export default function DashboardPage() {
                     tooltip: {
                       backgroundColor: '#1a1a1a',
                       titleColor: '#fff',
-                      bodyColor: '#a3a3a3',
+                      bodyColor: '#d1d1d1',
                       borderColor: '#2a2a2a',
                       borderWidth: 1,
                     },
@@ -335,25 +335,25 @@ export default function DashboardPage() {
       <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg p-6">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-sm font-semibold text-white">Boletos recentes</h2>
-          <a href="#" className="text-xs text-[#a3a3a3] hover:text-white">Ver todos</a>
+          <a href="#" className="text-xs text-[#d1d1d1] hover:text-white">Ver todos</a>
         </div>
 
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-[#1f1f1f]">
-                <th className="text-left px-4 py-3 text-xs font-semibold text-[#666666] uppercase tracking-wider">Documento</th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-[#666666] uppercase tracking-wider">Cliente</th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-[#666666] uppercase tracking-wider">Emissão</th>
-                <th className="text-left px-4 py-3 text-xs font-semibold text-[#666666] uppercase tracking-wider">Vencimento</th>
-                <th className="text-right px-4 py-3 text-xs font-semibold text-[#666666] uppercase tracking-wider">Valor</th>
-                <th className="text-center px-4 py-3 text-xs font-semibold text-[#666666] uppercase tracking-wider">Status</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider">Documento</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider">Cliente</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider">Emissão</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider">Vencimento</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider">Valor</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider">Status</th>
               </tr>
             </thead>
             <tbody>
               {boletosRecentes.length === 0 ? (
                 <tr>
-                  <td colSpan="6" className="px-4 py-3 text-center text-[#666666]">
+                  <td colSpan="6" className="px-4 py-3 text-center text-[#b3b3b3]">
                     Nenhum boleto encontrado
                   </td>
                 </tr>
@@ -361,9 +361,9 @@ export default function DashboardPage() {
                 boletosRecentes.map((boleto) => (
                   <tr key={boleto.id} className="border-b border-[#1f1f1f] hover:bg-[#111111] transition">
                     <td className="px-4 py-3 text-white font-mono text-xs">{boleto.numero_documento || '—'}</td>
-                    <td className="px-4 py-3 text-[#a3a3a3] text-sm">{boleto.sacado_nome || '—'}</td>
-                    <td className="px-4 py-3 text-[#a3a3a3] text-sm">{formatDate(boleto.data_emissao)}</td>
-                    <td className="px-4 py-3 text-[#a3a3a3] text-sm">{formatDate(boleto.data_vencimento)}</td>
+                    <td className="px-4 py-3 text-[#d1d1d1] text-sm">{boleto.sacado_nome || '—'}</td>
+                    <td className="px-4 py-3 text-[#d1d1d1] text-sm">{formatDate(boleto.data_emissao)}</td>
+                    <td className="px-4 py-3 text-[#d1d1d1] text-sm">{formatDate(boleto.data_vencimento)}</td>
                     <td className="px-4 py-3 text-right text-white font-mono text-sm">R$ {formatCurrency(boleto.valor)}</td>
                     <td className="px-4 py-3 text-center">
                       <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium text-white border border-[#404040] bg-[#1a1a1a] capitalize">

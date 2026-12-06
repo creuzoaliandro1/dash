@@ -25,7 +25,7 @@ export default function PixTab() {
             type="button"
             onClick={() => setSubtab(id)}
             className={`px-4 py-2.5 text-sm font-medium transition rounded-t-md whitespace-nowrap ${
-              subtab === id ? 'bg-[#1a1a1a] text-white' : 'text-[#a3a3a3] hover:text-white'
+              subtab === id ? 'bg-[#1a1a1a] text-white' : 'text-[#d1d1d1] hover:text-white'
             }`}
           >
             {label}

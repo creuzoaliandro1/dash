@@ -6,7 +6,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
 
 const STATUS_BADGE = {
   aberto: 'text-green-400 border-green-900',
-  fechado: 'text-[#a3a3a3] border-[#2a2a2a]',
+  fechado: 'text-[#d1d1d1] border-[#2a2a2a]',
   bloqueado: 'text-red-400 border-red-900',
 }
 
@@ -62,9 +62,9 @@ export default function PeriodosTab() {
     <div>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <button onClick={() => setAno(ano - 1)} className="px-2 py-1 border border-[#2a2a2a] rounded text-[#a3a3a3] text-xs hover:text-white">←</button>
+          <button onClick={() => setAno(ano - 1)} className="px-2 py-1 border border-[#2a2a2a] rounded text-[#d1d1d1] text-xs hover:text-white">←</button>
           <span className="text-white text-sm font-semibold w-14 text-center">{ano}</span>
-          <button onClick={() => setAno(ano + 1)} className="px-2 py-1 border border-[#2a2a2a] rounded text-[#a3a3a3] text-xs hover:text-white">→</button>
+          <button onClick={() => setAno(ano + 1)} className="px-2 py-1 border border-[#2a2a2a] rounded text-[#d1d1d1] text-xs hover:text-white">→</button>
         </div>
         <button onClick={encerrarAno} disabled={processando}
           className="px-3 py-1.5 border border-red-900 text-red-400 rounded text-xs font-semibold hover:bg-red-950/40 transition disabled:opacity-50">
@@ -82,18 +82,18 @@ export default function PeriodosTab() {
               <span className="text-sm text-white font-medium">{MESES[p.mes - 1]}</span>
               <span className={`border rounded px-1.5 py-0.5 text-[10px] uppercase ${STATUS_BADGE[p.status]}`}>{p.status}</span>
             </div>
-            {p.fechado_em && <p className="text-[10px] text-[#666666] mb-1">Fechado em {new Date(p.fechado_em).toLocaleDateString('pt-BR')}</p>}
+            {p.fechado_em && <p className="text-[10px] text-[#b3b3b3] mb-1">Fechado em {new Date(p.fechado_em).toLocaleDateString('pt-BR')}</p>}
             {p.motivo_reabertura && <p className="text-[10px] text-yellow-600 mb-1 truncate" title={p.motivo_reabertura}>Reaberto: {p.motivo_reabertura}</p>}
             <div className="mt-2">
               {p.status === 'aberto'
-                ? <button onClick={() => encerrar(p)} disabled={processando} className="text-xs text-[#a3a3a3] hover:text-white transition disabled:opacity-50">Encerrar →</button>
-                : <button onClick={() => reabrir(p)} disabled={processando} className="text-xs text-[#666666] hover:text-yellow-400 transition disabled:opacity-50">Reabrir</button>}
+                ? <button onClick={() => encerrar(p)} disabled={processando} className="text-xs text-[#d1d1d1] hover:text-white transition disabled:opacity-50">Encerrar →</button>
+                : <button onClick={() => reabrir(p)} disabled={processando} className="text-xs text-[#b3b3b3] hover:text-yellow-400 transition disabled:opacity-50">Reabrir</button>}
             </div>
           </div>
         ))}
       </div>
 
-      <p className="text-[10px] text-[#666666] mt-4">
+      <p className="text-[10px] text-[#b3b3b3] mt-4">
         Encerramento sequencial (RF-02): um mês só pode ser encerrado se os anteriores com movimento estiverem fechados.
         Períodos fechados rejeitam novos lançamentos e estornos na competência (RF-04).
       </p>

@@ -11,7 +11,7 @@ function RawJson({ data }) {
   if (!data) return null
   return (
     <details className="mt-2 bg-[#111111] border border-[#2a2a2a] rounded-md p-2">
-      <summary className="text-xs text-[#a3a3a3] cursor-pointer select-none">Resposta completa (JSON)</summary>
+      <summary className="text-xs text-[#d1d1d1] cursor-pointer select-none">Resposta completa (JSON)</summary>
       <pre className="mt-2 text-[11px] text-[#d4d4d4] whitespace-pre-wrap break-all max-h-[420px] overflow-auto">
         {JSON.stringify(data, null, 2)}
       </pre>
@@ -141,7 +141,7 @@ function EnviarCnab400Card() {
 
         {resultado && (
           <div className="p-3 rounded-md text-xs border bg-[#111111] border-[#2a2a2a] text-[#d4d4d4] space-y-1">
-            <p><span className="text-[#a3a3a3]">Código importação:</span> {resultado.codigoImportaArquivo ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Código importação:</span> {resultado.codigoImportaArquivo ?? '—'}</p>
           </div>
         )}
 
@@ -249,7 +249,7 @@ function ConsultarArquivosCard() {
         <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#666666] uppercase tracking-wider">
+              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Nome do arquivo</th>
                 <th className="text-left px-3 py-2">Origem</th>
                 <th className="text-left px-3 py-2">Tipo CNAB</th>
@@ -338,7 +338,7 @@ function ImportarCnab240Card() {
 
         {resultado && (
           <div className="p-3 rounded-md text-xs border bg-[#111111] border-[#2a2a2a] text-[#d4d4d4] space-y-1">
-            <p><span className="text-[#a3a3a3]">Código importação:</span> {resultado.codigoImportaArquivo ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Código importação:</span> {resultado.codigoImportaArquivo ?? '—'}</p>
           </div>
         )}
 
@@ -456,7 +456,7 @@ function Listar240Card() {
         <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#666666] uppercase tracking-wider">
+              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Nome</th>
                 <th className="text-left px-3 py-2">Situação</th>
                 <th className="text-left px-3 py-2">Tipo retorno</th>
@@ -572,7 +572,7 @@ function LogsArquivosCard() {
         <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#666666] uppercase tracking-wider">
+              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Arquivo remessa</th>
                 <th className="text-left px-3 py-2">Arquivo retorno</th>
                 <th className="text-left px-3 py-2">Evento</th>

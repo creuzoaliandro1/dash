@@ -73,7 +73,7 @@ function TestarConexao() {
     <div className="bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg p-4 mb-6 flex items-center justify-between gap-4">
       <div>
         <h2 className="text-sm font-semibold text-white mb-1">Testar conexão com o BMP</h2>
-        <p className="text-xs text-[#a3a3a3]">
+        <p className="text-xs text-[#d1d1d1]">
           Tenta obter um Bearer token via <code>bmp-auth</code> (ambiente definido pelo secret{' '}
           <code>BMP_ENV</code>, padrão homologação). Requer os secrets <code>BMP_CLIENT_ID</code> e{' '}
           <code>BMP_PRIVATE_KEY</code> configurados.
@@ -131,7 +131,7 @@ export default function ContaBmpPage() {
     <div className="flex-1 overflow-y-auto">
       <div className="mb-5">
         <h1 className="text-lg font-semibold text-white mb-1">Conta</h1>
-        <p className="text-sm text-[#a3a3a3]">
+        <p className="text-sm text-[#d1d1d1]">
           Ambiente da Conta BMP (Banking as a Service) — cadastro, saldo, extrato, comprovantes, tarifas,
           movimentação, favorecidos e encerramento.
         </p>
@@ -145,7 +145,7 @@ export default function ContaBmpPage() {
             key={id}
             onClick={() => setTab(id)}
             className={`px-4 py-2.5 text-sm font-medium transition rounded-t-md whitespace-nowrap ${
-              tab === id ? 'bg-[#1a1a1a] text-white' : 'text-[#a3a3a3] hover:text-white'
+              tab === id ? 'bg-[#1a1a1a] text-white' : 'text-[#d1d1d1] hover:text-white'
             }`}
           >
             {label}

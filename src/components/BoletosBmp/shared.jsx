@@ -4,15 +4,15 @@
 import { useState, useEffect, useRef } from 'react'
 
 export const inputCls =
-  'w-full px-2.5 py-1 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] outline-none focus:border-white transition text-sm leading-tight'
+  'w-full px-2.5 py-1 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm leading-tight'
 
 export const selectCls =
   'w-full px-2.5 py-1 bg-[#111111] border border-[#2a2a2a] rounded-md text-white outline-none focus:border-white transition text-sm leading-tight'
 
 export const textareaCls =
-  'w-full px-2.5 py-1 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] outline-none focus:border-white transition text-sm leading-tight resize-y'
+  'w-full px-2.5 py-1 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm leading-tight resize-y'
 
-export const labelCls = 'block text-xs font-medium text-[#a3a3a3] mb-0.5'
+export const labelCls = 'block text-xs font-medium text-[#d1d1d1] mb-0.5'
 
 export function Field({ label, children }) {
   return (
@@ -42,7 +42,7 @@ export function Card({ title, description, children }) {
   return (
     <div className="bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg p-4">
       {title && <h2 className="text-sm font-semibold text-white mb-0.5">{title}</h2>}
-      {description && <p className="text-xs text-[#a3a3a3] mb-2">{description}</p>}
+      {description && <p className="text-xs text-[#d1d1d1] mb-2">{description}</p>}
       {children}
     </div>
   )

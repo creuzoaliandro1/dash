@@ -281,7 +281,7 @@ export default function ExtratoPage() {
       <div className="flex items-center justify-between mb-2">
         <div>
           <h1 className="text-2xl font-bold text-white">Extrato</h1>
-          <p className="text-sm text-[#666666] mt-1">Importação e consulta de lançamentos bancários</p>
+          <p className="text-sm text-[#b3b3b3] mt-1">Importação e consulta de lançamentos bancários</p>
         </div>
       </div>
 
@@ -295,12 +295,12 @@ export default function ExtratoPage() {
         } ${importing ? 'opacity-50 pointer-events-none' : ''}`}
       >
         <div className="flex items-center gap-4">
-          <svg className="w-5 h-5 text-[#666666] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="w-5 h-5 text-[#b3b3b3] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v16m8-8H4" />
           </svg>
           <div className="flex-1 min-w-0">
             <span className="text-white font-semibold text-sm">Importar Extrato</span>
-            <span className="text-[#666666] text-xs ml-2 hidden sm:inline">
+            <span className="text-[#b3b3b3] text-xs ml-2 hidden sm:inline">
               Arraste o .xlsx do extrato (Últimas Transações ou Relatório Movimentos) ou clique em Selecionar arquivo
             </span>
           </div>
@@ -319,11 +319,11 @@ export default function ExtratoPage() {
           </label>
         </div>
         {importResult && (
-          <div className="mt-2 text-xs text-[#a3a3a3]">
+          <div className="mt-2 text-xs text-[#d1d1d1]">
             <span className="text-white">✓ Importados:</span> {importResult.imported} ·{' '}
             <span className="text-white">⏭ Pulados (já existiam):</span> {importResult.skipped} ·{' '}
             {importResult.errors > 0 && <span className="text-[#ff8080]">✗ Erros: {importResult.errors} · </span>}
-            <span className="text-[#666666]">Total no arquivo: {importResult.total}</span>
+            <span className="text-[#b3b3b3]">Total no arquivo: {importResult.total}</span>
           </div>
         )}
       </div>
@@ -336,14 +336,14 @@ export default function ExtratoPage() {
             placeholder="Buscar por nome, operação, ID, CIC, observação..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+            className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
           />
-          <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#b3b3b3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-xs text-[#666666]">Período:</span>
+          <span className="text-xs text-[#b3b3b3]">Período:</span>
           <input
             type="date"
             value={dataIni}
@@ -361,7 +361,7 @@ export default function ExtratoPage() {
           {(searchTerm || dataIni || dataFim) && (
             <button
               onClick={handleLimparFiltros}
-              className="px-3 py-2 text-xs text-[#a3a3a3] hover:text-white transition"
+              className="px-3 py-2 text-xs text-[#d1d1d1] hover:text-white transition"
               title="Limpar filtros"
             >
               Limpar
@@ -376,7 +376,7 @@ export default function ExtratoPage() {
             disabled={selectedRows.size === 0}
             className={`px-4 py-2 text-sm font-medium rounded transition ${
               selectedRows.size === 0
-                ? 'bg-[#1a1a1a] text-[#666666] border border-[#2a2a2a] cursor-not-allowed'
+                ? 'bg-[#1a1a1a] text-[#b3b3b3] border border-[#2a2a2a] cursor-not-allowed'
                 : 'bg-[#1a1a1a] text-white border border-[#2a2a2a] hover:bg-[#222222]'
             }`}
           >
@@ -398,9 +398,9 @@ export default function ExtratoPage() {
       {/* Tabela */}
       <div className="flex-1 min-h-0 overflow-auto bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg">
         {loading ? (
-          <div className="p-6 text-center text-[#666666] text-sm">Carregando...</div>
+          <div className="p-6 text-center text-[#b3b3b3] text-sm">Carregando...</div>
         ) : sorted.length === 0 ? (
-          <div className="p-6 text-center text-[#666666] text-sm">Nenhum lançamento encontrado.</div>
+          <div className="p-6 text-center text-[#b3b3b3] text-sm">Nenhum lançamento encontrado.</div>
         ) : (
           <table className="w-full text-sm">
             <thead className="sticky top-0 bg-[#111111] border-b border-[#2a2a2a] z-10">
@@ -455,20 +455,20 @@ export default function ExtratoPage() {
                     </td>
                     <td className="px-3 py-2 text-white whitespace-nowrap">{formatDataBR(e.DATA)}</td>
                     <td className="px-3 py-2 text-white">{e.TIPO || '—'}</td>
-                    <td className="px-3 py-2 text-[#a3a3a3]">{e.OPERACAO || '—'}</td>
+                    <td className="px-3 py-2 text-[#d1d1d1]">{e.OPERACAO || '—'}</td>
                     <td className="px-3 py-2 text-white truncate max-w-xs">{e.NOME || '—'}</td>
-                    <td className="px-3 py-2 text-[#a3a3a3] font-mono text-xs">{e.CIC || '—'}</td>
+                    <td className="px-3 py-2 text-[#d1d1d1] font-mono text-xs">{e.CIC || '—'}</td>
                     <td className="px-3 py-2 text-white font-mono text-right whitespace-nowrap">{formatValorBR(e.VALOR)}</td>
-                    <td className="px-3 py-2 text-[#a3a3a3] font-mono text-xs">{e.TRANSACAO || '—'}</td>
-                    <td className="px-3 py-2 text-[#a3a3a3] text-xs">{e.ORIGEM || '—'}</td>
-                    <td className="px-3 py-2 text-[#a3a3a3] text-xs truncate max-w-xs">{e.OBSERVACAO || '—'}</td>
+                    <td className="px-3 py-2 text-[#d1d1d1] font-mono text-xs">{e.TRANSACAO || '—'}</td>
+                    <td className="px-3 py-2 text-[#d1d1d1] text-xs">{e.ORIGEM || '—'}</td>
+                    <td className="px-3 py-2 text-[#d1d1d1] text-xs truncate max-w-xs">{e.OBSERVACAO || '—'}</td>
                     {(() => {
                       const nn = extrairNossoNumeroExato(e.OBSERVACAO)
                       const info = nn ? boletoInfoMap.get(nn) : null
                       return (
                         <>
-                          <td className="px-3 py-2 text-[#a3a3a3] font-mono text-xs whitespace-nowrap">{info?.numTitulo || '—'}</td>
-                          <td className="px-3 py-2 text-[#a3a3a3] text-xs whitespace-nowrap">{info ? formatDataBR(info.vencimento) : '—'}</td>
+                          <td className="px-3 py-2 text-[#d1d1d1] font-mono text-xs whitespace-nowrap">{info?.numTitulo || '—'}</td>
+                          <td className="px-3 py-2 text-[#d1d1d1] text-xs whitespace-nowrap">{info ? formatDataBR(info.vencimento) : '—'}</td>
                           <td className="px-3 py-2 text-white font-mono text-right text-xs whitespace-nowrap">{info?.valorOriginal != null ? formatValorBR(info.valorOriginal) : '—'}</td>
                         </>
                       )
@@ -482,7 +482,7 @@ export default function ExtratoPage() {
       </div>
 
       {/* Footer com total */}
-      <div className="flex items-center justify-between text-xs text-[#666666] px-1">
+      <div className="flex items-center justify-between text-xs text-[#b3b3b3] px-1">
         <span>{sorted.length} registro(s) listado(s) · {selectedRows.size} selecionado(s)</span>
         <span>Ordenado por {sortColumn} {sortDirection === 'asc' ? '↑' : '↓'}</span>
       </div>

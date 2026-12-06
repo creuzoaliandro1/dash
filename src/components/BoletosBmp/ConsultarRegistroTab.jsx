@@ -100,7 +100,7 @@ export default function ConsultarRegistroTab() {
               <tbody>
                 {rows.map(([label, value], i) => (
                   <tr key={i} className={i % 2 === 0 ? 'bg-[#0a0a0a]' : 'bg-[#111111]'}>
-                    <td className="px-3 py-2 text-[#a3a3a3] w-1/3">{label}</td>
+                    <td className="px-3 py-2 text-[#d1d1d1] w-1/3">{label}</td>
                     <td className="px-3 py-2 text-white break-all">{value === null || value === undefined || value === '' ? '—' : String(value)}</td>
                   </tr>
                 ))}

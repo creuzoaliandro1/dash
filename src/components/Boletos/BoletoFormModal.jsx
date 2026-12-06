@@ -88,8 +88,8 @@ const ESPECIES = [
 ]
 
 const inputCls = 'w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-sm focus:border-white focus:bg-[#1a1a1a] outline-none transition'
-const inputDisabledCls = 'w-full px-3 py-2 bg-[#0a0a0a] border border-[#2a2a2a] rounded text-[#666666] text-sm outline-none cursor-not-allowed'
-const labelCls = 'block text-xs font-medium text-[#a3a3a3] mb-1.5'
+const inputDisabledCls = 'w-full px-3 py-2 bg-[#0a0a0a] border border-[#2a2a2a] rounded text-[#b3b3b3] text-sm outline-none cursor-not-allowed'
+const labelCls = 'block text-xs font-medium text-[#d1d1d1] mb-1.5'
 
 // Campos que "deve pedir obrigatóriamente" no boleto avulso (Novo). AVALISTA e
 // AVALISTA_CIC são tratados à parte: só viram obrigatórios se AVALISTA_TIPO
@@ -262,7 +262,7 @@ export default function BoletoFormModal({ boleto, onSave, onClose, contaId, onNf
           </h2>
           <button
             onClick={onClose}
-            className="w-6 h-6 flex items-center justify-center text-[#a3a3a3] hover:text-white hover:bg-[#1a1a1a] rounded transition"
+            className="w-6 h-6 flex items-center justify-center text-[#d1d1d1] hover:text-white hover:bg-[#1a1a1a] rounded transition"
           >
             ✕
           </button>
@@ -300,12 +300,12 @@ export default function BoletoFormModal({ boleto, onSave, onClose, contaId, onNf
                   {nfConsulta.loading ? 'Consultando...' : 'Consultar'}
                 </button>
               </div>
-              <p className="text-[#666666] text-xs mt-1.5">{chaveNF.length}/44 dígitos — o XML da nota é anexado aos documentos do boleto</p>
+              <p className="text-[#b3b3b3] text-xs mt-1.5">{chaveNF.length}/44 dígitos — o XML da nota é anexado aos documentos do boleto</p>
               {nfConsulta.erro && (
                 <p className="text-red-400 text-xs mt-2">{nfConsulta.erro}</p>
               )}
               {nfConsulta.resumo && (
-                <div className="mt-2 p-3 bg-[#111111] border border-[#2a2a2a] rounded text-xs text-[#a3a3a3] space-y-0.5">
+                <div className="mt-2 p-3 bg-[#111111] border border-[#2a2a2a] rounded text-xs text-[#d1d1d1] space-y-0.5">
                   <p className="text-green-400 font-medium">XML da NF-e anexado ✓</p>
                   <p>
                     NF {nfConsulta.resumo.numero}{nfConsulta.resumo.serie ? `/${nfConsulta.resumo.serie}` : ''}
@@ -474,7 +474,7 @@ export default function BoletoFormModal({ boleto, onSave, onClose, contaId, onNf
               </div>
             </div>
             {String(formData.AVALISTA_TIPO) !== '0' && (
-              <p className="text-[#666666] text-xs mt-2">Nome e identificador são obrigatórios quando o tipo não é "Isento".</p>
+              <p className="text-[#b3b3b3] text-xs mt-2">Nome e identificador são obrigatórios quando o tipo não é "Isento".</p>
             )}
           </div>
 
@@ -493,12 +493,12 @@ export default function BoletoFormModal({ boleto, onSave, onClose, contaId, onNf
               <div>
                 <label className={labelCls}>DATA INÍCIO</label>
                 <input type="date" name="JUROS_DATA" value={formData.JUROS_DATA} onChange={handleChange} className={inputCls} />
-                <p className="text-[#666666] text-xs mt-1">Preenchida automaticamente (1 dia após o vencimento)</p>
+                <p className="text-[#b3b3b3] text-xs mt-1">Preenchida automaticamente (1 dia após o vencimento)</p>
               </div>
               <div>
                 <label className={labelCls}>VALOR / %</label>
                 <input type="number" name="JUROS_VALOR" value={formData.JUROS_VALOR} onChange={handleChange} placeholder="0.00" step="0.01" className={inputCls} />
-                <p className="text-[#666666] text-xs mt-1">Padrão: 6% (taxa mensal)</p>
+                <p className="text-[#b3b3b3] text-xs mt-1">Padrão: 6% (taxa mensal)</p>
               </div>
             </div>
           </div>
@@ -536,7 +536,7 @@ export default function BoletoFormModal({ boleto, onSave, onClose, contaId, onNf
                 const valor = n === 1 ? 'DESCONTO_VALOR' : `DESCONTO${n}_VALOR`
                 return (
                   <div key={n} className="grid grid-cols-[28px_1fr_1fr_1fr] gap-4 items-end">
-                    <span className="text-[#666666] text-sm pb-2">{n}</span>
+                    <span className="text-[#b3b3b3] text-sm pb-2">{n}</span>
                     <div>
                       {n === 1 && <label className={labelCls}>TIPO</label>}
                       <select name={tipo} value={formData[tipo]} onChange={handleChange} className={inputCls}>
@@ -607,10 +607,10 @@ export default function BoletoFormModal({ boleto, onSave, onClose, contaId, onNf
                       ➕ Anexar arquivo
                     </span>
                   </label>
-                  <p className="text-[#666666] text-xs mt-2">Formatos permitidos: XML, Excel (.xlsx, .xls), PDF — enviados ao emitir o boleto</p>
+                  <p className="text-[#b3b3b3] text-xs mt-2">Formatos permitidos: XML, Excel (.xlsx, .xls), PDF — enviados ao emitir o boleto</p>
                 </div>
                 {pendingFiles.length === 0 ? (
-                  <p className="text-[#666666] text-sm">Nenhum anexo selecionado</p>
+                  <p className="text-[#b3b3b3] text-sm">Nenhum anexo selecionado</p>
                 ) : (
                   <div className="space-y-2">
                     {pendingFiles.map((file, idx) => (
@@ -624,9 +624,9 @@ export default function BoletoFormModal({ boleto, onSave, onClose, contaId, onNf
                           >
                             {file.name}
                           </button>
-                          <p className="text-[#666666] text-xs">{formatarTamanho(file.size)}</p>
+                          <p className="text-[#b3b3b3] text-xs">{formatarTamanho(file.size)}</p>
                         </div>
-                        <button type="button" onClick={() => handleRemovePendingFile(idx)} className="p-2 text-[#a3a3a3] hover:text-red-500 transition ml-4 flex-shrink-0" title="Remover">
+                        <button type="button" onClick={() => handleRemovePendingFile(idx)} className="p-2 text-[#d1d1d1] hover:text-red-500 transition ml-4 flex-shrink-0" title="Remover">
                           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                           </svg>

@@ -159,7 +159,7 @@ function DetailField({ label, field, isDate, currentValue, onSave, required, inv
 
   return (
     <div>
-      <label className="block text-[10px] text-[#666666] uppercase font-semibold mb-0.5">
+      <label className="block text-[10px] text-[#b3b3b3] uppercase font-semibold mb-0.5">
         {label}{required && <span className="text-red-500"> *</span>}
       </label>
       <input
@@ -803,14 +803,14 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
         {/* Header */}
         <div className="border-b border-[#1f1f1f] px-5 py-3">
           <h2 className="text-base font-semibold text-white">Visualizar dados para importação</h2>
-          <p className="text-xs text-[#666666]">
+          <p className="text-xs text-[#b3b3b3]">
             {checkingDedup
               ? 'Consultando código de barras...'
               : `Revise os registros e selecione quais deseja importar (${selectedRows.size} de ${getTotalRecords()} selecionado(s)) — clique em uma linha para editar`}
           </p>
           {(xmlsOrigem.length > 0 || dataWithInstalments.length > 0) && (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 mt-1 text-xs">
-              {xmlsOrigem.length > 0 && <span className="text-[#666666]">Arquivo{xmlsOrigem.length > 1 ? 's' : ''}:</span>}
+              {xmlsOrigem.length > 0 && <span className="text-[#b3b3b3]">Arquivo{xmlsOrigem.length > 1 ? 's' : ''}:</span>}
               {xmlsOrigem.map((file, i) => (
                 <button
                   key={`${file.name}-${i}`}
@@ -858,7 +858,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
         {/* Tabela compacta */}
         <div className="flex-1 overflow-y-auto">
           {/* Cabeçalho fixo */}
-          <div className="sticky top-0 z-10 flex items-center gap-2 px-4 py-1 bg-[#111111] border-b border-[#1f1f1f] text-[10px] font-semibold text-[#666666] uppercase tracking-wider">
+          <div className="sticky top-0 z-10 flex items-center gap-2 px-4 py-1 bg-[#111111] border-b border-[#1f1f1f] text-[10px] font-semibold text-[#b3b3b3] uppercase tracking-wider">
             <div className="w-4 flex-shrink-0" />
             <div className="w-[58px] flex-shrink-0">Emissão</div>
             <div className="w-[90px] flex-shrink-0">Número</div>
@@ -870,7 +870,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
 
           {!checkingDedup && dataWithInstalments.length === 0 && (
             <div className="h-32 flex items-center justify-center text-center">
-              <p className="text-sm text-[#666666]">Nenhum registro novo para importar — todos já existem no sistema.</p>
+              <p className="text-sm text-[#b3b3b3]">Nenhum registro novo para importar — todos já existem no sistema.</p>
             </div>
           )}
 
@@ -896,7 +896,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
                     className="w-3 h-3 cursor-pointer accent-white flex-shrink-0"
                   />
                   {/* Emissão */}
-                  <div className={`w-[58px] flex-shrink-0 ${dataInexistente(record.EMISSAO) ? 'text-red-400 font-semibold' : 'text-[#a3a3a3]'}`}>{formatarDataBrasileira(record.EMISSAO) || '—'}</div>
+                  <div className={`w-[58px] flex-shrink-0 ${dataInexistente(record.EMISSAO) ? 'text-red-400 font-semibold' : 'text-[#d1d1d1]'}`}>{formatarDataBrasileira(record.EMISSAO) || '—'}</div>
                   {/* Número */}
                   <div className="w-[90px] flex-shrink-0 text-white font-mono truncate">{record.NUM_TITULO || '—'}</div>
                   {/* Vencimento */}
@@ -923,7 +923,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
                         newSelected.delete(rowId)
                         setSelectedRows(newSelected)
                       }}
-                      className="text-[#666666] hover:text-red-400 transition"
+                      className="text-[#b3b3b3] hover:text-red-400 transition"
                       title="Excluir registro"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -937,13 +937,13 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
                           const currentRecord = dataWithInstalments[itemIdx]._records[0]
                           setInstalmentModal({ itemIdx, item: { ...dataWithInstalments[itemIdx], ...currentRecord } })
                         }}
-                        className="text-[#666666] hover:text-white transition text-base leading-none"
+                        className="text-[#b3b3b3] hover:text-white transition text-base leading-none"
                         title="Adicionar parcelas"
                       >+</button>
                     )}
                     {/* Anexar (só 1ª parcela) */}
                     {recordIdx === 0 && (
-                      <label className="cursor-pointer text-[#666666] hover:text-white transition" title="Anexar arquivo">
+                      <label className="cursor-pointer text-[#b3b3b3] hover:text-white transition" title="Anexar arquivo">
                         <input
                           type="file"
                           accept=".pdf,.xlsx,.xls,.xml"
@@ -977,7 +977,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
               onChange={toggleAll}
               className="w-4 h-4 cursor-pointer accent-white"
             />
-            <span className="text-sm text-[#666666]">Selecionar todos</span>
+            <span className="text-sm text-[#b3b3b3]">Selecionar todos</span>
           </label>
           <div className="flex gap-3">
             {relatorioPDF && (
@@ -1010,13 +1010,13 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
           >
             <div className="px-5 py-3 border-b border-[#2a2a2a] flex items-center justify-between">
               <h3 className="text-sm font-semibold text-white">Editar Registro</h3>
-              <button onClick={() => setDetailPopup(null)} className="text-[#666666] hover:text-white transition text-lg">✕</button>
+              <button onClick={() => setDetailPopup(null)} className="text-[#b3b3b3] hover:text-white transition text-lg">✕</button>
             </div>
 
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {/* Dados da Parcela */}
               <div>
-                <p className="text-[10px] text-[#444444] uppercase font-semibold mb-2 border-b border-[#1f1f1f] pb-1">Título</p>
+                <p className="text-[10px] text-[#a2a2a2] uppercase font-semibold mb-2 border-b border-[#1f1f1f] pb-1">Título</p>
                 <div className="grid grid-cols-2 gap-3">
                   <DetailField label="Emissão" field="EMISSAO" isDate currentValue={detailEditData.EMISSAO} onSave={saveDetailField} />
                   <DetailField label="Número" field="NUM_TITULO" currentValue={detailEditData.NUM_TITULO} onSave={saveDetailField} />
@@ -1028,7 +1028,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
 
               {/* Dados do Sacado */}
               <div>
-                <p className="text-[10px] text-[#444444] uppercase font-semibold mb-2 border-b border-[#1f1f1f] pb-1">Sacado</p>
+                <p className="text-[10px] text-[#a2a2a2] uppercase font-semibold mb-2 border-b border-[#1f1f1f] pb-1">Sacado</p>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="col-span-2"><DetailField label="Nome" field="SACADO_NOME" currentValue={detailEditData.SACADO_NOME} onSave={saveDetailField} /></div>
                   <DetailField label="CPF/CNPJ" field="SACADO_CIC" currentValue={detailEditData.SACADO_CIC} onSave={saveDetailField} />
@@ -1051,9 +1051,9 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
               {/* Avalista */}
               <div>
                 <div className="flex items-center justify-between mb-2 border-b border-[#1f1f1f] pb-1">
-                  <p className="text-[10px] text-[#444444] uppercase font-semibold">Avalista</p>
+                  <p className="text-[10px] text-[#a2a2a2] uppercase font-semibold">Avalista</p>
                   {emitentePopup && (
-                    <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-[#a3a3a3]" title={`Usar o emissor da NF como avalista: ${nomeAvalistaEmitente(emitentePopup)}`}>
+                    <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-[#d1d1d1]" title={`Usar o emissor da NF como avalista: ${nomeAvalistaEmitente(emitentePopup)}`}>
                       <input
                         type="checkbox"
                         checked={avalistaEmitente}
@@ -1073,7 +1073,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
               {/* Anexos (se houver) */}
               {arquivosAnexados[detailPopup.itemIdx]?.length > 0 && (
                 <div>
-                  <p className="text-[10px] text-[#444444] uppercase font-semibold mb-2 border-b border-[#1f1f1f] pb-1">Arquivos Anexados</p>
+                  <p className="text-[10px] text-[#a2a2a2] uppercase font-semibold mb-2 border-b border-[#1f1f1f] pb-1">Arquivos Anexados</p>
                   <div className="flex flex-wrap gap-1">
                     {arquivosAnexados[detailPopup.itemIdx].map((file, fileIdx) => (
                       <div key={fileIdx} className="inline-flex items-center gap-1 px-2 py-1 bg-[#1a7f1a] text-white rounded text-xs">
@@ -1110,7 +1110,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
             className="w-full text-left px-4 py-3 border border-[#2a2a2a] rounded hover:bg-[#1a1a1a] hover:border-white transition"
           >
             <span className="block text-sm font-semibold text-white">NF {numeroNF(item)} — {item._records.length} parcela{item._records.length > 1 ? 's' : ''}</span>
-            <span className="block text-xs text-[#a3a3a3] font-mono mt-0.5">{resumoParcelas(item)}</span>
+            <span className="block text-xs text-[#d1d1d1] font-mono mt-0.5">{resumoParcelas(item)}</span>
           </button>
         )
         return (
@@ -1123,7 +1123,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
                 <p className="text-[#d4d4d4]">As NFs têm quantidade de parcelas ou vencimentos diferentes. De qual NF puxar a quantidade de parcelas e os vencimentos?</p>
                 {opcao(alvo, 'alvo')}
                 {opcao(novo, 'novo')}
-                <p className="text-[11px] text-[#666666]">O valor da outra NF é somado às parcelas escolhidas (dividido igualmente).</p>
+                <p className="text-[11px] text-[#b3b3b3]">O valor da outra NF é somado às parcelas escolhidas (dividido igualmente).</p>
                 <div className="flex justify-end pt-1">
                   <button onClick={() => setUniaoPendente(null)} className="px-4 py-1.5 text-xs text-white border border-[#2a2a2a] rounded hover:bg-[#1a1a1a] transition">
                     Cancelar
@@ -1146,7 +1146,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
               <p className="text-[#d4d4d4]">
                 O {dataPendente.rotulo} <span className="text-red-400 font-mono font-semibold">{dataPendente.valor}</span> não existe no calendário.
               </p>
-              <p className="text-xs text-[#888888]">
+              <p className="text-xs text-[#c4c4c4]">
                 Título <span className="text-white font-mono">{dataPendente.titulo || '—'}</span>
                 {dataPendente.sacado ? <> — {dataPendente.sacado}</> : null}
               </p>
@@ -1166,7 +1166,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
                 </button>
               </div>
               {datasInexistentes.length > 1 && (
-                <p className="text-[11px] text-[#666666]">Mais {datasInexistentes.length - 1} data(s) inexistente(s) para ajustar em seguida.</p>
+                <p className="text-[11px] text-[#b3b3b3]">Mais {datasInexistentes.length - 1} data(s) inexistente(s) para ajustar em seguida.</p>
               )}
             </div>
           </div>

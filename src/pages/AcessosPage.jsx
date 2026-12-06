@@ -172,14 +172,14 @@ export default function AcessosPage() {
     <div className="flex-1 overflow-y-auto">
       <div className="max-w-lg">
         <h1 className="text-lg font-semibold text-white mb-1">Acessos</h1>
-        <p className="text-sm text-[#a3a3a3] mb-6">
+        <p className="text-sm text-[#d1d1d1] mb-6">
           Defina a senha de login (Supabase Auth) de uma conta cadastrada em CONTAS.
           Use uma conta por vez, no seu ritmo.
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-4 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg p-6">
           <div>
-            <label className="block text-xs font-medium text-[#a3a3a3] mb-1.5">Conta</label>
+            <label className="block text-xs font-medium text-[#d1d1d1] mb-1.5">Conta</label>
             <select
               value={contaId}
               onChange={(e) => handleSelectConta(e.target.value)}
@@ -198,35 +198,35 @@ export default function AcessosPage() {
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-[#a3a3a3] mb-1.5">E-mail</label>
+            <label className="block text-xs font-medium text-[#d1d1d1] mb-1.5">E-mail</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="email@exemplo.com"
-              className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] outline-none focus:border-white transition text-sm"
+              className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-medium text-[#a3a3a3] mb-1.5">Nova senha</label>
+              <label className="block text-xs font-medium text-[#d1d1d1] mb-1.5">Nova senha</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] outline-none focus:border-white transition text-sm"
+                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#a3a3a3] mb-1.5">Confirmar senha</label>
+              <label className="block text-xs font-medium text-[#d1d1d1] mb-1.5">Confirmar senha</label>
               <input
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] outline-none focus:border-white transition text-sm"
+                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
               />
             </div>
           </div>
@@ -254,7 +254,7 @@ export default function AcessosPage() {
 
         <div className="mt-6 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg p-6">
           <h2 className="text-sm font-semibold text-white mb-1">Provisionamento em massa</h2>
-          <p className="text-xs text-[#a3a3a3] mb-4">
+          <p className="text-xs text-[#d1d1d1] mb-4">
             Cria o acesso (senha padrão <span className="text-white">123456</span>) para toda conta de CONTAS que
             tenha e-mail e ainda não tenha login. Contas que já têm acesso não são alteradas. No primeiro login,
             o usuário é obrigado a trocar a senha antes de usar o sistema.
@@ -284,7 +284,7 @@ export default function AcessosPage() {
 
         <div className="mt-6 bg-[#0a0a0a] border border-red-900/40 rounded-lg p-6">
           <h2 className="text-sm font-semibold text-white mb-1">Resetar todas as senhas</h2>
-          <p className="text-xs text-[#a3a3a3] mb-4">
+          <p className="text-xs text-[#d1d1d1] mb-4">
             Redefine a senha de <span className="text-white">todas</span> as contas com e-mail para{' '}
             <span className="text-white">123456</span> — inclusive as que já têm acesso. Use só quando necessário
             (ex: senhas desconhecidas/quebradas). No próximo login, todo mundo é obrigado a trocar a senha.

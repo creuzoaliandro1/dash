@@ -621,7 +621,7 @@ export default function SincronizarPage() {
     else exportarVisaoExcel(cruzViewDef, cruzSelRows, `${nome}.xlsx`)
   }
 
-  const th = 'text-left px-3 py-2 font-semibold text-[#a3a3a3] uppercase text-xs whitespace-nowrap'
+  const th = 'text-left px-3 py-2 font-semibold text-[#d1d1d1] uppercase text-xs whitespace-nowrap'
   const td = 'px-3 py-2 whitespace-nowrap border-t border-[#1f1f1f]'
   const thc = 'cursor-pointer select-none hover:text-white'
 
@@ -630,14 +630,14 @@ export default function SincronizarPage() {
       <div className="flex items-center justify-between mb-4">
         <div>
           <h1 className="text-xl font-semibold">Sincronizar</h1>
-          <p className="text-sm text-[#a3a3a3]">
+          <p className="text-sm text-[#d1d1d1]">
             OPEITE (exceto STATUS DC) ·{' '}
             {firebirdConfig.enabled
               ? <span className="text-green-400">Firebird</span>
               : <span className="text-yellow-400">Supabase (Firebird desativado)</span>}
-            {loading && <span className="text-[#666666]"> · carregando {progresso} registros…</span>}
-            {!loading && <span className="text-[#666666]"> · {rawRows.length} carregados · {rowsOrdenados.length} exibidos</span>}
-            {enriching && <span className="text-[#666666]"> · buscando nomes…</span>}
+            {loading && <span className="text-[#b3b3b3]"> · carregando {progresso} registros…</span>}
+            {!loading && <span className="text-[#b3b3b3]"> · {rawRows.length} carregados · {rowsOrdenados.length} exibidos</span>}
+            {enriching && <span className="text-[#b3b3b3]"> · buscando nomes…</span>}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -690,30 +690,30 @@ export default function SincronizarPage() {
       {showFiltro && (
         <div className="mb-4 p-4 bg-[#111111] border border-[#1f1f1f] rounded-lg grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
           <div>
-            <label className="block text-xs text-[#666666] uppercase mb-1">Vencimento (DT_VENCI)</label>
+            <label className="block text-xs text-[#b3b3b3] uppercase mb-1">Vencimento (DT_VENCI)</label>
             <div className="flex gap-2">
               <input type="date" value={f.vencDe} onChange={(e) => setF({ ...f, vencDe: e.target.value })} className="bg-[#0a0a0a] border border-[#2a2a2a] rounded px-2 py-1 w-full" />
               <input type="date" value={f.vencAte} onChange={(e) => setF({ ...f, vencAte: e.target.value })} className="bg-[#0a0a0a] border border-[#2a2a2a] rounded px-2 py-1 w-full" />
             </div>
           </div>
           <div>
-            <label className="block text-xs text-[#666666] uppercase mb-1">Lançamento (DT_LANCA)</label>
+            <label className="block text-xs text-[#b3b3b3] uppercase mb-1">Lançamento (DT_LANCA)</label>
             <div className="flex gap-2">
               <input type="date" value={f.lancaDe} onChange={(e) => setF({ ...f, lancaDe: e.target.value })} className="bg-[#0a0a0a] border border-[#2a2a2a] rounded px-2 py-1 w-full" />
               <input type="date" value={f.lancaAte} onChange={(e) => setF({ ...f, lancaAte: e.target.value })} className="bg-[#0a0a0a] border border-[#2a2a2a] rounded px-2 py-1 w-full" />
             </div>
           </div>
           <div>
-            <label className="block text-xs text-[#666666] uppercase mb-1">Nº Lançamento (intervalo)</label>
+            <label className="block text-xs text-[#b3b3b3] uppercase mb-1">Nº Lançamento (intervalo)</label>
             <div className="flex gap-2">
               <input type="number" placeholder="de" value={f.numDe} onChange={(e) => setF({ ...f, numDe: e.target.value })} className="bg-[#0a0a0a] border border-[#2a2a2a] rounded px-2 py-1 w-full" />
               <input type="number" placeholder="até" value={f.numAte} onChange={(e) => setF({ ...f, numAte: e.target.value })} className="bg-[#0a0a0a] border border-[#2a2a2a] rounded px-2 py-1 w-full" />
             </div>
           </div>
           <div className="sm:col-span-3 flex items-center justify-between">
-            <label className="flex items-center gap-2 text-[#a3a3a3]">
+            <label className="flex items-center gap-2 text-[#d1d1d1]">
               <input type="checkbox" checked={f.debitavel} onChange={(e) => setF({ ...f, debitavel: e.target.checked })} />
-              Debitável <span className="text-[#666666]">(desmarcado = só sem linha digitável)</span>
+              Debitável <span className="text-[#b3b3b3]">(desmarcado = só sem linha digitável)</span>
             </label>
             <button onClick={() => setF(F0)} className="px-3 py-1 rounded bg-[#1a1a1a] border border-[#2a2a2a] hover:bg-[#222]">Limpar</button>
           </div>
@@ -762,10 +762,10 @@ export default function SincronizarPage() {
           <div className="flex items-center justify-between px-6 py-4 border-b border-[#1f1f1f]">
             <div>
               <h2 className="text-xl font-semibold">Sincronizar</h2>
-              <p className="text-sm text-[#a3a3a3]">
+              <p className="text-sm text-[#d1d1d1]">
                 capt_registrado com vencimento diferente da OPEITE (Dt Novo; se vazio, Dt Venci)
-                {cruzando && <span className="text-[#666666]"> · carregando…</span>}
-                {!cruzando && <span className="text-[#666666]"> · {cruzRows.length} registro(s) · {cruzSelRows.length} selecionado(s)</span>}
+                {cruzando && <span className="text-[#b3b3b3]"> · carregando…</span>}
+                {!cruzando && <span className="text-[#b3b3b3]"> · {cruzRows.length} registro(s) · {cruzSelRows.length} selecionado(s)</span>}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -840,9 +840,9 @@ export default function SincronizarPage() {
             <div className="flex items-center justify-between px-4 py-3 border-b border-[#1f1f1f]">
               <div>
                 <h2 className="text-white font-semibold">Registros com prorrogação</h2>
-                <p className="text-xs text-[#666666]">OPEITE STATUS=PR com vencimento em capt_registrado diferente do novo vencimento (por Nº de lançamento) · {prRegistros.length} registro(s)</p>
+                <p className="text-xs text-[#b3b3b3]">OPEITE STATUS=PR com vencimento em capt_registrado diferente do novo vencimento (por Nº de lançamento) · {prRegistros.length} registro(s)</p>
               </div>
-              <button onClick={() => setShowProrrogacao(false)} className="text-[#666666] hover:text-white text-2xl leading-none">×</button>
+              <button onClick={() => setShowProrrogacao(false)} className="text-[#b3b3b3] hover:text-white text-2xl leading-none">×</button>
             </div>
             <div className="overflow-auto flex-1">
               <table className="w-full text-sm">
@@ -891,7 +891,7 @@ export default function SincronizarPage() {
               </table>
             </div>
             <div className="flex items-center justify-between px-4 py-3 border-t border-[#1f1f1f]">
-              <span className="text-xs text-[#666666]">{prSel.filter(Boolean).length} selecionado(s)</span>
+              <span className="text-xs text-[#b3b3b3]">{prSel.filter(Boolean).length} selecionado(s)</span>
               <div className="flex gap-2">
                 <button onClick={() => setShowProrrogacao(false)} className="px-3 py-2 rounded border border-[#2a2a2a] text-sm hover:bg-[#1a1a1a]">Fechar</button>
                 <button onClick={exportarProrrogacao} disabled={prSel.filter(Boolean).length === 0}
@@ -908,9 +908,9 @@ export default function SincronizarPage() {
             <div className="flex items-center justify-between px-4 py-3 border-b border-[#1f1f1f]">
               <div>
                 <h2 className="text-white font-semibold">Remessa Prorrogação (CNAB400 · alteração)</h2>
-                <p className="text-xs text-[#666666]">Altera o vencimento (ocorrência 06) · 1 arquivo .rem/.zip por conta · edite a nova data se necessário</p>
+                <p className="text-xs text-[#b3b3b3]">Altera o vencimento (ocorrência 06) · 1 arquivo .rem/.zip por conta · edite a nova data se necessário</p>
               </div>
-              <button onClick={() => !gerandoRem && setShowRemessaPR(false)} className="text-[#666666] hover:text-white text-2xl leading-none">×</button>
+              <button onClick={() => !gerandoRem && setShowRemessaPR(false)} className="text-[#b3b3b3] hover:text-white text-2xl leading-none">×</button>
             </div>
             <div className="overflow-auto flex-1">
               <table className="w-full text-sm">
@@ -961,7 +961,7 @@ export default function SincronizarPage() {
               </table>
             </div>
             <div className="flex items-center justify-between px-4 py-3 border-t border-[#1f1f1f]">
-              <span className="text-xs text-[#666666]">{remRows.filter((r) => r.sel).length} selecionado(s) · gera 1 .zip por conta</span>
+              <span className="text-xs text-[#b3b3b3]">{remRows.filter((r) => r.sel).length} selecionado(s) · gera 1 .zip por conta</span>
               <div className="flex gap-2">
                 <button onClick={() => setShowRemessaPR(false)} disabled={gerandoRem} className="px-3 py-2 rounded border border-[#2a2a2a] text-sm hover:bg-[#1a1a1a] disabled:opacity-50">Fechar</button>
                 <button onClick={gerarRemessaProrrogacao} disabled={gerandoRem || remRows.filter((r) => r.sel).length === 0}

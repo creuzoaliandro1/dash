@@ -77,7 +77,7 @@ export default function TrocaCedentePage() {
       <div className="flex items-start justify-between mb-6 gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white">Troca Cedente</h1>
-          <p className="text-sm text-[#a3a3a3] mt-1 max-w-2xl">
+          <p className="text-sm text-[#d1d1d1] mt-1 max-w-2xl">
             Importe o Relatório de Gestão de Boletos Negociados (BMP). Os registros são gravados em
             <span className="text-white"> capt_troca_cedente</span>: duplicados são ignorados e linhas alteradas são atualizadas.
             O bairro é resolvido a partir de capt_boletos / capt_registrado usando a linha digitável / nosso número.
@@ -90,7 +90,7 @@ export default function TrocaCedentePage() {
             disabled={importando}
             className={`flex items-center gap-2 px-4 h-10 text-sm font-medium rounded transition ${
               importando
-                ? 'bg-[#1a1a1a] text-[#666666] border border-[#2a2a2a] cursor-not-allowed'
+                ? 'bg-[#1a1a1a] text-[#b3b3b3] border border-[#2a2a2a] cursor-not-allowed'
                 : 'bg-white text-black hover:bg-[#e5e5e5]'
             }`}
           >
@@ -104,16 +104,16 @@ export default function TrocaCedentePage() {
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar por nosso número, pagador, cidade, bairro, título..."
-          className="w-80 max-w-full bg-[#0f0f0f] border border-[#2a2a2a] rounded px-3 h-9 text-sm text-white placeholder-[#666666] focus:outline-none focus:border-[#3a3a3a]"
+          className="w-80 max-w-full bg-[#0f0f0f] border border-[#2a2a2a] rounded px-3 h-9 text-sm text-white placeholder-[#b3b3b3] focus:outline-none focus:border-[#3a3a3a]"
         />
-        <span className="text-xs text-[#666666]">
+        <span className="text-xs text-[#b3b3b3]">
           {filtrados.length} registro(s){termo ? ` de ${registros.length}` : ''}
         </span>
       </div>
 
       <div className="border border-[#1f1f1f] rounded overflow-auto max-h-[calc(100vh-240px)]">
         <table className="w-full text-[12px] text-left border-collapse">
-          <thead className="sticky top-0 bg-[#111111] text-[#a3a3a3]">
+          <thead className="sticky top-0 bg-[#111111] text-[#d1d1d1]">
             <tr>
               {COLS.map((h) => (
                 <th key={h} className="px-3 py-2 whitespace-nowrap font-medium border-b border-[#1f1f1f]">{h}</th>
@@ -122,23 +122,23 @@ export default function TrocaCedentePage() {
           </thead>
           <tbody>
             {loading ? (
-              <tr><td colSpan={COLS.length} className="px-3 py-6 text-center text-[#666666]">Carregando...</td></tr>
+              <tr><td colSpan={COLS.length} className="px-3 py-6 text-center text-[#b3b3b3]">Carregando...</td></tr>
             ) : filtrados.length === 0 ? (
-              <tr><td colSpan={COLS.length} className="px-3 py-6 text-center text-[#666666]">Nenhum registro. Importe um arquivo Excel para começar.</td></tr>
+              <tr><td colSpan={COLS.length} className="px-3 py-6 text-center text-[#b3b3b3]">Nenhum registro. Importe um arquivo Excel para começar.</td></tr>
             ) : (
               filtrados.map((r) => (
                 <tr key={r.id} className="hover:bg-[#0f0f0f] border-b border-[#161616]">
                   <td className="px-3 py-1.5 whitespace-nowrap text-white">{r.nosso_numero || '—'}</td>
-                  <td className="px-3 py-1.5 whitespace-nowrap text-[#a3a3a3]">{r.numero_documento || '—'}</td>
-                  <td className="px-3 py-1.5 whitespace-nowrap text-[#a3a3a3] max-w-[220px] truncate" title={r.nome_pagador || ''}>{r.nome_pagador || '—'}</td>
-                  <td className="px-3 py-1.5 whitespace-nowrap text-[#a3a3a3]">{[r.cidade_pagador, r.uf_pagador].filter(Boolean).join(' / ') || '—'}</td>
-                  <td className="px-3 py-1.5 whitespace-nowrap text-[#a3a3a3]">{r.bairro || '—'}</td>
-                  <td className="px-3 py-1.5 whitespace-nowrap text-[#a3a3a3]">{r.valor_titulo || '—'}</td>
-                  <td className="px-3 py-1.5 whitespace-nowrap text-[#a3a3a3]">{r.data_vencimento || '—'}</td>
-                  <td className="px-3 py-1.5 whitespace-nowrap text-[#a3a3a3]">{r.status_boleto || '—'}</td>
-                  <td className="px-3 py-1.5 whitespace-nowrap text-[#a3a3a3] max-w-[200px] truncate" title={r.status_negociacao || ''}>{r.status_negociacao || '—'}</td>
-                  <td className="px-3 py-1.5 whitespace-nowrap text-[#a3a3a3]">{r.cod_cedente_titular || '—'}</td>
-                  <td className="px-3 py-1.5 whitespace-nowrap text-[#666666]">{fmtData(r.updated_at)}</td>
+                  <td className="px-3 py-1.5 whitespace-nowrap text-[#d1d1d1]">{r.numero_documento || '—'}</td>
+                  <td className="px-3 py-1.5 whitespace-nowrap text-[#d1d1d1] max-w-[220px] truncate" title={r.nome_pagador || ''}>{r.nome_pagador || '—'}</td>
+                  <td className="px-3 py-1.5 whitespace-nowrap text-[#d1d1d1]">{[r.cidade_pagador, r.uf_pagador].filter(Boolean).join(' / ') || '—'}</td>
+                  <td className="px-3 py-1.5 whitespace-nowrap text-[#d1d1d1]">{r.bairro || '—'}</td>
+                  <td className="px-3 py-1.5 whitespace-nowrap text-[#d1d1d1]">{r.valor_titulo || '—'}</td>
+                  <td className="px-3 py-1.5 whitespace-nowrap text-[#d1d1d1]">{r.data_vencimento || '—'}</td>
+                  <td className="px-3 py-1.5 whitespace-nowrap text-[#d1d1d1]">{r.status_boleto || '—'}</td>
+                  <td className="px-3 py-1.5 whitespace-nowrap text-[#d1d1d1] max-w-[200px] truncate" title={r.status_negociacao || ''}>{r.status_negociacao || '—'}</td>
+                  <td className="px-3 py-1.5 whitespace-nowrap text-[#d1d1d1]">{r.cod_cedente_titular || '—'}</td>
+                  <td className="px-3 py-1.5 whitespace-nowrap text-[#b3b3b3]">{fmtData(r.updated_at)}</td>
                 </tr>
               ))
             )}

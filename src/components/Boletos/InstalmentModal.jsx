@@ -174,7 +174,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
           <div className="mt-3 flex items-end gap-4">
             {/* Data (1º vencimento) */}
             <div className="flex-1">
-              <label className="block text-xs text-[#666666] uppercase font-semibold mb-1 text-center">Data (1º venc.)</label>
+              <label className="block text-xs text-[#b3b3b3] uppercase font-semibold mb-1 text-center">Data (1º venc.)</label>
               <input
                 type="text"
                 value={baseDate}
@@ -185,7 +185,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
             </div>
             {/* Valor total */}
             <div className="flex-1">
-              <label className="block text-xs text-[#666666] uppercase font-semibold mb-1 text-center">Valor total</label>
+              <label className="block text-xs text-[#b3b3b3] uppercase font-semibold mb-1 text-center">Valor total</label>
               <input
                 type="text"
                 value={typeof totalValue === 'number'
@@ -203,7 +203,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
             </div>
             {/* Quantidade de Parcelas */}
             <div className="flex-1">
-              <label className="block text-xs text-[#666666] uppercase font-semibold mb-1 text-center">Qtd. de Parcelas</label>
+              <label className="block text-xs text-[#b3b3b3] uppercase font-semibold mb-1 text-center">Qtd. de Parcelas</label>
               <input
                 type="number"
                 min="1"
@@ -251,7 +251,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                   </label>
 
                   {/* Separador */}
-                  <span className="text-[#333333] select-none">|</span>
+                  <span className="text-[#999999] select-none">|</span>
 
                   {/* Opção: Mesmo dia do mês */}
                   <label className="flex items-center gap-2 cursor-pointer flex-1">
@@ -285,7 +285,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                 <h4 className="text-white font-semibold">Parcelas Calculadas</h4>
                 <button
                   onClick={() => { setInstalments([]); setHasCalculated(false) }}
-                  className="text-[#666666] hover:text-white text-sm transition"
+                  className="text-[#b3b3b3] hover:text-white text-sm transition"
                 >
                   ← Voltar
                 </button>
@@ -302,7 +302,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                       className="cursor-pointer hover:opacity-80 transition"
                       onClick={() => handleEditInstalment(idx, 'number', inst.number)}
                     >
-                      <p className="text-[#666666] text-xs uppercase mb-1">Número</p>
+                      <p className="text-[#b3b3b3] text-xs uppercase mb-1">Número</p>
                       {editingInstalment === `${idx}-number` ? (
                         <input
                           ref={inputRef}
@@ -321,7 +321,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                       className="cursor-pointer hover:opacity-80 transition"
                       onClick={() => handleEditInstalment(idx, 'value', inst.value)}
                     >
-                      <p className="text-[#666666] text-xs uppercase mb-1">Valor</p>
+                      <p className="text-[#b3b3b3] text-xs uppercase mb-1">Valor</p>
                       {editingInstalment === `${idx}-value` ? (
                         <input
                           ref={inputRef}
@@ -341,7 +341,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                       className="cursor-pointer hover:opacity-80 transition"
                       onClick={() => handleEditInstalment(idx, 'dueDate', inst.dueDate)}
                     >
-                      <p className="text-[#666666] text-xs uppercase mb-1">Vencimento</p>
+                      <p className="text-[#b3b3b3] text-xs uppercase mb-1">Vencimento</p>
                       {editingInstalment === `${idx}-dueDate` ? (
                         <input
                           ref={inputRef}
@@ -357,7 +357,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
                       )}
                     </div>
                     <div>
-                      <p className="text-[#666666] text-xs uppercase mb-1">Parcela</p>
+                      <p className="text-[#b3b3b3] text-xs uppercase mb-1">Parcela</p>
                       <p className="text-white">{inst.installmentIndex} de {instalments.length}</p>
                     </div>
                   </div>
@@ -365,7 +365,7 @@ export default function InstalmentModal({ item, onConfirm, onCancel }) {
               ))}
 
               <div className="pt-4 border-t border-[#1f1f1f]">
-                <p className="text-sm text-[#a3a3a3]">
+                <p className="text-sm text-[#d1d1d1]">
                   Total: R$ {instalments.reduce((sum, inst) => sum + inst.value, 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} em {instalments.length} parcela{instalments.length > 1 ? 's' : ''}
                 </p>
               </div>

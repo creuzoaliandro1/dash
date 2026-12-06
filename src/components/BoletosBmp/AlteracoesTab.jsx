@@ -64,7 +64,7 @@ function ConsultarAlteracoesCard() {
         <div className="mt-5 overflow-auto max-h-[420px]">
           <table className="w-full text-xs border-collapse">
             <thead>
-              <tr className="border-b border-[#2a2a2a] text-[#a3a3a3] text-left">
+              <tr className="border-b border-[#2a2a2a] text-[#d1d1d1] text-left">
                 <th className="py-2 pr-3">Código</th>
                 <th className="py-2 pr-3">Situação</th>
                 <th className="py-2 pr-3">Vencimento</th>
@@ -154,27 +154,27 @@ function UltimaAlteracaoCard() {
       {ultima && (
         <div className="mt-5 grid grid-cols-2 md:grid-cols-3 gap-3 text-xs">
           <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
-            <div className="text-[#a3a3a3] mb-1">Código</div>
+            <div className="text-[#d1d1d1] mb-1">Código</div>
             <div className="text-white">{ultima?.codigo ?? '—'}</div>
           </div>
           <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
-            <div className="text-[#a3a3a3] mb-1">Situação</div>
+            <div className="text-[#d1d1d1] mb-1">Situação</div>
             <div className="text-white">{ultima?.situacao ?? '—'}</div>
           </div>
           <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
-            <div className="text-[#a3a3a3] mb-1">Vencimento</div>
+            <div className="text-[#d1d1d1] mb-1">Vencimento</div>
             <div className="text-white">{formatData(ultima?.dtVencTit)}</div>
           </div>
           <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
-            <div className="text-[#a3a3a3] mb-1">Valor do título</div>
+            <div className="text-[#d1d1d1] mb-1">Valor do título</div>
             <div className="text-white">{formatMoeda(ultima?.vlrTit)}</div>
           </div>
           <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
-            <div className="text-[#a3a3a3] mb-1">Data do movimento</div>
+            <div className="text-[#d1d1d1] mb-1">Data do movimento</div>
             <div className="text-white">{formatDataHora(ultima?.dtMovto)}</div>
           </div>
           <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
-            <div className="text-[#a3a3a3] mb-1">Mensagem</div>
+            <div className="text-[#d1d1d1] mb-1">Mensagem</div>
             <div className="text-white">{ultima?.msgSituacao ?? '—'}</div>
           </div>
         </div>

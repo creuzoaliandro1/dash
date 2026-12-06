@@ -247,12 +247,12 @@ export default function RemessasPage() {
   const SortTh = ({ label, sortKey, align }) => (
     <th
       onClick={() => toggleSort(sortKey)}
-      className={`px-4 py-3 font-medium cursor-pointer select-none hover:text-[#a3a3a3] transition ${align === 'right' ? 'text-right' : ''}`}
+      className={`px-4 py-3 font-medium cursor-pointer select-none hover:text-[#d1d1d1] transition ${align === 'right' ? 'text-right' : ''}`}
       title="Ordenar por esta coluna"
     >
       <span className={`inline-flex items-center gap-1 ${align === 'right' ? 'justify-end' : ''}`}>
         {label}
-        <span className={`text-[10px] leading-none ${sortConfig.key === sortKey ? 'text-white' : 'text-[#3a3a3a]'}`}>
+        <span className={`text-[10px] leading-none ${sortConfig.key === sortKey ? 'text-white' : 'text-[#9d9d9d]'}`}>
           {sortConfig.key === sortKey ? (sortConfig.dir === 'asc' ? '▲' : '▼') : '↕'}
         </span>
       </span>
@@ -265,11 +265,11 @@ export default function RemessasPage() {
       <div className="flex items-center justify-between mb-2">
         <div>
           <h1 className="text-2xl font-bold text-white">Remessas</h1>
-          <p className="text-sm text-[#666666] mt-1">Arquivos de remessa CNAB400 (.REM) gerados — download individual ou em .zip</p>
+          <p className="text-sm text-[#b3b3b3] mt-1">Arquivos de remessa CNAB400 (.REM) gerados — download individual ou em .zip</p>
         </div>
         <button
           onClick={load}
-          className="px-3 py-2 text-xs text-[#a3a3a3] hover:text-white border border-[#2a2a2a] rounded transition"
+          className="px-3 py-2 text-xs text-[#d1d1d1] hover:text-white border border-[#2a2a2a] rounded transition"
           title="Recarregar"
         >
           Atualizar
@@ -284,9 +284,9 @@ export default function RemessasPage() {
             placeholder="Buscar por arquivo, cedente ou código..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+            className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
           />
-          <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#b3b3b3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
@@ -310,7 +310,7 @@ export default function RemessasPage() {
               <div className="fixed inset-0 z-10" onClick={() => setOpenFilterMenu(false)} />
               <div className="absolute right-0 mt-1 w-72 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg shadow-lg z-20 p-3 flex flex-col gap-3">
                 <div>
-                  <label className="block text-[11px] text-[#666666] mb-1">Cedente</label>
+                  <label className="block text-[11px] text-[#b3b3b3] mb-1">Cedente</label>
                   <select
                     value={cedenteFilter}
                     onChange={(e) => setCedenteFilter(e.target.value)}
@@ -323,14 +323,14 @@ export default function RemessasPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[11px] text-[#666666] mb-1">Período (data de envio)</label>
+                  <label className="block text-[11px] text-[#b3b3b3] mb-1">Período (data de envio)</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="date" value={dataIni} onChange={(e) => setDataIni(e.target.value)}
                       className="flex-1 px-2 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition"
                       title="Data início"
                     />
-                    <span className="text-[#666666] text-xs">até</span>
+                    <span className="text-[#b3b3b3] text-xs">até</span>
                     <input
                       type="date" value={dataFim} onChange={(e) => setDataFim(e.target.value)}
                       className="flex-1 px-2 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition"
@@ -341,7 +341,7 @@ export default function RemessasPage() {
                 {activeFilters > 0 && (
                   <button
                     onClick={() => { setCedenteFilter(''); setDataIni(''); setDataFim('') }}
-                    className="self-start px-2 py-1 text-xs text-[#a3a3a3] hover:text-white transition"
+                    className="self-start px-2 py-1 text-xs text-[#d1d1d1] hover:text-white transition"
                   >
                     Limpar filtros
                   </button>
@@ -352,7 +352,7 @@ export default function RemessasPage() {
         </div>
 
         {(searchTerm || activeFilters > 0) && (
-          <button onClick={handleLimpar} className="px-3 py-2 text-xs text-[#a3a3a3] hover:text-white transition whitespace-nowrap">Limpar tudo</button>
+          <button onClick={handleLimpar} className="px-3 py-2 text-xs text-[#d1d1d1] hover:text-white transition whitespace-nowrap">Limpar tudo</button>
         )}
 
         {/* Ações */}
@@ -382,16 +382,16 @@ export default function RemessasPage() {
       </div>
 
       {/* Contagem */}
-      <div className="text-xs text-[#666666]">
+      <div className="text-xs text-[#b3b3b3]">
         {loading ? 'Carregando...' : `${filtradas.length} remessa(s)`}
-        {selectedRows.size > 0 && <span className="text-[#a3a3a3]"> · {selectedRows.size} selecionada(s)</span>}
+        {selectedRows.size > 0 && <span className="text-[#d1d1d1]"> · {selectedRows.size} selecionada(s)</span>}
       </div>
 
       {/* Tabela */}
       <div className="flex-1 min-h-0 overflow-auto border border-[#1f1f1f] rounded-lg">
         <table className="w-full text-sm">
           <thead className="sticky top-0 bg-[#0a0a0a] z-10">
-            <tr className="text-left text-[#666666] border-b border-[#1f1f1f]">
+            <tr className="text-left text-[#b3b3b3] border-b border-[#1f1f1f]">
               <th className="px-4 py-3 w-10">
                 <input
                   type="checkbox"
@@ -410,7 +410,7 @@ export default function RemessasPage() {
           </thead>
           <tbody>
             {!loading && pagina.length === 0 && (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-[#666666]">Nenhuma remessa encontrada.</td></tr>
+              <tr><td colSpan={6} className="px-4 py-8 text-center text-[#b3b3b3]">Nenhuma remessa encontrada.</td></tr>
             )}
             {pagina.map((r) => (
               <tr key={r.ID} className={`border-b border-[#141414] hover:bg-[#111111] transition ${selectedRows.has(r.ID) ? 'bg-[#0d0d0d]' : ''}`}>
@@ -424,12 +424,12 @@ export default function RemessasPage() {
                 </td>
                 <td className="px-4 py-2.5 font-mono text-white whitespace-nowrap">{r.ARQUIVO_REMESSA || '—'}</td>
                 <td className="px-4 py-2.5 text-[#e5e5e5]">
-                  {nomeCedente(r.CONTA) || <span className="text-[#666666]">—</span>}
-                  {r.CONTA ? <span className="text-[#666666] ml-2 text-xs font-mono">{r.CONTA}</span> : null}
+                  {nomeCedente(r.CONTA) || <span className="text-[#b3b3b3]">—</span>}
+                  {r.CONTA ? <span className="text-[#b3b3b3] ml-2 text-xs font-mono">{r.CONTA}</span> : null}
                 </td>
-                <td className="px-4 py-2.5 text-[#a3a3a3] whitespace-nowrap">{formatDataHora(r.DATA_ENVIO || r.DATA_REMESSA)}</td>
+                <td className="px-4 py-2.5 text-[#d1d1d1] whitespace-nowrap">{formatDataHora(r.DATA_ENVIO || r.DATA_REMESSA)}</td>
                 <td className="px-4 py-2.5">
-                  <span className="px-2 py-0.5 rounded text-xs bg-[#111111] border border-[#2a2a2a] text-[#a3a3a3]">{r.STATUS || '—'}</span>
+                  <span className="px-2 py-0.5 rounded text-xs bg-[#111111] border border-[#2a2a2a] text-[#d1d1d1]">{r.STATUS || '—'}</span>
                 </td>
                 <td className="px-4 py-2.5 text-right">
                   {r.CAMINHO_STORAGE ? (
@@ -441,7 +441,7 @@ export default function RemessasPage() {
                       {baixando === r.ID ? 'Baixando...' : 'Baixar .REM'}
                     </button>
                   ) : (
-                    <span className="text-xs text-[#666666]">sem arquivo</span>
+                    <span className="text-xs text-[#b3b3b3]">sem arquivo</span>
                   )}
                 </td>
               </tr>
@@ -452,7 +452,7 @@ export default function RemessasPage() {
 
       {/* Paginação */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-between text-xs text-[#a3a3a3]">
+        <div className="flex items-center justify-between text-xs text-[#d1d1d1]">
           <span>Página {page} de {totalPages}</span>
           <div className="flex gap-2">
             <button

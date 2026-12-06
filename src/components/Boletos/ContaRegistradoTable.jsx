@@ -498,9 +498,9 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
           placeholder="Buscar por nosso número, seu número, documento, pagador, CPF/CNPJ, status…"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="flex-1 px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+          className="flex-1 px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
         />
-        <span className="text-xs text-[#666666] whitespace-nowrap">
+        <span className="text-xs text-[#b3b3b3] whitespace-nowrap">
           {loading ? 'carregando…' : `${filtrados.length} de ${registros.length} registro(s)`}
         </span>
 
@@ -536,22 +536,22 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
               <div className="fixed inset-0 z-10" onClick={() => setShowFilter(false)} />
               <div className="absolute right-0 mt-1 z-20 w-80 max-h-[32rem] overflow-auto bg-[#0f0f0f] border border-[#2a2a2a] rounded-md shadow-lg p-3">
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-[11px] uppercase tracking-wider text-[#666666]">Filtros</p>
+                  <p className="text-[11px] uppercase tracking-wider text-[#b3b3b3]">Filtros</p>
                   {filtrosAtivos > 0 && (
-                    <button type="button" onClick={limparFiltros} className="text-[11px] text-[#a3a3a3] hover:text-white">
+                    <button type="button" onClick={limparFiltros} className="text-[11px] text-[#d1d1d1] hover:text-white">
                       Limpar
                     </button>
                   )}
                 </div>
 
-                <p className="text-[11px] text-[#a3a3a3] mb-1">Conta</p>
+                <p className="text-[11px] text-[#d1d1d1] mb-1">Conta</p>
                 <input
                   type="text"
                   list="conta-capt-contas"
                   placeholder="Digite ou selecione (ex.: 0964630-Carretão)"
                   value={contaFiltro}
                   onChange={(e) => setContaFiltro(e.target.value)}
-                  className="w-full px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs placeholder-[#666666] focus:border-white outline-none"
+                  className="w-full px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs placeholder-[#b3b3b3] focus:border-white outline-none"
                 />
                 <datalist id="conta-capt-contas">
                   {contasDisponiveis.map((c) => (
@@ -559,17 +559,17 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                   ))}
                 </datalist>
 
-                <p className="text-[11px] text-[#a3a3a3] mt-3 mb-1">Data de registro</p>
+                <p className="text-[11px] text-[#d1d1d1] mt-3 mb-1">Data de registro</p>
                 <div className="flex items-center gap-1.5">
                   <input type="date" value={inclusaoDe} onChange={(e) => setInclusaoDe(e.target.value)} className={inputData} />
-                  <span className="text-[11px] text-[#666666]">até</span>
+                  <span className="text-[11px] text-[#b3b3b3]">até</span>
                   <input type="date" value={inclusaoAte} onChange={(e) => setInclusaoAte(e.target.value)} className={inputData} />
                 </div>
 
-                <p className="text-[11px] text-[#a3a3a3] mt-3 mb-1">Data de emissão</p>
+                <p className="text-[11px] text-[#d1d1d1] mt-3 mb-1">Data de emissão</p>
                 <div className="flex items-center gap-1.5">
                   <input type="date" value={emissaoDe} onChange={(e) => setEmissaoDe(e.target.value)} className={inputData} />
-                  <span className="text-[11px] text-[#666666]">até</span>
+                  <span className="text-[11px] text-[#b3b3b3]">até</span>
                   <input type="date" value={emissaoAte} onChange={(e) => setEmissaoAte(e.target.value)} className={inputData} />
                 </div>
 
@@ -583,16 +583,16 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                   />
                   Num Lançamento
                 </label>
-                <p className="text-[11px] text-[#666666] mt-2 leading-snug">
+                <p className="text-[11px] text-[#b3b3b3] mt-2 leading-snug">
                   {filtrarComNumLanca
                     ? 'Marcado: mostra todos os registros importados.'
                     : 'Desmarcado: mostra só os sem Nº Lançamento.'}
                 </p>
                 <div className="my-2 border-t border-[#1f1f1f]" />
-                <p className="text-[11px] uppercase tracking-wider text-[#666666] mb-2">Status do boleto</p>
+                <p className="text-[11px] uppercase tracking-wider text-[#b3b3b3] mb-2">Status do boleto</p>
                 <div className="flex flex-col gap-1.5">
                   {statusDisponiveis.length === 0 && (
-                    <span className="text-[11px] text-[#666666]">Sem dados.</span>
+                    <span className="text-[11px] text-[#b3b3b3]">Sem dados.</span>
                   )}
                   {statusDisponiveis.map((st) => (
                     <label key={st || '(vazio)'} className="flex items-center gap-2 cursor-pointer text-sm text-white">
@@ -685,12 +685,12 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                   <button
                     type="button"
                     onClick={() => { setSelecionados(new Set()); setShowAcoes(false) }}
-                    className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm text-[#a3a3a3] rounded hover:bg-[#1a1a1a] transition"
+                    className="w-full flex items-center gap-2 px-3 py-2 text-left text-sm text-[#d1d1d1] rounded hover:bg-[#1a1a1a] transition"
                   >
                     Limpar seleção
                   </button>
                 )}
-                <p className="text-[11px] text-[#666666] px-3 py-1">{selecionados.size} selecionado(s)</p>
+                <p className="text-[11px] text-[#b3b3b3] px-3 py-1">{selecionados.size} selecionado(s)</p>
               </div>
             </>
           )}
@@ -698,7 +698,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
       </div>
 
       {syncMsg && (
-        <div className="text-xs text-[#a3a3a3] -mt-1">{syncMsg}</div>
+        <div className="text-xs text-[#d1d1d1] -mt-1">{syncMsg}</div>
       )}
 
       {/* Card: títulos da remessa de troca de cedente importada */}
@@ -713,7 +713,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                 <p className="text-sm text-white font-medium truncate">
                   Remessa de troca de cedente — {remessa.cedenteNome || 'cedente'}
                 </p>
-                <p className="text-[11px] text-[#a3a3a3]">
+                <p className="text-[11px] text-[#d1d1d1]">
                   {remessa.arquivo} · Conta {contaLabel} · {remessa.titulos.length} título(s) · {brl(total)} ·{' '}
                   <span className={encontrados === remessa.titulos.length ? 'text-emerald-400' : 'text-amber-400'}>
                     {encontrados} de {remessa.titulos.length} encontrado(s) e selecionado(s)
@@ -734,7 +734,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                   type="button"
                   onClick={fecharRemessa}
                   title="Fechar"
-                  className="text-[#a3a3a3] hover:text-white text-lg leading-none px-1"
+                  className="text-[#d1d1d1] hover:text-white text-lg leading-none px-1"
                 >
                   ×
                 </button>
@@ -743,7 +743,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
             <div className="max-h-48 overflow-auto border border-[#1f1f1f] rounded">
               <table className="w-full text-xs text-white border-collapse">
                 <thead className="sticky top-0 bg-[#141414]">
-                  <tr className="text-left text-[#a3a3a3]">
+                  <tr className="text-left text-[#d1d1d1]">
                     <th className="px-2 py-1.5 font-semibold">Seq.</th>
                     <th className="px-2 py-1.5 font-semibold">Nosso número</th>
                     <th className="px-2 py-1.5 font-semibold">Seu número</th>
@@ -788,11 +788,11 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
 
       <div className="flex-1 min-h-0 overflow-auto bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg">
         {loading ? (
-          <div className="flex items-center justify-center h-full text-[#666666] text-sm">Carregando registros…</div>
+          <div className="flex items-center justify-center h-full text-[#b3b3b3] text-sm">Carregando registros…</div>
         ) : error ? (
-          <div className="flex items-center justify-center h-full text-[#a3a3a3] text-sm px-6 text-center">Erro ao carregar: {error}</div>
+          <div className="flex items-center justify-center h-full text-[#d1d1d1] text-sm px-6 text-center">Erro ao carregar: {error}</div>
         ) : filtrados.length === 0 ? (
-          <div className="flex items-center justify-center h-full text-[#666666] text-sm px-6 text-center">
+          <div className="flex items-center justify-center h-full text-[#b3b3b3] text-sm px-6 text-center">
             {registros.length === 0
               ? 'Nenhum registro em capt_registrado. Importe o Relatório de Gestão de Boletos (Excel) pelo card acima.'
               : 'Nenhum registro corresponde à busca.'}
@@ -814,7 +814,7 @@ export default function ContaRegistradoTable({ reloadKey = 0, contaData = null }
                     key={c.key}
                     onClick={() => toggleSort(c.key)}
                     title="Ordenar"
-                    className="text-left font-semibold text-[#a3a3a3] px-3 py-2 border-b border-[#2a2a2a] whitespace-nowrap cursor-pointer select-none hover:text-white"
+                    className="text-left font-semibold text-[#d1d1d1] px-3 py-2 border-b border-[#2a2a2a] whitespace-nowrap cursor-pointer select-none hover:text-white"
                   >
                     <span className="inline-flex items-center gap-1">
                       {c.label}

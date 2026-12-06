@@ -165,7 +165,7 @@ export default function ContaCaptUpload({ onShowPreview }) {
         <div className="space-y-3">
           <div className="flex justify-center">
             <svg
-              className={`w-12 h-12 transition ${isDragging ? 'text-white' : 'text-[#666666]'}`}
+              className={`w-12 h-12 transition ${isDragging ? 'text-white' : 'text-[#b3b3b3]'}`}
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -182,14 +182,14 @@ export default function ContaCaptUpload({ onShowPreview }) {
           {isLoading ? (
             <>
               <p className="text-white font-medium">Processando arquivo...</p>
-              <p className="text-[#666666] text-sm">Por favor, aguarde</p>
+              <p className="text-[#b3b3b3] text-sm">Por favor, aguarde</p>
             </>
           ) : (
             <>
               <p className="text-white font-medium">
                 Arraste um arquivo Excel aqui ou clique para selecionar
               </p>
-              <p className="text-[#666666] text-sm">
+              <p className="text-[#b3b3b3] text-sm">
                 Formatos aceitos: .xlsx, .xls
               </p>
             </>
@@ -206,7 +206,7 @@ export default function ContaCaptUpload({ onShowPreview }) {
 
       {/* Info Card */}
       <div className="p-4 bg-[#111111] border border-[#2a2a2a] rounded">
-        <p className="text-[#a3a3a3] text-sm">
+        <p className="text-[#d1d1d1] text-sm">
           <strong>ℹ️ Dica:</strong> Use o relatório de gestão de boletos exportado da Capt Capital.
           O sistema irá mapear automaticamente os campos e permitir revisão antes de importar.
         </p>

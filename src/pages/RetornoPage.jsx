@@ -319,7 +319,7 @@ const ocorrenciaBadge = (cod) => {
   if (['06', '17'].includes(cod)) return 'bg-blue-900/40 text-blue-400 border-blue-800'
   if (cod === '11') return 'bg-yellow-900/40 text-yellow-400 border-yellow-800'
   if (['09', '10'].includes(cod)) return 'bg-orange-900/40 text-orange-400 border-orange-800'
-  return 'bg-[#1a1a1a] text-[#a3a3a3] border-[#2a2a2a]'
+  return 'bg-[#1a1a1a] text-[#d1d1d1] border-[#2a2a2a]'
 }
 
 // ─── Formatadores ──────────────────────────────────────────────────────────────
@@ -1096,12 +1096,12 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-white">Retorno CNAB400</h1>
-          <p className="text-sm text-[#666666] mt-1">Processamento de arquivos de retorno BMP MoneyPlus</p>
+          <p className="text-sm text-[#b3b3b3] mt-1">Processamento de arquivos de retorno BMP MoneyPlus</p>
         </div>
         {isMaster && (
           <button
             onClick={() => setShowDownloadRet(true)}
-            className="p-2 text-[#a3a3a3] hover:text-white border border-[#2a2a2a] hover:border-[#444444] rounded transition"
+            className="p-2 text-[#d1d1d1] hover:text-white border border-[#2a2a2a] hover:border-[#444444] rounded transition"
             title="Baixar arquivos de retorno (.RET) salvos"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -1114,7 +1114,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
 
       {/* Upload — restrito a usuários Master */}
       {!isMaster && (
-        <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg px-6 py-3 text-xs text-[#666666]">
+        <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg px-6 py-3 text-xs text-[#b3b3b3]">
           Apenas usuários Master podem anexar/importar arquivos de retorno.
         </div>
       )}
@@ -1128,12 +1128,12 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
         } ${loading ? 'opacity-50 pointer-events-none' : ''}`}
       >
         <div className="flex items-center gap-4">
-          <svg className="w-5 h-5 text-[#666666] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+          <svg className="w-5 h-5 text-[#b3b3b3] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
           </svg>
           <div className="flex-1 min-w-0">
             <span className="text-white font-semibold text-sm">Importar Arquivo(s) de Retorno</span>
-            <span className="text-[#666666] text-xs ml-2 hidden sm:inline">
+            <span className="text-[#b3b3b3] text-xs ml-2 hidden sm:inline">
               Arraste um ou mais .RET (ou um .ZIP com .RET) ou clique em Selecionar
             </span>
           </div>
@@ -1158,14 +1158,14 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
           <div className="mt-3 flex flex-wrap gap-2 max-h-[50vh] overflow-y-auto">
             {arquivos.map((a) => (
               <div key={a.key || a.nome} className="flex items-center gap-2 bg-[#111111] border border-[#2a2a2a] rounded px-2.5 py-1">
-                <svg className="w-3 h-3 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg className="w-3 h-3 text-[#b3b3b3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
                 <span className="text-white text-xs">{a.nome}</span>
-                <span className="text-[#555555] text-xs">({a.registros.length} reg.)</span>
+                <span className="text-[#aaaaaa] text-xs">({a.registros.length} reg.)</span>
                 <button
                   onClick={() => removerArquivo(a.key || a.nome)}
-                  className="text-[#555555] hover:text-white transition ml-1"
+                  className="text-[#aaaaaa] hover:text-white transition ml-1"
                   title="Remover"
                 >
                   ×
@@ -1195,26 +1195,26 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
         <div className="shrink-0 flex flex-wrap gap-3 max-h-[25vh] overflow-y-auto">
           {arquivos.map((a) => (
             <div key={a.key || a.nome} className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg px-4 py-2 flex flex-col min-w-0">
-              <span className="text-[10px] text-[#666666] uppercase tracking-wider truncate max-w-[160px]" title={a.nome}>{a.nome}</span>
+              <span className="text-[10px] text-[#b3b3b3] uppercase tracking-wider truncate max-w-[160px]" title={a.nome}>{a.nome}</span>
               <div className="flex items-center gap-3 mt-0.5">
                 <span className="text-white text-xs font-medium">{a.registros.length} registros</span>
                 {a.header?.dataGravacao && (
-                  <span className="text-[#666666] text-xs">{formatDataBR(parseDDMMAA(a.header.dataGravacao))}</span>
+                  <span className="text-[#b3b3b3] text-xs">{formatDataBR(parseDDMMAA(a.header.dataGravacao))}</span>
                 )}
               </div>
               {a.header?.nomeCedente && (
-                <span className="text-[#555555] text-xs truncate max-w-[180px]">{a.header.nomeCedente}</span>
+                <span className="text-[#aaaaaa] text-xs truncate max-w-[180px]">{a.header.nomeCedente}</span>
               )}
             </div>
           ))}
           {ocorrenciasPresentes.map(cod => (
             <div key={cod} className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg px-4 py-2 flex flex-col">
-              <span className="text-[10px] text-[#666666] uppercase tracking-wider whitespace-nowrap">{OCORRENCIAS[cod] || `Ocorr. ${cod}`}</span>
+              <span className="text-[10px] text-[#b3b3b3] uppercase tracking-wider whitespace-nowrap">{OCORRENCIAS[cod] || `Ocorr. ${cod}`}</span>
               <span className={`text-xs font-bold mt-0.5 ${
                 cod === '02' ? 'text-green-400' :
                 ['03','24'].includes(cod) ? 'text-red-400' :
                 ['06','17'].includes(cod) ? 'text-blue-400' :
-                cod === '11' ? 'text-yellow-400' : 'text-[#a3a3a3]'
+                cod === '11' ? 'text-yellow-400' : 'text-[#d1d1d1]'
               }`}>{contadores[cod]}</span>
             </div>
           ))}
@@ -1230,9 +1230,9 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
               placeholder="Buscar por nome, título, nosso número..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] focus:border-white outline-none transition text-sm"
+              className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white outline-none transition text-sm"
             />
-            <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#b3b3b3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
           </div>
@@ -1359,52 +1359,52 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                       />
                     </td>
                     {multiArquivo && (
-                      <td className="text-[#555555] truncate max-w-[100px]" title={r.arquivoNome}>
+                      <td className="text-[#aaaaaa] truncate max-w-[100px]" title={r.arquivoNome}>
                         {r.arquivoNome.replace(/\.[^.]+$/, '')}
                       </td>
                     )}
-                    <td className="text-[#555555] font-mono">{r.sequencial}</td>
-                    <td className="text-[#a3a3a3] font-mono">{txtDash(r.tipoSacado)}</td>
-                    <td className="text-[#a3a3a3] font-mono">{txtDash(r.contaCedente)}</td>
-                    <td className="text-[#a3a3a3] font-mono">{txtDash(r.carteiraRet)}</td>
-                    <td className="text-[#a3a3a3] font-mono">{r.nossoNumeroBD}</td>
+                    <td className="text-[#aaaaaa] font-mono">{r.sequencial}</td>
+                    <td className="text-[#d1d1d1] font-mono">{txtDash(r.tipoSacado)}</td>
+                    <td className="text-[#d1d1d1] font-mono">{txtDash(r.contaCedente)}</td>
+                    <td className="text-[#d1d1d1] font-mono">{txtDash(r.carteiraRet)}</td>
+                    <td className="text-[#d1d1d1] font-mono">{r.nossoNumeroBD}</td>
                     <td className="font-mono">
                       {nl != null
                         ? <span className="text-green-400">{nl}</span>
-                        : (vinculos[key] ? <span className="text-[#555555]">—</span> : <span className="text-[#333333]"></span>)}
+                        : (vinculos[key] ? <span className="text-[#aaaaaa]">—</span> : <span className="text-[#999999]"></span>)}
                     </td>
                     <td className="max-w-xs truncate" title={r.nomeExibir}>
-                      <span className={r.achouNoDB ? 'text-white' : 'text-[#555555] italic'}>{r.nomeExibir}</span>
+                      <span className={r.achouNoDB ? 'text-white' : 'text-[#aaaaaa] italic'}>{r.nomeExibir}</span>
                     </td>
-                    <td className="text-[#a3a3a3] font-mono">{txtDash(r.numeroDocumento)}</td>
-                    <td className="text-[#a3a3a3] font-mono">{txtDash(r.nossoNumeroBanco)}</td>
+                    <td className="text-[#d1d1d1] font-mono">{txtDash(r.numeroDocumento)}</td>
+                    <td className="text-[#d1d1d1] font-mono">{txtDash(r.nossoNumeroBanco)}</td>
                     <td>
                       <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs border font-medium ${ocorrenciaBadge(r.codigoOcorrencia)}`}>
                         {r.codigoOcorrencia} {r.ocorrenciaDesc}
                       </span>
                     </td>
-                    <td className="text-[#a3a3a3]">{r.dataOcorrenciaFmt}</td>
-                    <td className="text-[#a3a3a3]">{r.vencimentoExibir}</td>
+                    <td className="text-[#d1d1d1]">{r.dataOcorrenciaFmt}</td>
+                    <td className="text-[#d1d1d1]">{r.vencimentoExibir}</td>
                     <td className="text-white font-mono !text-right">{r.valorExibir > 0 ? formatValorBR(r.valorExibir) : '—'}</td>
-                    <td className="text-[#a3a3a3] font-mono !text-right">{moneyDash(r.valorPago)}</td>
-                    <td className="text-[#a3a3a3] font-mono">{txtDash(r.bcoPgo)}</td>
-                    <td className="text-[#a3a3a3] font-mono">{txtDash(r.agenciaPgo)}</td>
-                    <td className="text-[#a3a3a3] font-mono !text-right">{moneyDash(r.despesaCob)}</td>
-                    <td className="text-[#a3a3a3] font-mono !text-right">{moneyDash(r.juros)}</td>
-                    <td className="text-[#a3a3a3] font-mono !text-right">{moneyDash(r.abatimento)}</td>
-                    <td className="text-[#a3a3a3] font-mono !text-right">{moneyDash(r.desconto)}</td>
-                    <td className="text-[#a3a3a3] font-mono !text-right">{moneyDash(r.mora)}</td>
-                    <td className="text-[#a3a3a3] font-mono !text-right">{moneyDash(r.outros)}</td>
-                    <td className="text-[#a3a3a3]">{formatDataBR(parseDDMMAA(r.dataCredito))}</td>
+                    <td className="text-[#d1d1d1] font-mono !text-right">{moneyDash(r.valorPago)}</td>
+                    <td className="text-[#d1d1d1] font-mono">{txtDash(r.bcoPgo)}</td>
+                    <td className="text-[#d1d1d1] font-mono">{txtDash(r.agenciaPgo)}</td>
+                    <td className="text-[#d1d1d1] font-mono !text-right">{moneyDash(r.despesaCob)}</td>
+                    <td className="text-[#d1d1d1] font-mono !text-right">{moneyDash(r.juros)}</td>
+                    <td className="text-[#d1d1d1] font-mono !text-right">{moneyDash(r.abatimento)}</td>
+                    <td className="text-[#d1d1d1] font-mono !text-right">{moneyDash(r.desconto)}</td>
+                    <td className="text-[#d1d1d1] font-mono !text-right">{moneyDash(r.mora)}</td>
+                    <td className="text-[#d1d1d1] font-mono !text-right">{moneyDash(r.outros)}</td>
+                    <td className="text-[#d1d1d1]">{formatDataBR(parseDDMMAA(r.dataCredito))}</td>
                     <td className="max-w-[200px] whitespace-normal">
                       {r.motivosDesc.length > 0 ? (
-                        <span className={['03','24','27','32'].includes(r.codigoOcorrencia) ? 'text-red-400' : 'text-[#a3a3a3]'}>
+                        <span className={['03','24','27','32'].includes(r.codigoOcorrencia) ? 'text-red-400' : 'text-[#d1d1d1]'}>
                           {r.motivosDesc.join(' · ')}
                         </span>
-                      ) : <span className="text-[#333333]">—</span>}
+                      ) : <span className="text-[#999999]">—</span>}
                     </td>
-                    <td className="text-[#a3a3a3] font-mono">{txtDash(r.avalistaCic)}</td>
-                    <td className="text-[#a3a3a3] max-w-[200px] truncate" title={r.avalistaNome}>{txtDash(r.avalistaNome)}</td>
+                    <td className="text-[#d1d1d1] font-mono">{txtDash(r.avalistaCic)}</td>
+                    <td className="text-[#d1d1d1] max-w-[200px] truncate" title={r.avalistaNome}>{txtDash(r.avalistaNome)}</td>
                   </tr>
                 )
               })}
@@ -1422,14 +1422,14 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
               </svg>
             </div>
-            <p className="text-[#666666] text-sm">Processando arquivo(s)...</p>
+            <p className="text-[#b3b3b3] text-sm">Processando arquivo(s)...</p>
           </div>
         </div>
       )}
 
       {/* Footer */}
       {todosRegistros.length > 0 && (
-        <div className="flex items-center justify-between text-xs text-[#666666] px-1">
+        <div className="flex items-center justify-between text-xs text-[#b3b3b3] px-1">
           <span>
             {lista.length} registro(s) exibido(s) de {todosRegistros.length} total
             {selectedRows.size > 0 && ` · ${selectedRows.size} selecionado(s)`}
@@ -1442,8 +1442,8 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-white">
-            Gravados em RET_CONTACAPT <span className="text-[#666666] font-normal">({retSalvos.length})</span>
-            {selSalvos.size > 0 && <span className="text-[#666666] font-normal"> · {selSalvos.size} sel.</span>}
+            Gravados em RET_CONTACAPT <span className="text-[#b3b3b3] font-normal">({retSalvos.length})</span>
+            {selSalvos.size > 0 && <span className="text-[#b3b3b3] font-normal"> · {selSalvos.size} sel.</span>}
           </h2>
           <div className="flex items-center gap-2">
             {/* Busca livre — filtra ao digitar em todas as colunas */}
@@ -1452,48 +1452,48 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
               value={buscaSalvos}
               onChange={(e) => setBuscaSalvos(e.target.value)}
               placeholder="Pesquisar..."
-              className="w-56 px-3 py-1 bg-[#111111] border border-[#2a2a2a] rounded text-white placeholder-[#666666] text-xs focus:border-white outline-none transition"
+              className="w-56 px-3 py-1 bg-[#111111] border border-[#2a2a2a] rounded text-white placeholder-[#b3b3b3] text-xs focus:border-white outline-none transition"
             />
             {/* Filtro */}
             <div className="relative">
               <button
                 onClick={() => setShowFiltroSalvos(v => !v)}
-                className="text-xs text-[#a3a3a3] hover:text-white border border-[#2a2a2a] rounded px-2.5 py-1 transition"
+                className="text-xs text-[#d1d1d1] hover:text-white border border-[#2a2a2a] rounded px-2.5 py-1 transition"
               >
                 Filtro ▾
               </button>
               {showFiltroSalvos && (
                 <div className="absolute right-0 mt-1 w-72 bg-[#111111] border border-[#2a2a2a] rounded-lg shadow-lg z-20 p-4 max-h-[70vh] overflow-y-auto">
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">Vencimento</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Vencimento</label>
                     <div className="flex gap-2">
                       <input type="date" value={svVencIni} onChange={(e) => setSvVencIni(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" title="Início" />
                       <input type="date" value={svVencFim} onChange={(e) => setSvVencFim(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" title="Final" />
                     </div>
                   </div>
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">Dt. Ocorrência</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Dt. Ocorrência</label>
                     <div className="flex gap-2">
                       <input type="date" value={svDtOcoIni} onChange={(e) => setSvDtOcoIni(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" title="Início" />
                       <input type="date" value={svDtOcoFim} onChange={(e) => setSvDtOcoFim(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" title="Final" />
                     </div>
                   </div>
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">Nº de Lançamento</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Nº de Lançamento</label>
                     <div className="flex gap-2">
                       <input type="number" value={svLancIni} onChange={(e) => setSvLancIni(e.target.value)} placeholder="De" className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" />
                       <input type="number" value={svLancFim} onChange={(e) => setSvLancFim(e.target.value)} placeholder="Até" className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" />
                     </div>
                   </div>
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">VR Título (R$)</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">VR Título (R$)</label>
                     <div className="flex gap-2">
                       <input type="number" step="0.01" value={svVrIni} onChange={(e) => setSvVrIni(e.target.value)} placeholder="Mín" className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" />
                       <input type="number" step="0.01" value={svVrFim} onChange={(e) => setSvVrFim(e.target.value)} placeholder="Máx" className="flex-1 px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition" />
                     </div>
                   </div>
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">Cedente</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Cedente</label>
                     <select value={svCedente} onChange={(e) => setSvCedente(e.target.value)} className="w-full px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition">
                       <option value="">Todos</option>
                       {svCedenteOptions.map(ced => {
@@ -1503,7 +1503,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                     </select>
                   </div>
                   <div className="mb-3">
-                    <label className="text-xs text-[#666666] uppercase font-semibold mb-1 block">Ocorrência</label>
+                    <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Ocorrência</label>
                     <select value={svOcorrencia} onChange={(e) => setSvOcorrencia(e.target.value)} className="w-full px-2 py-1.5 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition">
                       <option value="">Todas</option>
                       {svOcorrenciaOptions.map(cod => (
@@ -1516,11 +1516,11 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                       <input type="checkbox" checked={filtroLanc} onChange={(e) => setFiltroLanc(e.target.checked)} className="w-4 h-4 cursor-pointer accent-white" />
                       <span className="text-xs text-white">Lançamento</span>
                     </label>
-                    <p className="text-[10px] text-[#666666] mt-1">Desmarque para ver só os registros SEM Nº de Lançamento.</p>
+                    <p className="text-[10px] text-[#b3b3b3] mt-1">Desmarque para ver só os registros SEM Nº de Lançamento.</p>
                   </div>
                   <button
                     onClick={() => { setSvVencIni(''); setSvVencFim(''); setSvDtOcoIni(''); setSvDtOcoFim(''); setSvLancIni(''); setSvLancFim(''); setSvVrIni(''); setSvVrFim(''); setSvCedente(''); setSvOcorrencia(''); setBuscaSalvos(''); setFiltroLanc(true) }}
-                    className="w-full px-3 py-1.5 text-xs text-[#666666] border border-[#2a2a2a] rounded hover:text-white hover:border-[#444444] transition"
+                    className="w-full px-3 py-1.5 text-xs text-[#b3b3b3] border border-[#2a2a2a] rounded hover:text-white hover:border-[#444444] transition"
                   >
                     Limpar filtros
                   </button>
@@ -1530,16 +1530,16 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
             <div className="relative">
               <button
                 onClick={() => setOpenSalvosMenu(o => !o)}
-                className="text-xs text-[#a3a3a3] hover:text-white border border-[#2a2a2a] rounded px-2.5 py-1 transition"
+                className="text-xs text-[#d1d1d1] hover:text-white border border-[#2a2a2a] rounded px-2.5 py-1 transition"
               >
                 {gerandoNR ? 'Gerando remessas...' : 'Ações ▾'}
               </button>
-              {gerandoNR && <div className="absolute right-0 mt-1 w-72 bg-[#111111] border border-[#2a2a2a] rounded-lg shadow-lg z-20 px-3 py-2 text-xs text-[#a3a3a3]">{gerandoNR}</div>}
+              {gerandoNR && <div className="absolute right-0 mt-1 w-72 bg-[#111111] border border-[#2a2a2a] rounded-lg shadow-lg z-20 px-3 py-2 text-xs text-[#d1d1d1]">{gerandoNR}</div>}
               {openSalvosMenu && !gerandoNR && (
                 <div className="absolute right-0 mt-1 w-56 bg-[#111111] border border-[#2a2a2a] rounded-lg shadow-lg z-20">
                   <button
                     onClick={gerarPdfSalvos}
-                    className="block w-full text-left px-3 py-2 text-xs text-[#a3a3a3] hover:bg-[#1a1a1a] hover:text-white transition"
+                    className="block w-full text-left px-3 py-2 text-xs text-[#d1d1d1] hover:bg-[#1a1a1a] hover:text-white transition"
                   >
                     📄 Gerar PDF {selSalvos.size > 0 ? `(${selSalvos.size} sel.)` : '(todos)'}
                   </button>
@@ -1547,7 +1547,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                     <button
                       onClick={gerarNovasRemessasSalvos}
                       disabled={!!gerandoNR}
-                      className="block w-full text-left px-3 py-2 text-xs text-[#a3a3a3] hover:bg-[#1a1a1a] hover:text-white transition disabled:opacity-50"
+                      className="block w-full text-left px-3 py-2 text-xs text-[#d1d1d1] hover:bg-[#1a1a1a] hover:text-white transition disabled:opacity-50"
                       title="Gera um arquivo .REM por conta com os títulos marcados e baixa tudo num único .zip"
                     >
                       📦 Gerar novas remessas ({selSalvos.size} sel.)
@@ -1560,7 +1560,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
               <button
                 onClick={() => setOpenSyncMenu(o => !o)}
                 disabled={vincTitVal || vincVencTit || vincLancDig}
-                className="text-xs text-[#a3a3a3] hover:text-white border border-[#2a2a2a] rounded px-2.5 py-1 transition disabled:opacity-50"
+                className="text-xs text-[#d1d1d1] hover:text-white border border-[#2a2a2a] rounded px-2.5 py-1 transition disabled:opacity-50"
               >
                 {(vincTitVal || vincVencTit || vincLancDig) ? 'Vinculando...' : 'Sincronizar ▾'}
               </button>
@@ -1569,7 +1569,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                   <button
                     onClick={() => { setOpenSyncMenu(false); handleVincTitVal() }}
                     disabled={vincTitVal}
-                    className="block w-full text-left px-3 py-2 text-xs text-[#a3a3a3] hover:bg-[#1a1a1a] hover:text-white transition disabled:opacity-50"
+                    className="block w-full text-left px-3 py-2 text-xs text-[#d1d1d1] hover:bg-[#1a1a1a] hover:text-white transition disabled:opacity-50"
                     title="Vincular NUM_LANCA por Valor + Nº Título (para registros sem lançamento)"
                   >
                     {vincTitVal ? 'Vinculando...' : 'Num Tit + Valor'}
@@ -1577,7 +1577,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                   <button
                     onClick={() => { setOpenSyncMenu(false); handleVincVencTit() }}
                     disabled={vincVencTit}
-                    className="block w-full text-left px-3 py-2 text-xs text-[#a3a3a3] hover:bg-[#1a1a1a] hover:text-white transition disabled:opacity-50"
+                    className="block w-full text-left px-3 py-2 text-xs text-[#d1d1d1] hover:bg-[#1a1a1a] hover:text-white transition disabled:opacity-50"
                     title="Vincular NUM_LANCA por Vencimento + Nº Título (para registros sem lançamento)"
                   >
                     {vincVencTit ? 'Vinculando...' : 'Vencimento + Num Titulo'}
@@ -1585,7 +1585,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                   <button
                     onClick={handleNumLancaDigitavel}
                     disabled={vincLancDig}
-                    className="block w-full text-left px-3 py-2 text-xs text-[#a3a3a3] hover:bg-[#1a1a1a] hover:text-white transition disabled:opacity-50"
+                    className="block w-full text-left px-3 py-2 text-xs text-[#d1d1d1] hover:bg-[#1a1a1a] hover:text-white transition disabled:opacity-50"
                     title="Preenche NUM_LANCA (via Conta Capt e OPEITE), correntista, linha digitável, STATUS e Troca de Cedente dos registros gravados"
                   >
                     {vincLancDig ? 'Processando...' : 'Num Lançamento + Digitável'}
@@ -1595,7 +1595,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
             </div>
             <button
               onClick={loadSalvos}
-              className="text-xs text-[#a3a3a3] hover:text-white border border-[#2a2a2a] rounded px-2.5 py-1 transition"
+              className="text-xs text-[#d1d1d1] hover:text-white border border-[#2a2a2a] rounded px-2.5 py-1 transition"
             >
               {loadingSalvos ? 'Atualizando...' : 'Atualizar'}
             </button>
@@ -1619,7 +1619,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
             </thead>
             <tbody>
               {salvosOrdenados.length === 0 && (
-                <tr><td colSpan={15} className="px-1.5 py-3 text-center text-[#555555] text-[11px]">Nenhum registro gravado ainda.</td></tr>
+                <tr><td colSpan={15} className="px-1.5 py-3 text-center text-[#aaaaaa] text-[11px]">Nenhum registro gravado ainda.</td></tr>
               )}
               {salvosOrdenados.map((r, i) => {
                 const k = keySalvo(r)
@@ -1628,16 +1628,16 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                   <td className="px-1.5 py-1 leading-tight">
                     <input type="checkbox" checked={selSalvos.has(k)} onChange={() => toggleSelSalvo(k)} className="accent-green-500 cursor-pointer align-middle" />
                   </td>
-                  <td className="px-1.5 py-1 leading-tight font-mono text-[11px] whitespace-nowrap">{r.NUM_LANCA ? <span className="text-green-400">{r.NUM_LANCA}</span> : <span className="text-[#555555]">—</span>}</td>
-                  <td className="px-1.5 py-1 leading-tight text-[#a3a3a3] font-mono text-[11px] whitespace-nowrap">{(r.NOSSO_NUMERO || '').trim() || '—'}</td>
-                  <td className="px-1.5 py-1 leading-tight text-[#a3a3a3] font-mono text-[11px] whitespace-nowrap">{(r.NUM_TITULO || '').trim() || '—'}</td>
-                  <td className="px-1.5 py-1 leading-tight text-[#a3a3a3] text-[11px] whitespace-nowrap">{formatDataBR(r.VENCIMENTO)}</td>
+                  <td className="px-1.5 py-1 leading-tight font-mono text-[11px] whitespace-nowrap">{r.NUM_LANCA ? <span className="text-green-400">{r.NUM_LANCA}</span> : <span className="text-[#aaaaaa]">—</span>}</td>
+                  <td className="px-1.5 py-1 leading-tight text-[#d1d1d1] font-mono text-[11px] whitespace-nowrap">{(r.NOSSO_NUMERO || '').trim() || '—'}</td>
+                  <td className="px-1.5 py-1 leading-tight text-[#d1d1d1] font-mono text-[11px] whitespace-nowrap">{(r.NUM_TITULO || '').trim() || '—'}</td>
+                  <td className="px-1.5 py-1 leading-tight text-[#d1d1d1] text-[11px] whitespace-nowrap">{formatDataBR(r.VENCIMENTO)}</td>
                   <td className="px-1.5 py-1 leading-tight text-white font-mono text-right text-[11px] whitespace-nowrap">{r.VR_TITULO != null ? formatValorBR(r.VR_TITULO) : '—'}</td>
-                  <td className="px-1.5 py-1 leading-tight text-[#a3a3a3] font-mono text-[11px] whitespace-nowrap">{(r.CONTA_CEDENTE || '').trim() || '—'}</td>
-                  <td className="px-1.5 py-1 leading-tight text-[#a3a3a3] text-[11px] max-w-[110px] truncate" title={(r.NOME_CORRENTISTA || '').trim() || '—'}>{(r.NOME_CORRENTISTA || '').trim() || '—'}</td>
-                  <td className="px-1.5 py-1 leading-tight text-[#a3a3a3] font-mono text-[11px] whitespace-nowrap">{(r.CIC_CORRENTISTA || '').trim() || '—'}</td>
-                  <td className="px-1.5 py-1 leading-tight text-[#a3a3a3] text-[11px] max-w-[130px] truncate" title={(() => { const oc = (r.OCORRENCIA || '').trim(); return oc ? (OCORRENCIAS[oc] ? `${oc} - ${OCORRENCIAS[oc]}` : oc) : '—' })()}>{(() => { const oc = (r.OCORRENCIA || '').trim(); return oc ? (OCORRENCIAS[oc] ? `${oc} - ${OCORRENCIAS[oc]}` : oc) : '—' })()}</td>
-                  <td className="px-1.5 py-1 leading-tight text-[#a3a3a3] text-[11px] max-w-[150px]">
+                  <td className="px-1.5 py-1 leading-tight text-[#d1d1d1] font-mono text-[11px] whitespace-nowrap">{(r.CONTA_CEDENTE || '').trim() || '—'}</td>
+                  <td className="px-1.5 py-1 leading-tight text-[#d1d1d1] text-[11px] max-w-[110px] truncate" title={(r.NOME_CORRENTISTA || '').trim() || '—'}>{(r.NOME_CORRENTISTA || '').trim() || '—'}</td>
+                  <td className="px-1.5 py-1 leading-tight text-[#d1d1d1] font-mono text-[11px] whitespace-nowrap">{(r.CIC_CORRENTISTA || '').trim() || '—'}</td>
+                  <td className="px-1.5 py-1 leading-tight text-[#d1d1d1] text-[11px] max-w-[130px] truncate" title={(() => { const oc = (r.OCORRENCIA || '').trim(); return oc ? (OCORRENCIAS[oc] ? `${oc} - ${OCORRENCIAS[oc]}` : oc) : '—' })()}>{(() => { const oc = (r.OCORRENCIA || '').trim(); return oc ? (OCORRENCIAS[oc] ? `${oc} - ${OCORRENCIAS[oc]}` : oc) : '—' })()}</td>
+                  <td className="px-1.5 py-1 leading-tight text-[#d1d1d1] text-[11px] max-w-[150px]">
                     {(() => {
                       const ms = motivosDeLinha(r.MOTIVO, (r.OCORRENCIA || '').trim())
                       return ms.length ? ms.map((m, mi) => <div key={mi} className="truncate" title={m}>{m}</div>) : '—'
@@ -1646,18 +1646,18 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                   <td className="px-1.5 py-1 leading-tight text-[11px] whitespace-nowrap font-medium">
                     {(() => {
                       const st = (r.STATUS || '').trim()
-                      const cor = st === 'Pago' ? 'text-green-400' : st === 'Cancelado' ? 'text-red-400' : st === 'Registrado' ? 'text-blue-400' : 'text-[#555555]'
+                      const cor = st === 'Pago' ? 'text-green-400' : st === 'Cancelado' ? 'text-red-400' : st === 'Registrado' ? 'text-blue-400' : 'text-[#aaaaaa]'
                       return <span className={cor}>{st || '—'}</span>
                     })()}
                   </td>
-                  <td className="px-1.5 py-1 leading-tight text-[#666666] text-[11px] whitespace-nowrap">
+                  <td className="px-1.5 py-1 leading-tight text-[#b3b3b3] text-[11px] whitespace-nowrap">
                     {r.created_at ? new Date(r.created_at).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'}
                   </td>
-                  <td className="px-1.5 py-1 leading-tight text-[#a3a3a3] text-[11px] whitespace-nowrap">{opeiteStatusMap[String(r.NUM_LANCA || '').trim()] || '—'}</td>
+                  <td className="px-1.5 py-1 leading-tight text-[#d1d1d1] text-[11px] whitespace-nowrap">{opeiteStatusMap[String(r.NUM_LANCA || '').trim()] || '—'}</td>
                   <td className="px-1.5 py-1 leading-tight text-[11px] whitespace-nowrap">
                     {r.RETORNO
                       ? <button onClick={() => handleDownloadRet(r.ARQUIVO_KEY || r.RETORNO, r.RETORNO)} className="text-blue-400 hover:text-blue-300 hover:underline cursor-pointer" title={`Baixar ${r.RETORNO}`}>{(r.RETORNO || '').replace(/\.[^.]+$/, '')}</button>
-                      : <span className="text-[#555555]">—</span>}
+                      : <span className="text-[#aaaaaa]">—</span>}
                   </td>
                 </tr>
                 )

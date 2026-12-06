@@ -565,7 +565,7 @@ export default function RegistrarTab() {
       <div className="flex flex-wrap gap-2">
         <div className="flex-1 min-w-[320px]">
           <Card title="Recorrencia" description="Para boletos parcelados ou recorrentes.">
-            <label className="flex items-center gap-2 text-xs text-[#a3a3a3] mb-2">
+            <label className="flex items-center gap-2 text-xs text-[#d1d1d1] mb-2">
               <input type="checkbox" checked={recorrenciaAtiva} onChange={(e) => setRecorrenciaAtiva(e.target.checked)} disabled={loading} />
               Incluir recorrencia
             </label>
@@ -631,29 +631,29 @@ export default function RegistrarTab() {
           <div className="mt-2 space-y-2">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
               <div className="bg-[#111111] border border-[#2a2a2a] rounded-md p-2">
-                <p className="text-[11px] text-[#a3a3a3] mb-1">Codigo do boleto</p>
+                <p className="text-[11px] text-[#d1d1d1] mb-1">Codigo do boleto</p>
                 <p className="text-white text-sm font-medium break-all">{resultado.codigoBoleto ?? '-'}</p>
               </div>
               <div className="bg-[#111111] border border-[#2a2a2a] rounded-md p-2">
-                <p className="text-[11px] text-[#a3a3a3] mb-1">Nosso numero</p>
+                <p className="text-[11px] text-[#d1d1d1] mb-1">Nosso numero</p>
                 <p className="text-white text-sm font-medium break-all">{resultado.identdNossoNum ?? '-'}</p>
               </div>
               <div className="bg-[#111111] border border-[#2a2a2a] rounded-md p-2">
-                <p className="text-[11px] text-[#a3a3a3] mb-1">Numero do documento</p>
+                <p className="text-[11px] text-[#d1d1d1] mb-1">Numero do documento</p>
                 <p className="text-white text-sm font-medium break-all">{resultado.numDocTit ?? '-'}</p>
               </div>
               <div className="bg-[#111111] border border-[#2a2a2a] rounded-md p-2 col-span-2 md:col-span-3">
-                <p className="text-[11px] text-[#a3a3a3] mb-1">Codigo de barras</p>
+                <p className="text-[11px] text-[#d1d1d1] mb-1">Codigo de barras</p>
                 <p className="text-white text-sm font-medium break-all">{resultado.numCodBarras ?? '-'}</p>
               </div>
               <div className="bg-[#111111] border border-[#2a2a2a] rounded-md p-2 col-span-2 md:col-span-3">
-                <p className="text-[11px] text-[#a3a3a3] mb-1">Linha digitavel</p>
+                <p className="text-[11px] text-[#d1d1d1] mb-1">Linha digitavel</p>
                 <p className="text-white text-sm font-medium break-all">{resultado.numLinhaDigtvl ?? '-'}</p>
               </div>
             </div>
 
             <details className="bg-[#111111] border border-[#2a2a2a] rounded-md p-2">
-              <summary className="text-xs text-[#a3a3a3] cursor-pointer select-none">Resposta completa (JSON)</summary>
+              <summary className="text-xs text-[#d1d1d1] cursor-pointer select-none">Resposta completa (JSON)</summary>
               <pre className="mt-2 text-[11px] text-[#d4d4d4] whitespace-pre-wrap break-all">
                 {JSON.stringify(resultado.raw ?? resultado, null, 2)}
               </pre>

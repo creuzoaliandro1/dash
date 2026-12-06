@@ -116,7 +116,7 @@ export default function AtualizarTab() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold text-[#a3a3a3] uppercase mb-2">Dados do título</h3>
+            <h3 className="text-xs font-semibold text-[#d1d1d1] uppercase mb-2">Dados do título</h3>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               <Field label="Novo vencimento">
                 <input type="date" className={inputCls} value={form.dtVencimento} onChange={set('dtVencimento')} disabled={submitting} />
@@ -140,7 +140,7 @@ export default function AtualizarTab() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold text-[#a3a3a3] uppercase mb-2">Juros</h3>
+            <h3 className="text-xs font-semibold text-[#d1d1d1] uppercase mb-2">Juros</h3>
             <div className="grid grid-cols-2 gap-3">
               <Field label="Tipo de juros">
                 <select className={inputCls} value={form.tipoJuros} onChange={set('tipoJuros')} disabled={submitting}>
@@ -156,7 +156,7 @@ export default function AtualizarTab() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold text-[#a3a3a3] uppercase mb-2">Multa</h3>
+            <h3 className="text-xs font-semibold text-[#d1d1d1] uppercase mb-2">Multa</h3>
             <div className="grid grid-cols-2 gap-3">
               <Field label="Tipo de multa">
                 <select className={inputCls} value={form.tipoMulta} onChange={set('tipoMulta')} disabled={submitting}>
@@ -172,7 +172,7 @@ export default function AtualizarTab() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold text-[#a3a3a3] uppercase mb-2">Desconto</h3>
+            <h3 className="text-xs font-semibold text-[#d1d1d1] uppercase mb-2">Desconto</h3>
             <div className="grid grid-cols-3 gap-3">
               <Field label="Tipo de desconto">
                 <input className={inputCls} value={form.tipoDesconto} onChange={set('tipoDesconto')} disabled={submitting} placeholder="1, 2, 3..." />

@@ -34,7 +34,7 @@ export default function ContaCorrentePage() {
     }
   }, [])
 
-  if (carregando && !conta) return <p className="text-sm text-[#a3a3a3]">Carregando perfil...</p>
+  if (carregando && !conta) return <p className="text-sm text-[#d1d1d1]">Carregando perfil...</p>
 
   return (
     <RelatorioContaCorrentePage

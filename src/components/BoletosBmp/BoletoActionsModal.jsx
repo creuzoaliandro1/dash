@@ -100,7 +100,7 @@ function ConsultarRegistroAction({ boleto }) {
             <tbody>
               {rows.map(([label, value], i) => (
                 <tr key={i} className={i % 2 === 0 ? 'bg-[#0a0a0a]' : 'bg-[#111111]'}>
-                  <td className="px-3 py-2 text-[#a3a3a3] w-1/3">{label}</td>
+                  <td className="px-3 py-2 text-[#d1d1d1] w-1/3">{label}</td>
                   <td className="px-3 py-2 text-white break-all">{value === null || value === undefined || value === '' ? '—' : String(value)}</td>
                 </tr>
               ))}
@@ -182,7 +182,7 @@ function CancelarAction({ boleto }) {
         <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#666666] uppercase tracking-wider">
+              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Código de registro</th>
                 <th className="text-left px-3 py-2">Código de cancelamento</th>
                 <th className="text-left px-3 py-2">Situação</th>
@@ -275,7 +275,7 @@ function ConsultarCancelamentoAction({ boleto }) {
         <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#666666] uppercase tracking-wider">
+              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Código de cancelamento</th>
                 <th className="text-left px-3 py-2">Situação</th>
                 <th className="text-left px-3 py-2">Código de barras</th>
@@ -411,7 +411,7 @@ function AtualizarAction({ boleto }) {
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold text-[#a3a3a3] uppercase mb-2">Dados do título</h3>
+          <h3 className="text-xs font-semibold text-[#d1d1d1] uppercase mb-2">Dados do título</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
             <Field label="Novo vencimento">
               <DateInput value={form.dtVencimento} onChange={set('dtVencimento')} disabled={submitting} />
@@ -435,7 +435,7 @@ function AtualizarAction({ boleto }) {
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold text-[#a3a3a3] uppercase mb-2">Juros</h3>
+          <h3 className="text-xs font-semibold text-[#d1d1d1] uppercase mb-2">Juros</h3>
           <div className="grid grid-cols-2 gap-2">
             <Field label="Tipo de juros">
               <select className={inputCls} value={form.tipoJuros} onChange={set('tipoJuros')} disabled={submitting}>
@@ -451,7 +451,7 @@ function AtualizarAction({ boleto }) {
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold text-[#a3a3a3] uppercase mb-2">Multa</h3>
+          <h3 className="text-xs font-semibold text-[#d1d1d1] uppercase mb-2">Multa</h3>
           <div className="grid grid-cols-2 gap-2">
             <Field label="Tipo de multa">
               <select className={inputCls} value={form.tipoMulta} onChange={set('tipoMulta')} disabled={submitting}>
@@ -467,7 +467,7 @@ function AtualizarAction({ boleto }) {
         </div>
 
         <div>
-          <h3 className="text-xs font-semibold text-[#a3a3a3] uppercase mb-2">Desconto</h3>
+          <h3 className="text-xs font-semibold text-[#d1d1d1] uppercase mb-2">Desconto</h3>
           <div className="grid grid-cols-3 gap-2">
             <Field label="Tipo de desconto">
               <input className={inputCls} value={form.tipoDesconto} onChange={set('tipoDesconto')} disabled={submitting} placeholder="1, 2, 3..." />
@@ -573,26 +573,26 @@ function AlteracoesAction({ boleto }) {
 
       {ultima && (
         <div className="mt-2">
-          <p className="text-xs text-[#a3a3a3] mb-2">Última alteração</p>
+          <p className="text-xs text-[#d1d1d1] mb-2">Última alteração</p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
             <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
-              <div className="text-[#a3a3a3] mb-1">Situação</div>
+              <div className="text-[#d1d1d1] mb-1">Situação</div>
               <div className="text-white">{ultima?.situacao ?? '—'}</div>
             </div>
             <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
-              <div className="text-[#a3a3a3] mb-1">Vencimento</div>
+              <div className="text-[#d1d1d1] mb-1">Vencimento</div>
               <div className="text-white">{formatData(ultima?.dtVencTit)}</div>
             </div>
             <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
-              <div className="text-[#a3a3a3] mb-1">Valor do título</div>
+              <div className="text-[#d1d1d1] mb-1">Valor do título</div>
               <div className="text-white">{formatMoeda(ultima?.vlrTit)}</div>
             </div>
             <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
-              <div className="text-[#a3a3a3] mb-1">Data do movimento</div>
+              <div className="text-[#d1d1d1] mb-1">Data do movimento</div>
               <div className="text-white">{formatDataHora(ultima?.dtMovto)}</div>
             </div>
             <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md col-span-2">
-              <div className="text-[#a3a3a3] mb-1">Mensagem</div>
+              <div className="text-[#d1d1d1] mb-1">Mensagem</div>
               <div className="text-white">{ultima?.msgSituacao ?? '—'}</div>
             </div>
           </div>
@@ -601,11 +601,11 @@ function AlteracoesAction({ boleto }) {
 
       {alteracoes && alteracoes.length > 0 && (
         <div className="mt-2">
-          <p className="text-xs text-[#a3a3a3] mb-2">Histórico completo</p>
+          <p className="text-xs text-[#d1d1d1] mb-2">Histórico completo</p>
           <div className="overflow-auto max-h-[320px] border border-[#2a2a2a] rounded-md">
             <table className="w-full text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#2a2a2a] text-[#a3a3a3] text-left">
+                <tr className="border-b border-[#2a2a2a] text-[#d1d1d1] text-left">
                   <th className="py-2 px-3">Código</th>
                   <th className="py-2 px-3">Situação</th>
                   <th className="py-2 px-3">Vencimento</th>
@@ -741,7 +741,7 @@ export function BoletoActionsMenu({ boleto, onSelect }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="w-7 h-7 flex items-center justify-center rounded-md text-[#a3a3a3] hover:text-white hover:bg-[#1f1f1f] transition"
+        className="w-7 h-7 flex items-center justify-center rounded-md text-[#d1d1d1] hover:text-white hover:bg-[#1f1f1f] transition"
         title="Ações"
       >
         ⋯
@@ -779,7 +779,7 @@ export function BoletoActionModal({ action, boleto, onClose }) {
       <div className="w-full max-w-3xl">
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-white text-sm font-semibold">{label}</h2>
-          <button type="button" onClick={onClose} className="text-[#a3a3a3] hover:text-white text-sm">
+          <button type="button" onClick={onClose} className="text-[#d1d1d1] hover:text-white text-sm">
             Fechar ✕
           </button>
         </div>

@@ -33,7 +33,7 @@ export default function WhatsAppPage() {
     <div className="max-w-3xl">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-white">WhatsApp da CAPT</h1>
-        <p className="text-sm text-[#666666] mt-1">
+        <p className="text-sm text-[#b3b3b3] mt-1">
           Conecte o WhatsApp da CAPT (pelo Elus). Uma vez conectado aqui, o botão <b>Enviar</b> de
           todos os usuários envia os boletos por este número.
         </p>
@@ -48,7 +48,7 @@ export default function WhatsAppPage() {
             <div>
               <p className="text-white font-medium">{erro ? 'Indisponível' : rotulo}</p>
               {status?.motivoFim && !conectado && (
-                <p className="text-xs text-[#666666]">Última sessão encerrada: {status.motivoFim}</p>
+                <p className="text-xs text-[#b3b3b3]">Última sessão encerrada: {status.motivoFim}</p>
               )}
             </div>
           </div>
@@ -66,7 +66,7 @@ export default function WhatsAppPage() {
           <div className="mt-4 text-sm text-red-400 bg-red-900/20 border border-red-800 rounded p-3">{erro}</div>
         )}
 
-        <p className="mt-4 text-xs text-[#666666]">
+        <p className="mt-4 text-xs text-[#b3b3b3]">
           A conexão é mantida automaticamente. Se ela cair (por exemplo, quando o Elus reinicia),
           basta conectar de novo e ler o QR.
         </p>

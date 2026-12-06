@@ -149,15 +149,15 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
             <h2 className="text-white text-sm font-semibold truncate">
               Enviar boleto {boleto?.numero_documento ? `Nº ${boleto.numero_documento}` : ''}
             </h2>
-            <p className="text-xs text-[#666666] truncate">{boleto?.sacado_nome || ''}</p>
+            <p className="text-xs text-[#b3b3b3] truncate">{boleto?.sacado_nome || ''}</p>
           </div>
-          <button onClick={onClose} className="text-[#888] hover:text-white text-xl leading-none px-2" title="Fechar">×</button>
+          <button onClick={onClose} className="text-[#c4c4c4] hover:text-white text-xl leading-none px-2" title="Fechar">×</button>
         </div>
 
         {/* Barra de contato + ações */}
         <div className="px-4 py-3 border-b border-[#1f1f1f] flex-shrink-0 flex flex-wrap items-end gap-3">
           <div className="flex flex-col gap-1 min-w-[220px] flex-1">
-            <label className="text-[10px] uppercase tracking-wider text-[#666666]">E-mail do sacado</label>
+            <label className="text-[10px] uppercase tracking-wider text-[#b3b3b3]">E-mail do sacado</label>
             <input
               type="email" value={email} onChange={(e) => setEmail(e.target.value)}
               placeholder="email@exemplo.com"
@@ -165,7 +165,7 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
             />
           </div>
           <div className="flex flex-col gap-1 min-w-[180px] flex-1">
-            <label className="text-[10px] uppercase tracking-wider text-[#666666]">Telefone / WhatsApp (com DDD)</label>
+            <label className="text-[10px] uppercase tracking-wider text-[#b3b3b3]">Telefone / WhatsApp (com DDD)</label>
             <input
               type="tel" value={telefone} onChange={(e) => setTelefone(e.target.value)}
               placeholder="(84) 99999-9999"
@@ -220,7 +220,7 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
         {/* Preview do PDF — ocupa 100% do espaço restante */}
         <div className="flex-1 bg-[#111] min-h-0">
           {gerando ? (
-            <div className="w-full h-full flex items-center justify-center text-[#666666] text-sm">Gerando PDF do boleto…</div>
+            <div className="w-full h-full flex items-center justify-center text-[#b3b3b3] text-sm">Gerando PDF do boleto…</div>
           ) : erroPdf ? (
             <div className="w-full h-full flex items-center justify-center text-red-400 text-sm px-6 text-center">{erroPdf}</div>
           ) : pdfUrl ? (

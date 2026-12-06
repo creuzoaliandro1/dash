@@ -5,7 +5,7 @@ import { generateExtratoContaCorrentePDF } from '../utils/relatorioContaCorrente
 import CedenteCombo from '../components/Relatorios/CedenteCombo'
 
 const inputCls = 'px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition w-full'
-const labelCls = 'text-xs font-semibold text-[#a3a3a3] uppercase tracking-wider'
+const labelCls = 'text-xs font-semibold text-[#d1d1d1] uppercase tracking-wider'
 const cardCls = 'bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg'
 
 const fmtValor = (v) =>
@@ -104,7 +104,7 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
     <div className="flex flex-col gap-4 flex-1 min-h-0">
       <div>
         <h1 className="text-2xl font-bold text-white">Conta Corrente</h1>
-        <p className="text-sm text-[#666666] mt-1">Extrato da conta corrente do cedente (CTACORRENTE do Firebird)</p>
+        <p className="text-sm text-[#b3b3b3] mt-1">Extrato da conta corrente do cedente (CTACORRENTE do Firebird)</p>
       </div>
 
       {/* Filtros */}
@@ -125,10 +125,10 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
             <div className="flex items-center gap-1">
               <input type="date" value={dtIni} onChange={(e) => setDtIni(e.target.value)} className={inputCls} title="Vazio = desde a última vez que o saldo ficou zerado" />
               {dtIni && (
-                <button type="button" onClick={() => setDtIni('')} className="px-1.5 text-[#888] hover:text-white" title="Voltar para o último saldo zerado">×</button>
+                <button type="button" onClick={() => setDtIni('')} className="px-1.5 text-[#c4c4c4] hover:text-white" title="Voltar para o último saldo zerado">×</button>
               )}
             </div>
-            <span className="text-[10px] text-[#666]">{dtIni ? 'Data informada' : 'Vazio: desde o último saldo zerado'}</span>
+            <span className="text-[10px] text-[#b3b3b3]">{dtIni ? 'Data informada' : 'Vazio: desde o último saldo zerado'}</span>
           </div>
           <div className="flex items-center gap-2">
             <button type="submit" disabled={carregando} className="px-4 py-2 bg-white text-black text-sm font-medium rounded hover:opacity-90 transition disabled:opacity-50">
@@ -141,7 +141,7 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
               </button>
               {acoesAberto && (
                 <div className="absolute right-0 z-20 mt-1 w-56 bg-[#111111] border border-[#2a2a2a] rounded shadow-lg py-1">
-                  <button type="button" onClick={imprimir} disabled={!extrato} className="w-full text-left px-3 py-2 text-xs text-white hover:bg-[#1a1a1a] disabled:text-[#555] disabled:hover:bg-transparent">
+                  <button type="button" onClick={imprimir} disabled={!extrato} className="w-full text-left px-3 py-2 text-xs text-white hover:bg-[#1a1a1a] disabled:text-[#aaaaaa] disabled:hover:bg-transparent">
                     Imprimir extrato
                   </button>
                 </div>
@@ -152,14 +152,14 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
         {erro && <p className="text-xs text-[#ff8080]">{erro}</p>}
       </form>
 
-      {carregando && !extrato && <p className="text-sm text-[#a3a3a3]">Carregando extrato...</p>}
+      {carregando && !extrato && <p className="text-sm text-[#d1d1d1]">Carregando extrato...</p>}
 
       {/* Extrato */}
       {extrato && (
         <div className={`${cardCls} p-5 flex flex-col gap-3 flex-1 min-h-[300px]`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm text-white font-semibold">{aplicado.codCedente} - {aplicado.nomeCedente}</p>
-            <p className="text-xs text-[#a3a3a3]">
+            <p className="text-xs text-[#d1d1d1]">
               A partir de {fmtData(aplicado.dtIni)}{aplicado.desdeZerado ? ' (último saldo zerado)' : ''} · {extrato.lancamentos.length} lançamento(s) · saldo atual{' '}
               <span className={corDC(dcSaldo(extrato.saldoFinal))}>{fmtValor(extrato.saldoFinal)} {dcSaldo(extrato.saldoFinal)}</span>
             </p>
@@ -167,7 +167,7 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
           <div ref={tabelaRef} className="overflow-auto flex-1 min-h-0 border border-[#1f1f1f] rounded">
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-[#0f0f0f] z-10">
-                <tr className="text-[#888] uppercase tracking-wider border-b border-[#1f1f1f]">
+                <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#1f1f1f]">
                   <th className="py-2 px-2 text-left font-semibold">Data</th>
                   <th className="py-2 px-2 text-right font-semibold">Valor</th>
                   <th className="py-2 px-1 w-6" />
@@ -178,7 +178,7 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
               </thead>
               <tbody>
                 {/* Do mais antigo (saldo anterior, no topo) ao mais recente, que fica embaixo */}
-                <tr className="border-b border-[#161616] text-[#a3a3a3]">
+                <tr className="border-b border-[#161616] text-[#d1d1d1]">
                   <td className="py-1.5 px-2 whitespace-nowrap">{fmtData(extrato.dtSaldoAnterior)}</td>
                   <td />
                   <td />
@@ -197,21 +197,21 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
                   </tr>
                 ))}
                 {extrato.lancamentos.length === 0 && (
-                  <tr><td colSpan={6} className="py-6 text-center text-[#666666]">Nenhum lançamento a partir desta data.</td></tr>
+                  <tr><td colSpan={6} className="py-6 text-center text-[#b3b3b3]">Nenhum lançamento a partir desta data.</td></tr>
                 )}
               </tbody>
             </table>
           </div>
           <div className="flex flex-wrap justify-between gap-2 text-xs">
-            <span className="text-[#a3a3a3]">
+            <span className="text-[#d1d1d1]">
               Saldo bloqueado: <span className="text-white">{fmtValor(extrato.saldoBloqueado)} {dcSaldo(extrato.saldoBloqueado, 'C')}</span>
             </span>
-            <span className="text-[#a3a3a3]">Lançamentos futuros: <span className="text-white">{extrato.futuros.length}</span></span>
+            <span className="text-[#d1d1d1]">Lançamentos futuros: <span className="text-white">{extrato.futuros.length}</span></span>
           </div>
           {extrato.futuros.length > 0 && (
             <table className="w-full text-xs border border-[#1f1f1f] rounded">
               <thead>
-                <tr className="text-[#888] uppercase tracking-wider border-b border-[#1f1f1f]">
+                <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#1f1f1f]">
                   <th className="py-2 px-2 text-left font-semibold">Data</th>
                   <th className="py-2 px-2 text-right font-semibold">Valor</th>
                   <th className="py-2 px-1 w-6" />
@@ -237,9 +237,9 @@ export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
       {pdfUrl && (
         <div className="flex flex-col gap-2 flex-shrink-0">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-[#a3a3a3]">Impressão: extrato de {aplicado.codCedente} - {aplicado.nomeCedente}</p>
+            <p className="text-xs text-[#d1d1d1]">Impressão: extrato de {aplicado.codCedente} - {aplicado.nomeCedente}</p>
             <div className="flex items-center gap-2">
-              <button onClick={() => setPdfUrl(null)} className="px-3 py-1.5 text-xs text-[#a3a3a3] hover:text-white transition">Fechar</button>
+              <button onClick={() => setPdfUrl(null)} className="px-3 py-1.5 text-xs text-[#d1d1d1] hover:text-white transition">Fechar</button>
               <button onClick={baixar} className="px-4 py-1.5 bg-white text-black text-xs font-medium rounded hover:opacity-90 transition">Baixar PDF</button>
             </div>
           </div>

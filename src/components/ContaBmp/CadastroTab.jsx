@@ -372,9 +372,9 @@ function CriarContaForm() {
 
         {resultado && (
           <div className="p-3 rounded-md text-xs border bg-[#111111] border-[#2a2a2a] text-[#d4d4d4] space-y-1">
-            <p><span className="text-[#a3a3a3]">Número:</span> {resultado.numero ?? '—'}</p>
-            <p><span className="text-[#a3a3a3]">Dígito:</span> {resultado.digito ?? '—'}</p>
-            <p><span className="text-[#a3a3a3]">Conta pagamento:</span> {resultado.contaPagamento ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Número:</span> {resultado.numero ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Dígito:</span> {resultado.digito ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Conta pagamento:</span> {resultado.contaPagamento ?? '—'}</p>
           </div>
         )}
 
@@ -448,7 +448,7 @@ function ConsultarContaForm() {
           <div className="overflow-x-auto border border-[#2a2a2a] rounded-md">
             <table className="w-full text-xs">
               <thead>
-                <tr className="bg-[#141414] text-[#666666] uppercase tracking-wider">
+                <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
                   <th className="text-left px-3 py-2">Agência</th>
                   <th className="text-left px-3 py-2">Conta</th>
                   <th className="text-left px-3 py-2">Conta Pgto</th>

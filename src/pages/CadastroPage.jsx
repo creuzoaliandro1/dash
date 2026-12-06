@@ -287,13 +287,13 @@ export default function CadastroPage() {
     return (
       <div
         onClick={() => handleCellClick(conta, col)}
-        className={`px-1.5 py-1 rounded cursor-text truncate text-[#a3a3a3] hover:bg-[#1a1a1a] hover:text-[#d4d4d4] transition min-h-[22px] ${
+        className={`px-1.5 py-1 rounded cursor-text truncate text-[#d1d1d1] hover:bg-[#1a1a1a] hover:text-[#d4d4d4] transition min-h-[22px] ${
           status === 'error' ? 'ring-1 ring-red-800' : ''
         }`}
         title="Clique para editar"
       >
         {value === null || value === undefined || value === '' ? '—' : String(value)}
-        {status === 'saving' && <span className="ml-1 text-[9px] text-[#666666]">salvando…</span>}
+        {status === 'saving' && <span className="ml-1 text-[9px] text-[#b3b3b3]">salvando…</span>}
         {status === 'saved' && <span className="ml-1 text-[9px] text-emerald-500">✓</span>}
         {status === 'error' && <span className="ml-1 text-[9px] text-red-400">erro</span>}
       </div>
@@ -305,7 +305,7 @@ export default function CadastroPage() {
       <div className="flex items-center justify-between flex-shrink-0">
         <div>
           <h1 className="text-lg font-semibold text-white mb-1">Cadastro</h1>
-          <p className="text-xs text-[#a3a3a3]">
+          <p className="text-xs text-[#d1d1d1]">
             Todos os campos da tabela CONTAS. Clique numa célula para editar — salva automaticamente ao sair do campo.
           </p>
         </div>
@@ -319,11 +319,11 @@ export default function CadastroPage() {
 
       <div className="flex-1 min-h-0 overflow-auto bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg">
         {loading ? (
-          <div className="flex items-center justify-center h-full text-[#666666] text-sm">Carregando contas…</div>
+          <div className="flex items-center justify-center h-full text-[#b3b3b3] text-sm">Carregando contas…</div>
         ) : error ? (
-          <div className="flex items-center justify-center h-full text-[#a3a3a3] text-sm px-6 text-center">Erro ao carregar: {error}</div>
+          <div className="flex items-center justify-center h-full text-[#d1d1d1] text-sm px-6 text-center">Erro ao carregar: {error}</div>
         ) : contas.length === 0 ? (
-          <div className="flex items-center justify-center h-full text-[#666666] text-sm">Nenhuma conta cadastrada ainda.</div>
+          <div className="flex items-center justify-center h-full text-[#b3b3b3] text-sm">Nenhuma conta cadastrada ainda.</div>
         ) : (
           <table className="text-xs border-collapse w-full">
             <thead className="sticky top-0 z-10">
@@ -332,12 +332,12 @@ export default function CadastroPage() {
                   <th
                     key={col.key}
                     style={{ minWidth: col.width }}
-                    className="text-left font-semibold text-[#666666] uppercase tracking-wider px-2 py-2 border-b border-[#2a2a2a] whitespace-nowrap"
+                    className="text-left font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2 border-b border-[#2a2a2a] whitespace-nowrap"
                   >
                     {col.label}
                   </th>
                 ))}
-                <th className="text-center font-semibold text-[#666666] uppercase tracking-wider px-2 py-2 border-b border-[#2a2a2a] whitespace-nowrap">
+                <th className="text-center font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2 border-b border-[#2a2a2a] whitespace-nowrap">
                   Ações
                 </th>
               </tr>
@@ -353,7 +353,7 @@ export default function CadastroPage() {
                   <td className="px-2 py-0.5 text-center">
                     <button
                       onClick={() => handleDelete(conta)}
-                      className="text-[#666666] hover:text-red-400 transition p-1"
+                      className="text-[#b3b3b3] hover:text-red-400 transition p-1"
                       title="Excluir conta"
                     >
                       🗑️
@@ -371,7 +371,7 @@ export default function CadastroPage() {
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg max-w-md w-full p-6">
             <h2 className="text-white text-sm font-semibold mb-1">Nova conta</h2>
-            <p className="text-xs text-[#a3a3a3] mb-4">
+            <p className="text-xs text-[#d1d1d1] mb-4">
               Cria o registro em CONTAS e já provisiona o login (Supabase Auth) com a senha padrão{' '}
               <span className="text-white">123456</span>. Os demais campos ficam disponíveis para edição na tabela
               depois de criada.
@@ -379,23 +379,23 @@ export default function CadastroPage() {
 
             <form onSubmit={handleCreateConta} className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-[#a3a3a3] mb-1.5">Nome do correntista</label>
+                <label className="block text-xs font-medium text-[#d1d1d1] mb-1.5">Nome do correntista</label>
                 <input
                   type="text"
                   value={newNome}
                   onChange={(e) => setNewNome(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] outline-none focus:border-white transition text-sm"
+                  className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
                   disabled={creating}
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#a3a3a3] mb-1.5">E-mail</label>
+                <label className="block text-xs font-medium text-[#d1d1d1] mb-1.5">E-mail</label>
                 <input
                   type="email"
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
                   placeholder="email@exemplo.com"
-                  className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] outline-none focus:border-white transition text-sm"
+                  className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
                   disabled={creating}
                 />
               </div>

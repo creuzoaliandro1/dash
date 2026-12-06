@@ -32,7 +32,7 @@ export default function ContabilPage() {
     <div className="p-6">
       <div className="mb-5">
         <h1 className="text-2xl font-semibold text-white">Contábil</h1>
-        <p className="text-sm text-[#a3a3a3] mt-1">
+        <p className="text-sm text-[#d1d1d1] mt-1">
           Partidas dobradas · competência · saldos consolidados · preparação SPED/ECD
         </p>
       </div>
@@ -41,7 +41,7 @@ export default function ContabilPage() {
         {TABS.map(([id, label]) => (
           <button key={id} onClick={() => setTab(id)}
             className={`px-4 py-2.5 text-sm font-medium transition border-b-2 -mb-px whitespace-nowrap ${
-              tab === id ? 'text-white border-white' : 'text-[#666666] border-transparent hover:text-white'
+              tab === id ? 'text-white border-white' : 'text-[#b3b3b3] border-transparent hover:text-white'
             }`}>
             {label}
           </button>
@@ -51,7 +51,7 @@ export default function ContabilPage() {
       {erro && <p className="text-xs text-red-400 mb-4">Falha ao inicializar o módulo: {erro}</p>}
 
       {!pronto ? (
-        <p className="text-sm text-[#666666] py-8 text-center">Inicializando módulo contábil...</p>
+        <p className="text-sm text-[#b3b3b3] py-8 text-center">Inicializando módulo contábil...</p>
       ) : (
         <div>
           {tab === 'lancamentos' && <LancamentosTab />}

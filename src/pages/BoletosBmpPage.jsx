@@ -24,7 +24,7 @@ export default function BoletosBmpPage() {
     <div className="flex-1 overflow-y-auto">
       <div className="mb-5">
         <h1 className="text-lg font-semibold text-white mb-1">Boletos BMP</h1>
-        <p className="text-sm text-[#a3a3a3]">
+        <p className="text-sm text-[#d1d1d1]">
           Ambiente de Boletos BMP (Banking as a Service) — registro, pagamento, consultas, cedentes e outros bancos.
           Cancelamento, consulta de registro/cancelamento, atualização, alterações e impressão ficam disponíveis
           pelo menu de ações (⋯) de cada boleto na aba Registrados.
@@ -37,7 +37,7 @@ export default function BoletosBmpPage() {
             key={id}
             onClick={() => setTab(id)}
             className={`px-4 py-2.5 text-sm font-medium transition rounded-t-md whitespace-nowrap ${
-              tab === id ? 'bg-[#1a1a1a] text-white' : 'text-[#a3a3a3] hover:text-white'
+              tab === id ? 'bg-[#1a1a1a] text-white' : 'text-[#d1d1d1] hover:text-white'
             }`}
           >
             {label}

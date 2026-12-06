@@ -16,7 +16,7 @@ const ehNormal = (b) => b.codigoEstado === 1 || String(b.estado || "").trim().to
 const corEstado = (b) => {
   const e = String(b.estado || '').toUpperCase()
   if (b.codigoEstado === 6 || e.includes('LIQUIDADO')) return 'bg-[#123d12] text-[#7ee07e] border-[#1f6b1f]'
-  if (b.codigoEstado === 7 || e.includes('BAIXA')) return 'bg-[#2a2a2a] text-[#bbbbbb] border-[#3a3a3a]'
+  if (b.codigoEstado === 7 || e.includes('BAIXA')) return 'bg-[#2a2a2a] text-[#dddddd] border-[#3a3a3a]'
   if (e.includes('PROTEST') || e.includes('CARTORIO')) return 'bg-[#3d1212] text-[#f08080] border-[#6b1f1f]'
   if (b.dataVencimento && b.dataVencimento < new Date().toISOString().slice(0, 10) && b.indicadorSituacao === 'A') {
     return 'bg-[#3d2e12] text-[#f0c060] border-[#6b501f]'
@@ -106,7 +106,7 @@ export default function BancoBrasilTable() {
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-2">
       {/* Filtros */}
-      <div className="flex flex-wrap items-center gap-2 text-xs text-[#aaaaaa]">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-[#d5d5d5]">
         <span className="px-2 py-1.5 rounded border border-[#1f456b] bg-[#12263d] text-[#7eb6f0]">Situação: Normal</span>
         <span>Vencimento</span>
         <input type="date" value={vencInicio} onChange={(e) => setVencInicio(e.target.value)} className={inputCls} />
@@ -137,7 +137,7 @@ export default function BancoBrasilTable() {
 
       {/* Resumo */}
       {resultado && !erro && (
-        <div className="flex flex-wrap items-center gap-3 text-xs text-[#aaaaaa]">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-[#d5d5d5]">
           <span>
             <strong className="text-white">{boletos.length}</strong> boleto(s) · Original <strong className="text-white">{brl(totais.original)}</strong> · Pago <strong className="text-white">{brl(totais.pago)}</strong>
           </span>
@@ -161,7 +161,7 @@ export default function BancoBrasilTable() {
       <div className="flex-1 min-h-0 overflow-auto bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg">
         <table className="w-full text-xs text-white border-collapse">
           <thead className="sticky top-0 bg-[#141414] z-10">
-            <tr className="text-left text-[#aaaaaa]">
+            <tr className="text-left text-[#d5d5d5]">
               <th className="px-2 py-2 font-semibold">Nosso Número</th>
               <th className="px-2 py-2 font-semibold">Estado (BB)</th>
               <th className="px-2 py-2 font-semibold">Seu Número</th>
@@ -177,10 +177,10 @@ export default function BancoBrasilTable() {
           </thead>
           <tbody>
             {loading && !resultado && (
-              <tr><td colSpan={11} className="px-2 py-6 text-center text-[#888888]">Consultando o Banco do Brasil…</td></tr>
+              <tr><td colSpan={11} className="px-2 py-6 text-center text-[#c4c4c4]">Consultando o Banco do Brasil…</td></tr>
             )}
             {!loading && resultado && boletos.length === 0 && (
-              <tr><td colSpan={11} className="px-2 py-6 text-center text-[#888888]">Nenhum boleto encontrado no BB para o filtro.</td></tr>
+              <tr><td colSpan={11} className="px-2 py-6 text-center text-[#c4c4c4]">Nenhum boleto encontrado no BB para o filtro.</td></tr>
             )}
             {boletos.map((b) => (
               <tr key={`${b.indicadorSituacao}-${b.nossoNumero}`} className={`border-t border-[#1a1a1a] hover:bg-[#141414] ${loading ? 'opacity-50' : ''}`}>

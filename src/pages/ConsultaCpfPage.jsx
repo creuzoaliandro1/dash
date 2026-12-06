@@ -8,12 +8,12 @@ import {
 } from '../utils/consultaCpf'
 
 const inputCls = 'px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition w-full'
-const labelCls = 'text-xs font-semibold text-[#a3a3a3] uppercase tracking-wider'
+const labelCls = 'text-xs font-semibold text-[#d1d1d1] uppercase tracking-wider'
 const cardCls = 'bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg'
 const btnCls = 'px-4 py-2 bg-white text-black text-sm font-medium rounded hover:opacity-90 transition disabled:opacity-50'
 const btnSecCls = 'px-4 py-2 bg-[#1a1a1a] border border-[#2a2a2a] text-white text-sm font-medium rounded hover:bg-[#222] transition disabled:opacity-50'
 
-const COR_TIPO = { ok: 'text-green-400', erro: 'text-red-400', invalido: 'text-yellow-400', pendente: 'text-[#888]' }
+const COR_TIPO = { ok: 'text-green-400', erro: 'text-red-400', invalido: 'text-yellow-400', pendente: 'text-[#c4c4c4]' }
 const PAGINA = 300
 
 // Resposta que não muda repetindo a consulta. Exemplo da chave de teste não conta.
@@ -211,7 +211,7 @@ export default function ConsultaCpfPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-white">Consulta CPF</h1>
-          <p className="text-sm text-[#666666] mt-1">Situação cadastral do CPF na Receita Federal, via Dabra — basta o número do CPF</p>
+          <p className="text-sm text-[#b3b3b3] mt-1">Situação cadastral do CPF na Receita Federal, via Dabra — basta o número do CPF</p>
         </div>
       </div>
 
@@ -222,7 +222,7 @@ export default function ConsultaCpfPage() {
           <input value={cpfInd} onChange={(e) => setCpfInd(e.target.value)} disabled={consultando} autoComplete="off" placeholder="Com ou sem pontuação" className={inputCls} />
         </label>
         <button type="submit" disabled={consultando || cpfInd.trim() === ''} className={btnCls}>{consultando ? 'Consultando...' : 'Consultar'}</button>
-        <span className="text-[11px] text-[#888] pb-2.5">
+        <span className="text-[11px] text-[#c4c4c4] pb-2.5">
           {cpfInd.trim() && cpfNorm.erro && cpfInd.replace(/\D/g, '').length >= 11
             ? <span className="text-yellow-400">{cpfNorm.erro}</span>
             : !cpfNorm.erro ? `${fmtCpf(cpfNorm.cpf)} — CPF válido. Consulta paga.` : 'Consulta individual. Cada consulta nova é paga; CPF já consultado não é cobrado de novo.'}
@@ -236,7 +236,7 @@ export default function ConsultaCpfPage() {
           <button onClick={() => inputRef.current?.click()} disabled={consultando} className={abas.length ? btnSecCls : btnCls}>
             {abas.length ? 'Trocar planilha' : 'Importar Excel'}
           </button>
-          <span className="text-xs text-[#a3a3a3]">{arquivo || 'Planilha .xlsx ou .xls com uma coluna de CPF'}</span>
+          <span className="text-xs text-[#d1d1d1]">{arquivo || 'Planilha .xlsx ou .xls com uma coluna de CPF'}</span>
         </div>
 
         {aba && (
@@ -271,7 +271,7 @@ export default function ConsultaCpfPage() {
                   {opcoes}
                 </select>
                 {infoCpf && (
-                  <span className="text-[11px] text-[#888]">
+                  <span className="text-[11px] text-[#c4c4c4]">
                     Amostra: {infoCpf.amostra.join(' · ') || '—'} — {Math.round(infoCpf.pctCpf * 100)}% CPFs válidos
                   </span>
                 )}
@@ -280,7 +280,7 @@ export default function ConsultaCpfPage() {
 
             {dados && (
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#1f1f1f] pt-4">
-                <p className="text-xs text-[#a3a3a3]">
+                <p className="text-xs text-[#d1d1d1]">
                   {plural(dados.linhas.length, 'linha com CPF', 'linhas com CPF')} · <span className="text-white font-semibold">{plural(dados.chaves.length, 'CPF único a consultar', 'CPFs únicos a consultar')}</span>
                   {dados.duplicados > 0 && ` · ${plural(dados.duplicados, 'repetido', 'repetidos')}`}
                   {dados.invalidos > 0 && <span className="text-yellow-400"> · {plural(dados.invalidos, 'CPF inválido', 'CPFs inválidos')}</span>}
@@ -305,7 +305,7 @@ export default function ConsultaCpfPage() {
                 <div className="flex-1 h-2 bg-[#1a1a1a] rounded overflow-hidden">
                   <div className="h-full bg-white transition-all" style={{ width: `${(progresso.feitas / progresso.total) * 100}%` }} />
                 </div>
-                <span className="text-xs text-[#a3a3a3] whitespace-nowrap">{progresso.feitas} de {progresso.total}</span>
+                <span className="text-xs text-[#d1d1d1] whitespace-nowrap">{progresso.feitas} de {progresso.total}</span>
               </div>
             )}
           </>
@@ -318,7 +318,7 @@ export default function ConsultaCpfPage() {
         <p className="text-sm text-green-400">
           {aviso}
           {repetir && !consultando && (
-            <button type="button" onClick={() => executarIndividual(repetir, true)} className="ml-3 underline text-[#a3a3a3] hover:text-white">
+            <button type="button" onClick={() => executarIndividual(repetir, true)} className="ml-3 underline text-[#d1d1d1] hover:text-white">
               Consultar de novo (paga)
             </button>
           )}
@@ -340,7 +340,7 @@ export default function ConsultaCpfPage() {
               <button onClick={() => exportar(exportarConsultaPdf, 'pdf')} disabled={!selecionadas.length || consultando} className={btnSecCls}>Baixar PDF</button>
             </div>
           </div>
-          <p className="text-xs text-[#a3a3a3]">
+          <p className="text-xs text-[#d1d1d1]">
             {busca.trim() ? `${filtradas.length} de ${rows.length} linhas` : plural(rows.length, 'linha', 'linhas')}
             {' · '}<span className={COR_TIPO.ok}>{plural(contagem.ok, 'encontrada', 'encontradas')}</span>
             {' · '}<span className={COR_TIPO.erro}>{contagem.erro} com erro</span>
@@ -352,7 +352,7 @@ export default function ConsultaCpfPage() {
           <div className="overflow-auto flex-1 min-h-0 border border-[#1f1f1f] rounded">
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-[#0f0f0f] z-10">
-                <tr className="text-[#888] uppercase tracking-wider border-b border-[#1f1f1f]">
+                <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#1f1f1f]">
                   <th className="py-2 px-2 w-8">
                     <input
                       type="checkbox"
@@ -368,7 +368,7 @@ export default function ConsultaCpfPage() {
               </thead>
               <tbody>
                 {filtradas.slice(0, limite).map((r) => (
-                  <tr key={r.id} onClick={() => toggleUm(r.id)} className={`border-b border-[#161616] cursor-pointer hover:bg-[#111111] ${sel.has(r.id) ? 'text-white bg-[#121212]' : 'text-[#a3a3a3]'}`}>
+                  <tr key={r.id} onClick={() => toggleUm(r.id)} className={`border-b border-[#161616] cursor-pointer hover:bg-[#111111] ${sel.has(r.id) ? 'text-white bg-[#121212]' : 'text-[#d1d1d1]'}`}>
                     <td className="py-1.5 px-2 text-center" onClick={(e) => e.stopPropagation()}>
                       <input type="checkbox" checked={sel.has(r.id)} onChange={() => toggleUm(r.id)} className="w-4 h-4 accent-white cursor-pointer" />
                     </td>
@@ -378,12 +378,12 @@ export default function ConsultaCpfPage() {
                   </tr>
                 ))}
                 {filtradas.length === 0 && (
-                  <tr><td colSpan={cols.length + 1} className="py-8 text-center text-[#666666]">Nenhuma linha encontrada.</td></tr>
+                  <tr><td colSpan={cols.length + 1} className="py-8 text-center text-[#b3b3b3]">Nenhuma linha encontrada.</td></tr>
                 )}
               </tbody>
             </table>
             {filtradas.length > limite && (
-              <button onClick={() => setLimite((n) => n + PAGINA)} className="w-full py-3 text-xs text-[#a3a3a3] hover:text-white">
+              <button onClick={() => setLimite((n) => n + PAGINA)} className="w-full py-3 text-xs text-[#d1d1d1] hover:text-white">
                 Mostrar mais ({filtradas.length - limite} restantes)
               </button>
             )}
@@ -396,7 +396,7 @@ export default function ConsultaCpfPage() {
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onClick={() => setConfirmar(null)}>
           <div className={`${cardCls} p-6 w-full max-w-md flex flex-col gap-4`} onClick={(e) => e.stopPropagation()}>
             <h2 className="text-lg font-semibold text-white">Consultar {plural(confirmar.length, 'CPF', 'CPFs')} na Dabra?</h2>
-            <p className="text-sm text-[#a3a3a3]">
+            <p className="text-sm text-[#d1d1d1]">
               Cada consulta nova é paga com o saldo da conta na Dabra. CPFs inválidos, repetidos e já consultados
               nos últimos 30 dias não são enviados.
             </p>
@@ -405,7 +405,7 @@ export default function ConsultaCpfPage() {
               <span>Consultar de novo (e pagar) os que já foram consultados nos últimos 30 dias</span>
             </label>
             <div className="flex justify-end gap-2">
-              <button onClick={() => setConfirmar(null)} className="px-3 py-2 text-sm text-[#a3a3a3] hover:text-white transition">Voltar</button>
+              <button onClick={() => setConfirmar(null)} className="px-3 py-2 text-sm text-[#d1d1d1] hover:text-white transition">Voltar</button>
               <button onClick={() => { setIniciado(true); executar(confirmar, ignorarCache) }} className={btnCls}>Confirmar e consultar</button>
             </div>
           </div>

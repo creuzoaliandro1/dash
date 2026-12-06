@@ -89,15 +89,15 @@ export default function LancamentosTab() {
     <div>
       <div className="flex flex-wrap items-end gap-3 mb-4">
         <div>
-          <label className="text-xs text-[#666666] block mb-1">De</label>
+          <label className="text-xs text-[#b3b3b3] block mb-1">De</label>
           <input type="date" value={filtros.de} onChange={e => setFiltros({ ...filtros, de: e.target.value })} className={inputCls} />
         </div>
         <div>
-          <label className="text-xs text-[#666666] block mb-1">Até</label>
+          <label className="text-xs text-[#b3b3b3] block mb-1">Até</label>
           <input type="date" value={filtros.ate} onChange={e => setFiltros({ ...filtros, ate: e.target.value })} className={inputCls} />
         </div>
         <div>
-          <label className="text-xs text-[#666666] block mb-1">Status</label>
+          <label className="text-xs text-[#b3b3b3] block mb-1">Status</label>
           <select value={filtros.status} onChange={e => setFiltros({ ...filtros, status: e.target.value })} className={inputCls}>
             <option value="">Todos</option>
             <option value="rascunho">Rascunho</option>
@@ -119,7 +119,7 @@ export default function LancamentosTab() {
       <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg overflow-hidden">
         <table className="w-full text-xs">
           <thead>
-            <tr className="border-b border-[#1f1f1f] text-[#666666] uppercase tracking-wider">
+            <tr className="border-b border-[#1f1f1f] text-[#b3b3b3] uppercase tracking-wider">
               <th className="text-left px-4 py-2.5 font-semibold">Nº</th>
               <th className="text-left px-3 py-2.5 font-semibold">Competência</th>
               <th className="text-left px-3 py-2.5 font-semibold">Histórico</th>
@@ -134,11 +134,11 @@ export default function LancamentosTab() {
               <>
                 <tr key={l.id} className="border-b border-[#141414] hover:bg-[#111111] cursor-pointer"
                   onClick={() => setExpandido(expandido === l.id ? null : l.id)}>
-                  <td className="px-4 py-2 text-[#a3a3a3]">{l.numero || '—'}</td>
+                  <td className="px-4 py-2 text-[#d1d1d1]">{l.numero || '—'}</td>
                   <td className="px-3 py-2 text-white">{formatDate(l.data_competencia)}</td>
-                  <td className="px-3 py-2 text-[#a3a3a3] max-w-[320px] truncate">{l.historico}</td>
+                  <td className="px-3 py-2 text-[#d1d1d1] max-w-[320px] truncate">{l.historico}</td>
                   <td className="px-3 py-2 text-right text-white">{formatCurrency(l.valor_total)}</td>
-                  <td className="px-3 py-2 text-[#666666]">{l.origem_tipo}</td>
+                  <td className="px-3 py-2 text-[#b3b3b3]">{l.origem_tipo}</td>
                   <td className="px-3 py-2">
                     <span className={`border rounded px-1.5 py-0.5 text-[10px] uppercase ${STATUS_BADGE[l.status]}`}>{l.status}</span>
                   </td>
@@ -146,11 +146,11 @@ export default function LancamentosTab() {
                     {l.status === 'rascunho' && (
                       <>
                         <button onClick={() => contabilizar(l)} className="text-green-400 hover:underline mr-3">Contabilizar</button>
-                        <button onClick={() => excluir(l)} className="text-[#666666] hover:text-red-400">Excluir</button>
+                        <button onClick={() => excluir(l)} className="text-[#b3b3b3] hover:text-red-400">Excluir</button>
                       </>
                     )}
                     {l.status === 'contabilizado' && l.origem_tipo !== 'estorno' && (
-                      <button onClick={() => estornar(l)} className="text-[#666666] hover:text-red-400">Estornar</button>
+                      <button onClick={() => estornar(l)} className="text-[#b3b3b3] hover:text-red-400">Estornar</button>
                     )}
                   </td>
                 </tr>
@@ -161,8 +161,8 @@ export default function LancamentosTab() {
                         <tbody>
                           {(l.ctb_lancamento_item || []).map(i => (
                             <tr key={i.id}>
-                              <td className="py-1 text-[#666666] w-10">{i.tipo}</td>
-                              <td className="py-1 text-[#a3a3a3]">
+                              <td className="py-1 text-[#b3b3b3] w-10">{i.tipo}</td>
+                              <td className="py-1 text-[#d1d1d1]">
                                 {i.ctb_conta_contabil?.codigo} — {i.ctb_conta_contabil?.nome}
                               </td>
                               <td className="py-1 text-right text-white">{formatCurrency(i.valor)}</td>
@@ -176,7 +176,7 @@ export default function LancamentosTab() {
               </>
             ))}
             {lancamentos.length === 0 && (
-              <tr><td colSpan="7" className="px-4 py-8 text-center text-[#666666]">Nenhum lançamento encontrado</td></tr>
+              <tr><td colSpan="7" className="px-4 py-8 text-center text-[#b3b3b3]">Nenhum lançamento encontrado</td></tr>
             )}
           </tbody>
         </table>
@@ -188,12 +188,12 @@ export default function LancamentosTab() {
             <h3 className="text-sm font-semibold text-white mb-4">Novo Lançamento Contábil</h3>
             <div className="grid grid-cols-3 gap-3 mb-3">
               <div>
-                <label className="text-xs text-[#666666] block mb-1">Competência</label>
+                <label className="text-xs text-[#b3b3b3] block mb-1">Competência</label>
                 <input type="date" value={form.dataCompetencia}
                   onChange={e => setForm({ ...form, dataCompetencia: e.target.value })} className={inputCls + ' w-full'} />
               </div>
               <div className="col-span-2">
-                <label className="text-xs text-[#666666] block mb-1">Histórico padrão (opcional)</label>
+                <label className="text-xs text-[#b3b3b3] block mb-1">Histórico padrão (opcional)</label>
                 <select value={form.historicoPadraoId} onChange={e => {
                   const h = historicos.find(x => String(x.id) === e.target.value)
                   setForm({ ...form, historicoPadraoId: e.target.value, historico: h ? h.descricao.replace(/\{\w+\}/g, '').trim() : form.historico })
@@ -204,12 +204,12 @@ export default function LancamentosTab() {
               </div>
             </div>
             <div className="mb-3">
-              <label className="text-xs text-[#666666] block mb-1">Histórico</label>
+              <label className="text-xs text-[#b3b3b3] block mb-1">Histórico</label>
               <input value={form.historico} onChange={e => setForm({ ...form, historico: e.target.value })}
                 placeholder="Descrição do fato contábil (mín. 5 caracteres)" className={inputCls + ' w-full'} />
             </div>
 
-            <p className="text-xs font-semibold text-[#666666] uppercase tracking-wider mb-2">Partidas</p>
+            <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider mb-2">Partidas</p>
             {form.itens.map((item, idx) => (
               <div key={idx} className="flex gap-2 mb-2">
                 <select value={item.conta_id} onChange={e => setItem(idx, 'conta_id', e.target.value)} className={inputCls + ' flex-1'}>
@@ -224,11 +224,11 @@ export default function LancamentosTab() {
                   placeholder="0,00" className={inputCls + ' w-28 text-right'} />
                 <button onClick={() => setForm({ ...form, itens: form.itens.filter((_, i) => i !== idx) })}
                   disabled={form.itens.length <= 2}
-                  className="text-[#666666] hover:text-red-400 disabled:opacity-30 px-1">✕</button>
+                  className="text-[#b3b3b3] hover:text-red-400 disabled:opacity-30 px-1">✕</button>
               </div>
             ))}
             <button onClick={() => setForm({ ...form, itens: [...form.itens, novaLinha()] })}
-              className="text-xs text-[#a3a3a3] hover:text-white transition mb-3">+ adicionar partida</button>
+              className="text-xs text-[#d1d1d1] hover:text-white transition mb-3">+ adicionar partida</button>
 
             <div className={`flex justify-between items-center border rounded px-3 py-2 mb-3 text-xs ${equilibrado ? 'border-green-900 text-green-400' : 'border-yellow-900 text-yellow-400'}`}>
               <span>Débitos: {formatCurrency(totais.d)}</span>
@@ -238,7 +238,7 @@ export default function LancamentosTab() {
 
             {erro && <p className="text-xs text-red-400 mb-3">{erro}</p>}
             <div className="flex justify-end gap-2">
-              <button onClick={() => setModal(false)} className="px-3 py-1.5 border border-[#2a2a2a] text-[#a3a3a3] rounded text-xs hover:text-white transition">Cancelar</button>
+              <button onClick={() => setModal(false)} className="px-3 py-1.5 border border-[#2a2a2a] text-[#d1d1d1] rounded text-xs hover:text-white transition">Cancelar</button>
               <button onClick={() => salvar(false)} disabled={salvando}
                 className="px-3 py-1.5 border border-[#2a2a2a] text-white rounded text-xs hover:bg-[#1a1a1a] transition disabled:opacity-50">
                 Salvar Rascunho

@@ -105,11 +105,11 @@ function ConsultarCedenteCard() {
         <div className="mt-2 space-y-2">
           <div className="grid grid-cols-2 gap-2 text-xs">
             <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
-              <div className="text-[#a3a3a3] mb-1">Código do cedente</div>
+              <div className="text-[#d1d1d1] mb-1">Código do cedente</div>
               <div className="text-white">{resultado?.codigo ?? '—'}</div>
             </div>
             <div className="p-3 bg-[#111111] border border-[#2a2a2a] rounded-md">
-              <div className="text-[#a3a3a3] mb-1">Número do cedente</div>
+              <div className="text-[#d1d1d1] mb-1">Número do cedente</div>
               <div className="text-white">{resultado?.numero ?? '—'}</div>
             </div>
           </div>
@@ -118,7 +118,7 @@ function ConsultarCedenteCard() {
             <div className="overflow-auto max-h-[360px]">
               <table className="w-full text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#2a2a2a] text-[#a3a3a3] text-left">
+                  <tr className="border-b border-[#2a2a2a] text-[#d1d1d1] text-left">
                     <th className="py-2 pr-3">Número</th>
                     <th className="py-2 pr-3">Descrição</th>
                     <th className="py-2 pr-3">Tipo juros</th>

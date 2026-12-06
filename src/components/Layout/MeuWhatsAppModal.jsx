@@ -98,10 +98,10 @@ export default function MeuWhatsAppModal({ onClose, sistema = false }) {
             }`} />
             <div>
               <h2 className="text-white text-sm font-semibold">{sistema ? 'WhatsApp da CAPT' : 'Meu WhatsApp'}</h2>
-              <p className="text-xs text-[#666666]">{rotulo}</p>
+              <p className="text-xs text-[#b3b3b3]">{rotulo}</p>
             </div>
           </div>
-          <button onClick={onClose} className="text-[#888] hover:text-white text-xl leading-none px-2" title="Fechar">×</button>
+          <button onClick={onClose} className="text-[#c4c4c4] hover:text-white text-xl leading-none px-2" title="Fechar">×</button>
         </div>
 
         <div className="p-5">
@@ -110,7 +110,7 @@ export default function MeuWhatsAppModal({ onClose, sistema = false }) {
           )}
 
           {!conectado && (status === 'aguardando_qr' || status === 'conectando') && (
-            <p className="text-sm text-[#a3a3a3] mb-3">
+            <p className="text-sm text-[#d1d1d1] mb-3">
               No celular, abra o WhatsApp → <b>Aparelhos conectados</b> → <b>Conectar um aparelho</b> e
               aponte para o QR Code abaixo.
             </p>

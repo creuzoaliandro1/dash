@@ -48,36 +48,36 @@ export default function ChangePasswordPage({ user, onPasswordChanged }) {
         <div className="bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg p-7">
           <div className="mb-6">
             <h1 className="text-lg font-semibold text-white">Capt</h1>
-            <p className="text-xs text-[#666666] uppercase tracking-wider mt-1">Defina sua nova senha</p>
+            <p className="text-xs text-[#b3b3b3] uppercase tracking-wider mt-1">Defina sua nova senha</p>
           </div>
 
-          <p className="text-sm text-[#a3a3a3] mb-5">
+          <p className="text-sm text-[#d1d1d1] mb-5">
             Este é seu primeiro acesso com a senha padrão. Defina uma nova senha para continuar.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#a3a3a3] mb-1.5">Nova senha</label>
+              <label className="block text-xs font-medium text-[#d1d1d1] mb-1.5">Nova senha</label>
               <input
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 autoComplete="new-password"
-                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
                 disabled={loading}
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#a3a3a3] mb-1.5">Confirmar nova senha</label>
+              <label className="block text-xs font-medium text-[#d1d1d1] mb-1.5">Confirmar nova senha</label>
               <input
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
                 autoComplete="new-password"
-                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+                className="w-full px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
                 disabled={loading}
               />
             </div>
@@ -100,7 +100,7 @@ export default function ChangePasswordPage({ user, onPasswordChanged }) {
           <div className="mt-4 text-center text-xs">
             <button
               onClick={() => signOut().then(() => window.location.reload())}
-              className="text-[#a3a3a3] hover:text-white transition"
+              className="text-[#d1d1d1] hover:text-white transition"
             >
               Sair
             </button>

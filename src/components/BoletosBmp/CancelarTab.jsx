@@ -103,7 +103,7 @@ export default function CancelarTab() {
           <div className="mt-5 overflow-x-auto border border-[#2a2a2a] rounded-md">
             <table className="w-full text-xs">
               <thead>
-                <tr className="bg-[#141414] text-[#666666] uppercase tracking-wider">
+                <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
                   <th className="text-left px-3 py-2">Código de registro</th>
                   <th className="text-left px-3 py-2">Código de cancelamento</th>
                   <th className="text-left px-3 py-2">Situação</th>

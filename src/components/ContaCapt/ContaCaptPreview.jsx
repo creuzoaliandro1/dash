@@ -174,7 +174,7 @@ export default function ContaCaptPreview({ previewData, onCancel }) {
       <div className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg max-w-7xl w-full max-h-[90vh] flex flex-col">
         <div className="border-b border-[#1f1f1f] px-5 py-3">
           <h2 className="text-base font-semibold text-white">Visualizar dados para importação - Conta Capt</h2>
-          <p className="text-xs text-[#666666]">
+          <p className="text-xs text-[#b3b3b3]">
             {verificando
               ? 'Verificando registros em capt_registrado...'
               : (() => {
@@ -200,7 +200,7 @@ export default function ContaCaptPreview({ previewData, onCancel }) {
                   onChange={toggleAll}
                   className="w-4 h-4 cursor-pointer accent-white flex-shrink-0"
                 />
-                <div className="flex gap-2 text-xs font-semibold text-[#666666] uppercase tracking-wider">
+                <div className="flex gap-2 text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider">
                   <div style={{ width: '120px' }}>Documento</div>
                   <div style={{ width: '180px' }}>Sacado</div>
                   <div style={{ width: '100px' }}>CPF/CNPJ</div>
@@ -220,10 +220,10 @@ export default function ContaCaptPreview({ previewData, onCancel }) {
             {/* Rows */}
             <div className="divide-y divide-[#1f1f1f]">
               {verificando && (
-                <div className="px-4 py-6 text-center text-sm text-[#666666]">Verificando registros já existentes...</div>
+                <div className="px-4 py-6 text-center text-sm text-[#b3b3b3]">Verificando registros já existentes...</div>
               )}
               {!verificando && editedData.length === 0 && (
-                <div className="px-4 py-6 text-center text-sm text-[#666666]">Nenhum registro válido encontrado no arquivo.</div>
+                <div className="px-4 py-6 text-center text-sm text-[#b3b3b3]">Nenhum registro válido encontrado no arquivo.</div>
               )}
               {editedData.map((row, idx) => (
                 <div key={idx} className={`flex items-center gap-3 px-4 py-2 ${selectedRows.has(idx) ? 'bg-[#111111]' : 'hover:bg-[#0f0f0f]'}`}>
@@ -279,47 +279,47 @@ export default function ContaCaptPreview({ previewData, onCancel }) {
                     </div>
 
                     {/* CPF/CNPJ */}
-                    <div style={{ width: '100px' }} className="text-[#a3a3a3]">
+                    <div style={{ width: '100px' }} className="text-[#d1d1d1]">
                       <p className="truncate">{row.SACADO_CIC || '—'}</p>
                     </div>
 
                     {/* Valor */}
-                    <div style={{ width: '100px' }} className="text-[#a3a3a3] text-right">
+                    <div style={{ width: '100px' }} className="text-[#d1d1d1] text-right">
                       {formatCurrency(row.VALOR)}
                     </div>
 
                     {/* Emissão */}
-                    <div style={{ width: '100px' }} className="text-[#a3a3a3]">
+                    <div style={{ width: '100px' }} className="text-[#d1d1d1]">
                       <p className="text-xs">{row.EMISSAO || '—'}</p>
                     </div>
 
                     {/* Vencimento */}
-                    <div style={{ width: '100px' }} className="text-[#a3a3a3]">
+                    <div style={{ width: '100px' }} className="text-[#d1d1d1]">
                       <p className="text-xs">{row.VENCIMENTO || '—'}</p>
                     </div>
 
                     {/* Email */}
-                    <div style={{ width: '150px' }} className="text-[#a3a3a3]">
+                    <div style={{ width: '150px' }} className="text-[#d1d1d1]">
                       <p className="text-xs truncate">{row.SACADO_EMAIL || '—'}</p>
                     </div>
 
                     {/* Telefone */}
-                    <div style={{ width: '120px' }} className="text-[#a3a3a3]">
+                    <div style={{ width: '120px' }} className="text-[#d1d1d1]">
                       <p className="text-xs">{row.SACADO_TELEFONE || '—'}</p>
                     </div>
 
                     {/* Endereço */}
-                    <div style={{ width: '200px' }} className="text-[#a3a3a3]">
+                    <div style={{ width: '200px' }} className="text-[#d1d1d1]">
                       <p className="text-xs truncate">{row.SACADO_ENDERECO || '—'}</p>
                     </div>
 
                     {/* Cidade */}
-                    <div style={{ width: '80px' }} className="text-[#a3a3a3]">
+                    <div style={{ width: '80px' }} className="text-[#d1d1d1]">
                       <p className="text-xs">{row.SACADO_CIDADE || '—'}</p>
                     </div>
 
                     {/* UF */}
-                    <div style={{ width: '50px' }} className="text-[#a3a3a3]">
+                    <div style={{ width: '50px' }} className="text-[#d1d1d1]">
                       <p className="text-xs">{row.SACADO_UF || '—'}</p>
                     </div>
                     {/* Ação: inserir ou atualizar em capt_registrado */}
@@ -344,7 +344,7 @@ export default function ContaCaptPreview({ previewData, onCancel }) {
               onChange={toggleAll}
               className="w-4 h-4 cursor-pointer accent-white"
             />
-            <span className="text-sm text-[#666666]">Selecionar todos</span>
+            <span className="text-sm text-[#b3b3b3]">Selecionar todos</span>
           </label>
 
           <div className="flex gap-3">

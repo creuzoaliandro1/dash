@@ -203,7 +203,7 @@ export default function ConsultarRegistradosTab() {
           <>
             {selecionados.size > 0 && (
               <div className="mt-2 flex items-center justify-between bg-[#111111] border border-[#2a2a2a] rounded-md px-3 py-2">
-                <p className="text-xs text-[#a3a3a3]">{selecionados.size} boleto(s) selecionado(s)</p>
+                <p className="text-xs text-[#d1d1d1]">{selecionados.size} boleto(s) selecionado(s)</p>
                 <SecondaryButton type="button" onClick={cancelarSelecionados} disabled={cancelandoLote}>
                   {cancelandoLote ? 'Cancelando...' : 'Cancelar selecionados'}
                 </SecondaryButton>
@@ -213,7 +213,7 @@ export default function ConsultarRegistradosTab() {
             <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
               <table className="w-full text-xs">
                 <thead>
-                  <tr className="bg-[#141414] text-[#666666] uppercase tracking-wider">
+                  <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
                     <th className="text-left px-3 py-2 w-8">
                       <input
                         type="checkbox"

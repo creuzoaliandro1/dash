@@ -992,7 +992,7 @@ export default function EfactorPage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-bold text-white">E-Factor</h1>
-          <p className="text-sm text-[#666666] mt-1">Consulta e gestão de antecipações</p>
+          <p className="text-sm text-[#b3b3b3] mt-1">Consulta e gestão de antecipações</p>
         </div>
         <div className="flex gap-3">
           <button
@@ -1000,7 +1000,7 @@ export default function EfactorPage() {
             disabled={reconciling}
             className={`px-4 py-2 text-sm font-medium border rounded transition ${
               reconciling
-                ? 'bg-transparent text-[#666666] border-[#2a2a2a] cursor-not-allowed'
+                ? 'bg-transparent text-[#b3b3b3] border-[#2a2a2a] cursor-not-allowed'
                 : 'bg-transparent text-white border-[#2a2a2a] hover:bg-[#111111]'
             }`}
           >
@@ -1013,7 +1013,7 @@ export default function EfactorPage() {
               disabled={exporting}
               className={`px-4 py-2 text-sm font-medium border rounded transition ${
                 exporting
-                  ? 'bg-transparent text-[#666666] border-[#2a2a2a] cursor-not-allowed'
+                  ? 'bg-transparent text-[#b3b3b3] border-[#2a2a2a] cursor-not-allowed'
                   : 'bg-transparent text-white border-[#2a2a2a] hover:bg-[#111111]'
               }`}
             >
@@ -1051,7 +1051,7 @@ export default function EfactorPage() {
             disabled={reconciling}
             className={`px-4 py-2 text-sm font-medium border rounded transition ${
               reconciling
-                ? 'bg-transparent text-[#666666] border-[#2a2a2a] cursor-not-allowed'
+                ? 'bg-transparent text-[#b3b3b3] border-[#2a2a2a] cursor-not-allowed'
                 : 'bg-transparent text-white border-[#2a2a2a] hover:bg-[#111111]'
             }`}
           >
@@ -1062,7 +1062,7 @@ export default function EfactorPage() {
             disabled={loadingOpeite}
             className={`px-4 py-2 text-sm font-medium border rounded transition ${
               loadingOpeite
-                ? 'bg-transparent text-[#666666] border-[#2a2a2a] cursor-not-allowed'
+                ? 'bg-transparent text-[#b3b3b3] border-[#2a2a2a] cursor-not-allowed'
                 : showEfactorOpeite
                   ? 'bg-white text-black border-white'
                   : 'bg-transparent text-white border-[#2a2a2a] hover:bg-[#111111]'
@@ -1115,9 +1115,9 @@ export default function EfactorPage() {
             placeholder="Buscar por documento, cliente, nosso número..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#666666] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
+            className="w-full px-4 py-2 bg-[#111111] border border-[#2a2a2a] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#1a1a1a] outline-none transition text-sm"
           />
-          <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#666666]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#b3b3b3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
         </div>
@@ -1159,7 +1159,7 @@ export default function EfactorPage() {
             disabled={selectedRows.size === 0 || generatingZip}
             className={`px-4 py-2 text-sm font-medium rounded transition ${
               selectedRows.size === 0 || generatingZip
-                ? 'bg-[#1a1a1a] text-[#666666] border border-[#2a2a2a] cursor-not-allowed'
+                ? 'bg-[#1a1a1a] text-[#b3b3b3] border border-[#2a2a2a] cursor-not-allowed'
                 : 'bg-[#1a1a1a] text-white border border-[#2a2a2a] hover:bg-[#222222]'
             }`}
           >
@@ -1187,7 +1187,7 @@ export default function EfactorPage() {
 
         {/* Num Lancamento Filter */}
         <div className="flex items-center gap-3 pl-3 border-l border-[#2a2a2a]">
-          <span className="text-sm text-[#666666] whitespace-nowrap">Num Lançamento:</span>
+          <span className="text-sm text-[#b3b3b3] whitespace-nowrap">Num Lançamento:</span>
           <label className="flex items-center gap-2 cursor-pointer">
             <input
               type="checkbox"
@@ -1223,7 +1223,7 @@ export default function EfactorPage() {
 
         {/* Filtro por correspondência no OPEITE (mesmo CIC) */}
         <div className="flex items-center gap-3 pl-3 border-l border-[#2a2a2a]">
-          <span className="text-sm text-[#666666] whitespace-nowrap">
+          <span className="text-sm text-[#b3b3b3] whitespace-nowrap">
             OPEITE:{loadingOpeiteMaps ? ' ⏳' : ''}
           </span>
           <label className="flex items-center gap-2 cursor-pointer">
@@ -1262,12 +1262,12 @@ export default function EfactorPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between p-4 bg-[#111111] border border-[#2a2a2a] rounded">
             <div className="flex items-center gap-4">
-              <span className="text-sm text-[#666666] whitespace-nowrap">
+              <span className="text-sm text-[#b3b3b3] whitespace-nowrap">
                 Registros OPEITE disponíveis (sem lançamento em boletos e com vencimento a partir de hoje)
               </span>
               {isMaster && (
                 <div className="flex items-center gap-2">
-                  <label className="text-xs text-[#666666] uppercase font-semibold whitespace-nowrap">Perfil</label>
+                  <label className="text-xs text-[#b3b3b3] uppercase font-semibold whitespace-nowrap">Perfil</label>
                   <select
                     value={opeitePerfilId}
                     onChange={(e) => handleChangeOpeitePerfil(e.target.value)}
@@ -1306,7 +1306,7 @@ export default function EfactorPage() {
           {/* Radio Box para Filtrar por Tipo de Divergência */}
           <div className="flex items-center justify-between p-4 bg-[#111111] border border-[#2a2a2a] rounded">
             <div className="flex items-center gap-6">
-              <span className="text-sm text-[#666666] whitespace-nowrap">Filtrar por:</span>
+              <span className="text-sm text-[#b3b3b3] whitespace-nowrap">Filtrar por:</span>
 
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
@@ -1345,7 +1345,7 @@ export default function EfactorPage() {
               </label>
 
               <div className="border-l border-[#2a2a2a] pl-6">
-                <label className="text-sm text-[#666666] mr-3">Status:</label>
+                <label className="text-sm text-[#b3b3b3] mr-3">Status:</label>
                 <select
                   value={filtroStatusDivergencias}
                   onChange={(e) => {
@@ -1369,7 +1369,7 @@ export default function EfactorPage() {
               disabled={selectedDivergenciasIds.size === 0 || conciliating}
               className={`px-4 py-2 text-sm font-medium border rounded transition ${
                 selectedDivergenciasIds.size === 0 || conciliating
-                  ? 'bg-transparent text-[#666666] border-[#2a2a2a] cursor-not-allowed'
+                  ? 'bg-transparent text-[#b3b3b3] border-[#2a2a2a] cursor-not-allowed'
                   : 'bg-transparent text-white border-[#2a2a2a] hover:bg-[#111111]'
               }`}
             >

@@ -173,7 +173,7 @@ function CnaeBusca({ value, label, onSelect, disabled }) {
 
   return (
     <div>
-      <label className="block text-xs font-medium text-[#a3a3a3] mb-0.5">CNAE</label>
+      <label className="block text-xs font-medium text-[#d1d1d1] mb-0.5">CNAE</label>
       <div className="flex gap-2">
         <input
           className={inputCls}
@@ -531,7 +531,7 @@ function SolicitarForm({ onSolicitado }) {
                 {socios.map((s, idx) => (
                   <div key={idx} className="p-3 border border-[#2a2a2a] rounded-md space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs text-[#666666]">Sócio {idx + 1}</span>
+                      <span className="text-xs text-[#b3b3b3]">Sócio {idx + 1}</span>
                       {socios.length > 1 && (
                         <button type="button" onClick={() => removeSocio(idx)} disabled={submitting} className="text-xs text-red-400 hover:text-red-300">
                           Remover
@@ -585,7 +585,7 @@ function SolicitarForm({ onSolicitado }) {
         )}
 
         <div>
-          <label className="flex items-center gap-2 text-xs text-[#a3a3a3] mb-2">
+          <label className="flex items-center gap-2 text-xs text-[#d1d1d1] mb-2">
             <input type="checkbox" checked={form.temCredor} onChange={setChecked('temCredor')} disabled={submitting} />
             Incluir credor (operação com garantia/cessão/etc. — opcional)
           </label>
@@ -606,7 +606,7 @@ function SolicitarForm({ onSolicitado }) {
         </div>
 
         <div>
-          <label className="flex items-center gap-2 text-xs text-[#a3a3a3] mb-2">
+          <label className="flex items-center gap-2 text-xs text-[#d1d1d1] mb-2">
             <input type="checkbox" checked={form.temControlador} onChange={setChecked('temControlador')} disabled={submitting} />
             Incluir controlador (opcional)
           </label>
@@ -636,11 +636,11 @@ function SolicitarForm({ onSolicitado }) {
 
         {resultado && (
           <div className="p-3 rounded-md text-xs border bg-[#111111] border-[#2a2a2a] text-[#d4d4d4] space-y-1">
-            <p><span className="text-[#a3a3a3]">Código da solicitação:</span> {resultado.codigoSolicitacao ?? '(não retornado pelo BMP — ver raw abaixo)'}</p>
-            <p><span className="text-[#a3a3a3]">ID interno:</span> {resultado.solicitacaoId ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Código da solicitação:</span> {resultado.codigoSolicitacao ?? '(não retornado pelo BMP — ver raw abaixo)'}</p>
+            <p><span className="text-[#d1d1d1]">ID interno:</span> {resultado.solicitacaoId ?? '—'}</p>
             {resultado.persistError && (
               <p className="text-red-400">
-                <span className="text-[#a3a3a3]">Erro ao salvar localmente:</span> {resultado.persistError}
+                <span className="text-[#d1d1d1]">Erro ao salvar localmente:</span> {resultado.persistError}
               </p>
             )}
             <pre className="mt-1 whitespace-pre-wrap break-words bg-black/30 p-2 rounded text-[11px]">{JSON.stringify(resultado.raw, null, 2)}</pre>
@@ -753,7 +753,7 @@ function DocumentosForm({ codigoSolicitacao, setCodigoSolicitacao, documentoFede
             <input type="file" accept=".png,.jpg,.jpeg,.pdf" onChange={(e) => setArquivo(e.target.files?.[0] ?? null)} disabled={submitting} className={inputCls} />
           </Field>
         </div>
-        <label className="flex items-center gap-2 text-xs text-[#a3a3a3]">
+        <label className="flex items-center gap-2 text-xs text-[#d1d1d1]">
           <input type="checkbox" checked={finalizarJunto} onChange={(e) => setFinalizarJunto(e.target.checked)} disabled={submitting} />
           Finalizar a solicitação junto com este envio (envia pra análise do BMP — não dá mais pra editar depois)
         </label>
@@ -857,12 +857,12 @@ function SolicitacoesList({ onSelecionar }) {
         </SecondaryButton>
       </div>
       {rows.length === 0 ? (
-        <p className="text-xs text-[#666666]">Nenhuma solicitação registrada ainda.</p>
+        <p className="text-xs text-[#b3b3b3]">Nenhuma solicitação registrada ainda.</p>
       ) : (
         <div className="overflow-x-auto border border-[#2a2a2a] rounded-md">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#666666] uppercase tracking-wider">
+              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Nome</th>
                 <th className="text-left px-3 py-2">Documento</th>
                 <th className="text-left px-3 py-2">Tipo</th>

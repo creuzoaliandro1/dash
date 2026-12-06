@@ -129,7 +129,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
           </h2>
           <button
             onClick={onClose}
-            className="text-[#666666] hover:text-white transition text-2xl"
+            className="text-[#b3b3b3] hover:text-white transition text-2xl"
           >
             ✕
           </button>
@@ -168,8 +168,8 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
 
               {fileType === 'excel' && (
                 <div className="p-6 bg-[#111111] border border-[#2a2a2a] rounded text-center">
-                  <p className="text-[#a3a3a3]">📊 Preview de Excel não está disponível</p>
-                  <p className="text-[#666666] text-sm mt-2">Use o botão de download para abrir o arquivo</p>
+                  <p className="text-[#d1d1d1]">📊 Preview de Excel não está disponível</p>
+                  <p className="text-[#b3b3b3] text-sm mt-2">Use o botão de download para abrir o arquivo</p>
                 </div>
               )}
             </div>
@@ -178,35 +178,35 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
               {/* Informações do Boleto */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-[#666666] text-sm">Número do Documento</label>
+                  <label className="text-[#b3b3b3] text-sm">Número do Documento</label>
                   <p className="text-white font-medium">{boleto.numero_documento || '—'}</p>
                 </div>
                 <div>
-                  <label className="text-[#666666] text-sm">Nosso Número</label>
+                  <label className="text-[#b3b3b3] text-sm">Nosso Número</label>
                   <p className="text-white font-medium">{boleto.nosso_numero || '—'}</p>
                 </div>
                 <div>
-                  <label className="text-[#666666] text-sm">Data de Emissão</label>
+                  <label className="text-[#b3b3b3] text-sm">Data de Emissão</label>
                   <p className="text-white font-medium">{formatDate(boleto.data_emissao)}</p>
                 </div>
                 <div>
-                  <label className="text-[#666666] text-sm">Data de Vencimento</label>
+                  <label className="text-[#b3b3b3] text-sm">Data de Vencimento</label>
                   <p className="text-white font-medium">{formatDate(boleto.data_vencimento)}</p>
                 </div>
                 <div>
-                  <label className="text-[#666666] text-sm">Valor</label>
+                  <label className="text-[#b3b3b3] text-sm">Valor</label>
                   <p className="text-white font-medium">R$ {formatCurrency(boleto.valor)}</p>
                 </div>
                 <div>
-                  <label className="text-[#666666] text-sm">Juros</label>
+                  <label className="text-[#b3b3b3] text-sm">Juros</label>
                   <p className="text-white font-medium">R$ {formatCurrency(boleto.juros)}</p>
                 </div>
                 <div>
-                  <label className="text-[#666666] text-sm">Status</label>
+                  <label className="text-[#b3b3b3] text-sm">Status</label>
                   <p className="text-white font-medium capitalize">{boleto.status || '—'}</p>
                 </div>
                 <div>
-                  <label className="text-[#666666] text-sm">Situação</label>
+                  <label className="text-[#b3b3b3] text-sm">Situação</label>
                   <p className="text-white font-medium">{boleto.situacao || '—'}</p>
                 </div>
               </div>
@@ -216,39 +216,39 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
                 <h3 className="text-white font-medium mb-4">Dados do Sacado</h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="text-[#666666] text-sm">Nome</label>
+                    <label className="text-[#b3b3b3] text-sm">Nome</label>
                     <p className="text-white">{boleto.sacado_nome || '—'}</p>
                   </div>
                   <div>
-                    <label className="text-[#666666] text-sm">CIC/CPF</label>
+                    <label className="text-[#b3b3b3] text-sm">CIC/CPF</label>
                     <p className="text-white">{boleto.sacado_cic || '—'}</p>
                   </div>
                   <div>
-                    <label className="text-[#666666] text-sm">Endereço</label>
+                    <label className="text-[#b3b3b3] text-sm">Endereço</label>
                     <p className="text-white">{boleto.sacado_endereco || '—'}</p>
                   </div>
                   <div>
-                    <label className="text-[#666666] text-sm">Bairro</label>
+                    <label className="text-[#b3b3b3] text-sm">Bairro</label>
                     <p className="text-white">{boleto.sacado_bairro || '—'}</p>
                   </div>
                   <div>
-                    <label className="text-[#666666] text-sm">Cidade</label>
+                    <label className="text-[#b3b3b3] text-sm">Cidade</label>
                     <p className="text-white">{boleto.sacado_cidade || '—'}</p>
                   </div>
                   <div>
-                    <label className="text-[#666666] text-sm">UF</label>
+                    <label className="text-[#b3b3b3] text-sm">UF</label>
                     <p className="text-white">{boleto.sacado_uf || '—'}</p>
                   </div>
                   <div>
-                    <label className="text-[#666666] text-sm">CEP</label>
+                    <label className="text-[#b3b3b3] text-sm">CEP</label>
                     <p className="text-white">{boleto.sacado_cep || '—'}</p>
                   </div>
                   <div>
-                    <label className="text-[#666666] text-sm">Telefone</label>
+                    <label className="text-[#b3b3b3] text-sm">Telefone</label>
                     <p className="text-white">{boleto.sacado_telefone || '—'}</p>
                   </div>
                   <div>
-                    <label className="text-[#666666] text-sm">Email</label>
+                    <label className="text-[#b3b3b3] text-sm">Email</label>
                     <p className="text-white">{boleto.sacado_email || '—'}</p>
                   </div>
                 </div>
@@ -260,11 +260,11 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
                   <h3 className="text-white font-medium mb-4">Dados do Avalista</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="text-[#666666] text-sm">Nome</label>
+                      <label className="text-[#b3b3b3] text-sm">Nome</label>
                       <p className="text-white">{boleto.avalista_nome || '—'}</p>
                     </div>
                     <div>
-                      <label className="text-[#666666] text-sm">CIC/CPF</label>
+                      <label className="text-[#b3b3b3] text-sm">CIC/CPF</label>
                       <p className="text-white">{boleto.avalista_cic || '—'}</p>
                     </div>
                   </div>
@@ -274,7 +274,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
               {/* Código de Barras */}
               {boleto.codigo_barras && (
                 <div className="border-t border-[#2a2a2a] pt-4">
-                  <label className="text-[#666666] text-sm">Código de Barras</label>
+                  <label className="text-[#b3b3b3] text-sm">Código de Barras</label>
                   <p className="text-white font-mono text-sm break-all">{boleto.codigo_barras}</p>
                 </div>
               )}
@@ -283,9 +283,9 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
               <div className="border-t border-[#2a2a2a] pt-4">
                 <h3 className="text-white font-medium mb-4">📎 Arquivos Anexados</h3>
                 {isLoadingAnexos ? (
-                  <p className="text-[#666666] text-sm">Carregando anexos...</p>
+                  <p className="text-[#b3b3b3] text-sm">Carregando anexos...</p>
                 ) : anexos.length === 0 ? (
-                  <p className="text-[#666666] text-sm">Nenhum arquivo anexado</p>
+                  <p className="text-[#b3b3b3] text-sm">Nenhum arquivo anexado</p>
                 ) : (
                   <div className="space-y-2">
                     {anexos.map((anexo) => (
@@ -295,7 +295,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
                       >
                         <div className="flex-1 min-w-0">
                           <p className="text-white text-sm font-medium truncate">{anexo.nome_arquivo}</p>
-                          <p className="text-[#666666] text-xs">
+                          <p className="text-[#b3b3b3] text-xs">
                             {formatBytes(anexo.tamanho_bytes)} • {formatDate(anexo.data_upload)}
                           </p>
                         </div>
@@ -309,7 +309,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
                           </button>
                           <button
                             onClick={() => handleDownload(anexo)}
-                            className="p-2 text-[#a3a3a3] hover:text-white transition"
+                            className="p-2 text-[#d1d1d1] hover:text-white transition"
                             title="Download"
                           >
                             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -12,7 +12,7 @@ const FILTROS_INICIAIS = {
 }
 
 const inputCls = 'px-3 py-2 bg-[#111111] border border-[#2a2a2a] rounded text-white text-xs focus:border-white outline-none transition w-full'
-const labelCls = 'text-xs font-semibold text-[#a3a3a3] uppercase tracking-wider'
+const labelCls = 'text-xs font-semibold text-[#d1d1d1] uppercase tracking-wider'
 
 function Intervalo({ label, tipo, de, ate, onDe, onAte, step }) {
   return (
@@ -20,7 +20,7 @@ function Intervalo({ label, tipo, de, ate, onDe, onAte, step }) {
       <span className={labelCls}>{label}</span>
       <div className="flex items-center gap-2">
         <input type={tipo} step={step} value={de} onChange={(e) => onDe(e.target.value)} className={inputCls} placeholder="De" />
-        <span className="text-xs text-[#666666]">até</span>
+        <span className="text-xs text-[#b3b3b3]">até</span>
         <input type={tipo} step={step} value={ate} onChange={(e) => onAte(e.target.value)} className={inputCls} placeholder="Até" />
       </div>
     </div>
@@ -93,7 +93,7 @@ export default function RelatorioBorderosPage() {
     <div className="flex flex-col gap-4 flex-1 min-h-0">
       <div>
         <h1 className="text-2xl font-bold text-white">Relatório de Borderôs</h1>
-        <p className="text-sm text-[#666666] mt-1">Títulos agrupados por borderô e vencimento — PDF em modo retrato</p>
+        <p className="text-sm text-[#b3b3b3] mt-1">Títulos agrupados por borderô e vencimento — PDF em modo retrato</p>
       </div>
 
       <form onSubmit={gerar} className="bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg p-5 flex flex-col gap-4 flex-shrink-0">
@@ -131,7 +131,7 @@ export default function RelatorioBorderosPage() {
             ))}
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => { setF(FILTROS_INICIAIS); setErro('') }} className="px-3 py-2 text-xs text-[#a3a3a3] hover:text-white transition">
+            <button type="button" onClick={() => { setF(FILTROS_INICIAIS); setErro('') }} className="px-3 py-2 text-xs text-[#d1d1d1] hover:text-white transition">
               Limpar filtros
             </button>
             <button type="submit" disabled={gerando} className="px-4 py-2 bg-white text-black text-sm font-medium rounded hover:opacity-90 transition disabled:opacity-50">
@@ -146,7 +146,7 @@ export default function RelatorioBorderosPage() {
       {pdfUrl && (
         <div className="flex flex-col gap-2 flex-1 min-h-0">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-[#a3a3a3]">
+            <p className="text-xs text-[#d1d1d1]">
               {resumo.borderos} borderô(s) · {resumo.titulos} título(s) · Total{' '}
               {resumo.total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
             </p>

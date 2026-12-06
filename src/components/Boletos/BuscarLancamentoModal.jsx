@@ -98,16 +98,16 @@ export default function BuscarLancamentoModal({ boleto, onClose, onUpdated }) {
         <div className="border-b border-[#1f1f1f] px-5 py-3 flex items-center justify-between">
           <div>
             <h2 className="text-base font-semibold text-white">Buscar Lançamento</h2>
-            <p className="text-xs text-[#666666]">
+            <p className="text-xs text-[#b3b3b3]">
               Boleto: doc {boleto?.numero_documento || '—'} · CIC {boletoCic || '—'} · valor {fmtValor(boletoValor)} · venc {fmtData(boletoVenc)}
             </p>
           </div>
-          <button onClick={onClose} className="text-[#666666] hover:text-white text-2xl leading-none">×</button>
+          <button onClick={onClose} className="text-[#b3b3b3] hover:text-white text-2xl leading-none">×</button>
         </div>
 
         {/* Filtros */}
         <div className="px-5 py-3 flex items-center gap-4 border-b border-[#1f1f1f]">
-          <span className="text-xs text-[#666666]">Filtrar OPEITE pelo boleto:</span>
+          <span className="text-xs text-[#b3b3b3]">Filtrar OPEITE pelo boleto:</span>
           <label className="flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" checked={fValor} onChange={(e) => setFValor(e.target.checked)} className="w-4 h-4 accent-white cursor-pointer" />
             <span className="text-xs text-white">Valor</span>
@@ -116,7 +116,7 @@ export default function BuscarLancamentoModal({ boleto, onClose, onUpdated }) {
             <input type="checkbox" checked={fVenc} onChange={(e) => setFVenc(e.target.checked)} className="w-4 h-4 accent-white cursor-pointer" />
             <span className="text-xs text-white">Vencimento</span>
           </label>
-          <span className="ml-auto text-xs text-[#666666]">{loading ? 'Buscando...' : `${ordenados.length} lançamento(s)`}</span>
+          <span className="ml-auto text-xs text-[#b3b3b3]">{loading ? 'Buscando...' : `${ordenados.length} lançamento(s)`}</span>
         </div>
 
         {/* Tabela */}
@@ -132,9 +132,9 @@ export default function BuscarLancamentoModal({ boleto, onClose, onUpdated }) {
               </tr>
             </thead>
             <tbody>
-              {loading && <tr><td colSpan={5} className="px-3 py-6 text-center text-[#666666]">Buscando...</td></tr>}
+              {loading && <tr><td colSpan={5} className="px-3 py-6 text-center text-[#b3b3b3]">Buscando...</td></tr>}
               {!loading && ordenados.length === 0 && (
-                <tr><td colSpan={5} className="px-3 py-6 text-center text-[#666666]">Nenhum lançamento OPEITE para este CIC.</td></tr>
+                <tr><td colSpan={5} className="px-3 py-6 text-center text-[#b3b3b3]">Nenhum lançamento OPEITE para este CIC.</td></tr>
               )}
               {ordenados.map((o, i) => {
                 const sel = selecionado === o.NUM_LANCAMENTO
@@ -148,9 +148,9 @@ export default function BuscarLancamentoModal({ boleto, onClose, onUpdated }) {
                       <input type="radio" name="opeiteSel" checked={sel} onChange={() => setSelecionado(o.NUM_LANCAMENTO)} className="w-4 h-4 accent-white cursor-pointer" />
                     </td>
                     <td className="px-3 py-2 text-white font-mono">{o.NUM_LANCAMENTO}</td>
-                    <td className="px-3 py-2 text-[#a3a3a3]">{o.NUM_TITULO || '—'}</td>
+                    <td className="px-3 py-2 text-[#d1d1d1]">{o.NUM_TITULO || '—'}</td>
                     <td className="px-3 py-2 text-white font-mono text-right">{fmtValor(o.VR_FACE)}</td>
-                    <td className="px-3 py-2 text-[#a3a3a3]">{fmtData(o.DT_VENCI)}</td>
+                    <td className="px-3 py-2 text-[#d1d1d1]">{fmtData(o.DT_VENCI)}</td>
                   </tr>
                 )
               })}
@@ -159,7 +159,7 @@ export default function BuscarLancamentoModal({ boleto, onClose, onUpdated }) {
         </div>
 
         <div className="border-t border-[#1f1f1f] px-5 py-3 flex justify-between items-center gap-3">
-          <span className="text-xs text-[#666666]">{selecionado != null ? `Selecionado: ${selecionado}` : 'Selecione um lançamento'}</span>
+          <span className="text-xs text-[#b3b3b3]">{selecionado != null ? `Selecionado: ${selecionado}` : 'Selecione um lançamento'}</span>
           <div className="flex gap-3">
             <button onClick={onClose} disabled={salvando} className="px-5 py-2 bg-transparent text-white text-sm font-medium border border-[#2a2a2a] rounded hover:bg-[#111111] transition disabled:opacity-50">
               Cancelar

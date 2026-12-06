@@ -154,14 +154,14 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
       <div className="h-16 flex items-center gap-3 px-4 border-b border-[#1f1f1f] flex-shrink-0">
         <div className="flex flex-col flex-1 leading-tight">
           <h1 className="font-semibold text-sm text-white">Capt</h1>
-          <p className="text-xs text-[#666666] uppercase tracking-wider">Gestão de Boletos</p>
-          <p className="text-[10px] text-[#555555] text-right mt-0.5" title="Data e hora do build (DDMM.HHMM.AA)">Versão {__APP_VERSION__}</p>
+          <p className="text-xs text-[#b3b3b3] uppercase tracking-wider">Gestão de Boletos</p>
+          <p className="text-[10px] text-[#aaaaaa] text-right mt-0.5" title="Data e hora do build (DDMM.HHMM.AA)">Versão {__APP_VERSION__}</p>
         </div>
       </div>
 
       {/* Perfil Ativo */}
       <div className="px-4 py-3 mt-4">
-        <p className="text-xs font-semibold text-[#666666] uppercase tracking-wider mb-2">Perfil Ativo</p>
+        <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider mb-2">Perfil Ativo</p>
         {allContas.length > 0 ? (
           <select
             value={activeContaId}
@@ -175,13 +175,13 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
             ))}
           </select>
         ) : (
-          <p className="text-xs text-[#a3a3a3] truncate">{activeNome || 'Carregando...'}</p>
+          <p className="text-xs text-[#d1d1d1] truncate">{activeNome || 'Carregando...'}</p>
         )}
       </div>
 
       {/* Navigation */}
       <nav className="px-3 py-2 flex flex-col gap-1">
-        <p className="text-xs font-semibold text-[#666666] uppercase tracking-wider px-2 py-2">Principal</p>
+        <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2">Principal</p>
         {navItems.map((item) => (
           <button
             key={item.id}
@@ -189,7 +189,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
             className={`flex items-center gap-3 px-3 py-2 rounded text-sm font-medium transition ${
               currentPage === item.id
                 ? 'bg-[#1a1a1a] text-white'
-                : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
             }`}
           >
             {item.label}
@@ -199,13 +199,13 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
 
       {/* Operations Section - visible to all users (Retorno) and Master (Conta Capt, E-Factor) */}
       <div className="px-3 py-2 mt-4 flex flex-col gap-1 border-t border-[#1f1f1f] pt-4">
-        <p className="text-xs font-semibold text-[#666666] uppercase tracking-wider px-2 py-2">Operações</p>
+        <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2">Operações</p>
 
         {/* Importar with submenu */}
         <div className="flex flex-col gap-1">
           <button
             onClick={() => setExpandedMenu(expandedMenu === 'importar' ? null : 'importar')}
-            className="flex items-center justify-between px-3 py-2 text-sm font-medium text-[#a3a3a3] hover:bg-[#111111] hover:text-white rounded transition w-full"
+            className="flex items-center justify-between px-3 py-2 text-sm font-medium text-[#d1d1d1] hover:bg-[#111111] hover:text-white rounded transition w-full"
           >
             <span>Importar</span>
             <svg
@@ -227,7 +227,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                     className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                       currentPage === 'conta-capt'
                         ? 'bg-[#1a1a1a] text-white'
-                        : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                        : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
                     }`}
                   >
                     Conta Capt
@@ -237,7 +237,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                     className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                       currentPage === 'efactor'
                         ? 'bg-[#1a1a1a] text-white'
-                        : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                        : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
                     }`}
                   >
                     E-Factor
@@ -249,7 +249,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                 className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                   currentPage === 'retorno'
                     ? 'bg-[#1a1a1a] text-white'
-                    : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                    : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
                 }`}
               >
                 Retorno
@@ -260,7 +260,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                   className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                     currentPage === 'remessas'
                       ? 'bg-[#1a1a1a] text-white'
-                      : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                      : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
                   }`}
                 >
                   Remessas
@@ -272,7 +272,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                   className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                     currentPage === 'troca-cedente'
                       ? 'bg-[#1a1a1a] text-white'
-                      : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                      : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
                   }`}
                 >
                   Troca Cedente
@@ -288,7 +288,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
             className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
               currentPage === 'sincronizar'
                 ? 'bg-[#1a1a1a] text-white'
-                : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
             }`}
           >
             Sincronizar
@@ -300,7 +300,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
           <div className="flex flex-col gap-1">
             <button
               onClick={() => setExpandedMenu(expandedMenu === 'relatorios' ? null : 'relatorios')}
-              className="flex items-center justify-between px-3 py-2 text-sm font-medium text-[#a3a3a3] hover:bg-[#111111] hover:text-white rounded transition w-full"
+              className="flex items-center justify-between px-3 py-2 text-sm font-medium text-[#d1d1d1] hover:bg-[#111111] hover:text-white rounded transition w-full"
             >
               <span>Relatórios</span>
               <svg
@@ -320,7 +320,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                   className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                     currentPage === 'relatorio-borderos'
                       ? 'bg-[#1a1a1a] text-white'
-                      : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                      : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
                   }`}
                 >
                   Borderôs
@@ -330,7 +330,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                   className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                     currentPage === 'relatorio-inadimplencia'
                       ? 'bg-[#1a1a1a] text-white'
-                      : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                      : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
                   }`}
                 >
                   Responsabilidade
@@ -340,7 +340,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                   className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                     currentPage === 'relatorio-conta-corrente'
                       ? 'bg-[#1a1a1a] text-white'
-                      : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                      : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
                   }`}
                 >
                   Conta Corrente
@@ -350,7 +350,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
                   className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
                     currentPage === 'consulta-cpf'
                       ? 'bg-[#1a1a1a] text-white'
-                      : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                      : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
                   }`}
                 >
                   Consulta CPF
@@ -366,7 +366,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
             className={`flex items-center gap-3 px-3 py-2 text-sm font-medium rounded transition ${
               currentPage === 'acessos'
                 ? 'bg-[#1a1a1a] text-white'
-                : 'text-[#a3a3a3] hover:bg-[#111111] hover:text-white'
+                : 'text-[#d1d1d1] hover:bg-[#111111] hover:text-white'
             }`}
           >
             Acessos
@@ -382,7 +382,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs text-white font-medium truncate">{activeNome || 'Usuário'}</p>
-            <p className="text-xs text-[#666666] truncate">{isMaster ? 'Master' : 'Usuário'}</p>
+            <p className="text-xs text-[#b3b3b3] truncate">{isMaster ? 'Master' : 'Usuário'}</p>
           </div>
         </div>
       </div>

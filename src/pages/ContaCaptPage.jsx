@@ -21,7 +21,7 @@ export default function ContaCaptPage() {
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-white">Importar Conta Capt</h1>
-        <p className="text-sm text-[#666666] mt-1">Importe dados de boletos diretamente do arquivo de gestão da Capt Capital</p>
+        <p className="text-sm text-[#b3b3b3] mt-1">Importe dados de boletos diretamente do arquivo de gestão da Capt Capital</p>
       </div>
 
       {/* Upload Area */}

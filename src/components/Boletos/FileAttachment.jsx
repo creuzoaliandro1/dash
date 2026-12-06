@@ -91,7 +91,7 @@ export default function FileAttachment({ boletoId, contaId, onAttachmentsChange 
   if (!boletoId) {
     return (
       <div className="p-4 bg-[#0a0a0a] border border-[#2a2a2a] rounded-lg">
-        <p className="text-[#666666] text-sm">💾 Salve o boleto primeiro para adicionar anexos</p>
+        <p className="text-[#b3b3b3] text-sm">💾 Salve o boleto primeiro para adicionar anexos</p>
       </div>
     )
   }
@@ -123,34 +123,34 @@ export default function FileAttachment({ boletoId, contaId, onAttachmentsChange 
           />
           <span className={`inline-block px-4 py-2 rounded text-sm font-medium transition cursor-pointer whitespace-nowrap ${
             uploading
-              ? 'bg-[#2a2a2a] text-[#666666] cursor-not-allowed'
+              ? 'bg-[#2a2a2a] text-[#b3b3b3] cursor-not-allowed'
               : 'bg-white text-black hover:opacity-90'
           }`}>
             {uploading ? '⏳ Anexando...' : '➕ Anexar arquivo'}
           </span>
         </label>
-        <p className="text-[#666666] text-xs mt-2">Formatos permitidos: XML, Excel (.xlsx, .xls), PDF</p>
+        <p className="text-[#b3b3b3] text-xs mt-2">Formatos permitidos: XML, Excel (.xlsx, .xls), PDF</p>
       </div>
 
       {/* Lista de anexos */}
       {isLoading ? (
-        <p className="text-[#666666] text-sm">Carregando anexos...</p>
+        <p className="text-[#b3b3b3] text-sm">Carregando anexos...</p>
       ) : anexos.length === 0 ? (
-        <p className="text-[#666666] text-sm">Nenhum anexo ainda</p>
+        <p className="text-[#b3b3b3] text-sm">Nenhum anexo ainda</p>
       ) : (
         <div className="space-y-2">
           {anexos.map((anexo) => (
             <div key={anexo.id} className="flex items-center justify-between p-3 bg-[#111111] border border-[#2a2a2a] rounded">
               <div className="flex-1 min-w-0">
                 <p className="text-white text-sm font-medium truncate">{anexo.nome_arquivo}</p>
-                <p className="text-[#666666] text-xs">
+                <p className="text-[#b3b3b3] text-xs">
                   {formatarTamaho(anexo.tamanho_bytes)} • {formatarData(anexo.data_upload)}
                 </p>
               </div>
               <div className="flex gap-2 ml-4 flex-shrink-0">
                 <button
                   onClick={() => handleDownloadAnexo(anexo)}
-                  className="p-2 text-[#a3a3a3] hover:text-white transition"
+                  className="p-2 text-[#d1d1d1] hover:text-white transition"
                   title="Download"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -159,7 +159,7 @@ export default function FileAttachment({ boletoId, contaId, onAttachmentsChange 
                 </button>
                 <button
                   onClick={() => handleDeleteAnexo(anexo.id, anexo.caminho_storage)}
-                  className="p-2 text-[#a3a3a3] hover:text-red-500 transition"
+                  className="p-2 text-[#d1d1d1] hover:text-red-500 transition"
                   title="Deletar"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -8,7 +8,7 @@ const STATUS_BADGE = {
   pendente: 'text-yellow-400 border-yellow-900',
   processado: 'text-green-400 border-green-900',
   erro: 'text-red-400 border-red-900',
-  descartado: 'text-[#666666] border-[#2a2a2a]',
+  descartado: 'text-[#b3b3b3] border-[#2a2a2a]',
 }
 
 export default function IntegracaoTab() {
@@ -81,7 +81,7 @@ export default function IntegracaoTab() {
             ))}
           </div>
         </div>
-        <p className="text-[10px] text-[#666666] mt-2">
+        <p className="text-[10px] text-[#b3b3b3] mt-2">
           Idempotente (RI-02): reprocessar não duplica lançamentos. Eventos sem mapeamento permanecem na fila (RI-04).
         </p>
         {msg && <p className="text-xs text-green-400 mt-2">{msg}</p>}
@@ -97,7 +97,7 @@ export default function IntegracaoTab() {
         </div>
         <table className="w-full text-xs">
           <thead>
-            <tr className="border-b border-[#1f1f1f] text-[#666666] uppercase tracking-wider">
+            <tr className="border-b border-[#1f1f1f] text-[#b3b3b3] uppercase tracking-wider">
               <th className="text-left py-2 font-semibold">Evento</th>
               <th className="text-left py-2 font-semibold">Débito</th>
               <th className="text-left py-2 font-semibold">Crédito</th>
@@ -109,12 +109,12 @@ export default function IntegracaoTab() {
             {mapeamentos.map(m => (
               <tr key={m.id} className={`border-b border-[#141414] ${!m.ativo ? 'opacity-40' : ''}`}>
                 <td className="py-2 text-white">{m.evento}</td>
-                <td className="py-2 text-[#a3a3a3]">{m.debito?.codigo} — {m.debito?.nome}</td>
-                <td className="py-2 text-[#a3a3a3]">{m.credito?.codigo} — {m.credito?.nome}</td>
-                <td className="py-2 text-[#666666]">{m.ativo ? 'Sim' : 'Não'}</td>
+                <td className="py-2 text-[#d1d1d1]">{m.debito?.codigo} — {m.debito?.nome}</td>
+                <td className="py-2 text-[#d1d1d1]">{m.credito?.codigo} — {m.credito?.nome}</td>
+                <td className="py-2 text-[#b3b3b3]">{m.ativo ? 'Sim' : 'Não'}</td>
                 <td className="py-2 text-right">
                   <button onClick={() => { setErro(''); setFormMap({ id: m.id, evento: m.evento, conta_debito_id: m.conta_debito_id, conta_credito_id: m.conta_credito_id, ativo: m.ativo }) }}
-                    className="text-[#666666] hover:text-white">Editar</button>
+                    className="text-[#b3b3b3] hover:text-white">Editar</button>
                 </td>
               </tr>
             ))}
@@ -133,11 +133,11 @@ export default function IntegracaoTab() {
               {analiticas.map(c => <option key={c.id} value={c.id}>{c.codigo} — {c.nome}</option>)}
             </select>
             <div className="flex items-center gap-2">
-              <label className="text-xs text-[#a3a3a3] flex items-center gap-1">
+              <label className="text-xs text-[#d1d1d1] flex items-center gap-1">
                 <input type="checkbox" checked={formMap.ativo} onChange={e => setFormMap({ ...formMap, ativo: e.target.checked })} /> Ativo
               </label>
               <button onClick={salvarMap} className="px-2 py-1 bg-white text-black rounded text-xs font-semibold ml-auto">Salvar</button>
-              <button onClick={() => setFormMap(null)} className="px-2 py-1 border border-[#2a2a2a] text-[#a3a3a3] rounded text-xs">✕</button>
+              <button onClick={() => setFormMap(null)} className="px-2 py-1 border border-[#2a2a2a] text-[#d1d1d1] rounded text-xs">✕</button>
             </div>
             {erro && <p className="text-xs text-red-400 md:col-span-4">{erro}</p>}
           </div>
@@ -157,7 +157,7 @@ export default function IntegracaoTab() {
         </div>
         <table className="w-full text-xs">
           <thead>
-            <tr className="border-b border-[#1f1f1f] text-[#666666] uppercase tracking-wider">
+            <tr className="border-b border-[#1f1f1f] text-[#b3b3b3] uppercase tracking-wider">
               <th className="text-left py-2 font-semibold">Evento</th>
               <th className="text-left py-2 font-semibold">Documento</th>
               <th className="text-left py-2 font-semibold">Sacado</th>
@@ -170,8 +170,8 @@ export default function IntegracaoTab() {
             {pendencias.map(p => (
               <tr key={p.id} className="border-b border-[#141414] hover:bg-[#111111]">
                 <td className="py-2 text-white">{p.evento}</td>
-                <td className="py-2 text-[#a3a3a3]">{p.payload_json?.documento || '—'}</td>
-                <td className="py-2 text-[#a3a3a3] max-w-[200px] truncate">{p.payload_json?.sacado || '—'}</td>
+                <td className="py-2 text-[#d1d1d1]">{p.payload_json?.documento || '—'}</td>
+                <td className="py-2 text-[#d1d1d1] max-w-[200px] truncate">{p.payload_json?.sacado || '—'}</td>
                 <td className="py-2 text-right text-white">{formatCurrency(p.payload_json?.valor)}</td>
                 <td className="py-2 pl-3">
                   <span className={`border rounded px-1.5 py-0.5 text-[10px] uppercase ${STATUS_BADGE[p.status]}`}>{p.status}</span>
@@ -180,7 +180,7 @@ export default function IntegracaoTab() {
               </tr>
             ))}
             {pendencias.length === 0 && (
-              <tr><td colSpan="6" className="py-6 text-center text-[#666666]">Nenhuma pendência — clique em "Capturar eventos"</td></tr>
+              <tr><td colSpan="6" className="py-6 text-center text-[#b3b3b3]">Nenhuma pendência — clique em "Capturar eventos"</td></tr>
             )}
           </tbody>
         </table>

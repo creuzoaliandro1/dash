@@ -38,7 +38,7 @@ function RawJson({ data }) {
   if (!data) return null
   return (
     <details className="mt-2 bg-[#111111] border border-[#2a2a2a] rounded-md p-2">
-      <summary className="text-xs text-[#a3a3a3] cursor-pointer select-none">Resposta completa (JSON)</summary>
+      <summary className="text-xs text-[#d1d1d1] cursor-pointer select-none">Resposta completa (JSON)</summary>
       <pre className="mt-2 text-[11px] text-[#d4d4d4] whitespace-pre-wrap break-all max-h-[420px] overflow-auto">
         {JSON.stringify(data, null, 2)}
       </pre>
@@ -127,7 +127,7 @@ function ConsultarLancamentoFuturoCard() {
             <input type="date" className={inputCls} value={dataFim} onChange={(e) => setDataFim(e.target.value)} disabled={loading} />
           </Field>
           <div className="flex items-end pb-2">
-            <label className="flex items-center gap-2 text-xs text-[#a3a3a3]">
+            <label className="flex items-center gap-2 text-xs text-[#d1d1d1]">
               <input type="checkbox" checked={apenasPendentes} onChange={(e) => setApenasPendentes(e.target.checked)} disabled={loading} />
               Apenas agendamentos pendentes
             </label>
@@ -145,7 +145,7 @@ function ConsultarLancamentoFuturoCard() {
         <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md w-full">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-[#141414] text-[#666666] uppercase tracking-wider">
+              <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
                 <th className="text-left px-3 py-2">Código</th>
                 <th className="text-left px-3 py-2">Nome</th>
                 <th className="text-left px-3 py-2">Documento</th>
@@ -232,7 +232,7 @@ function CancelarLancamentoFuturoCard() {
 
         {resposta && (
           <div className="p-3 rounded-md text-xs border bg-[#111111] border-[#2a2a2a] text-[#d4d4d4] space-y-1">
-            <p><span className="text-[#a3a3a3]">Situação:</span> {SITUACAO_LABELS[resposta?.situacao] ?? resposta?.situacao ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Situação:</span> {SITUACAO_LABELS[resposta?.situacao] ?? resposta?.situacao ?? '—'}</p>
           </div>
         )}
 
@@ -250,7 +250,7 @@ function CancelarLancamentoFuturoCard() {
 function ContaFields({ prefixLabel, agencia, setAgencia, agenciaDigito, setAgenciaDigito, conta, setConta, contaDigito, setContaDigito, tipoConta, setTipoConta, modeloConta, setModeloConta, disabled }) {
   return (
     <div className="space-y-2">
-      <p className="text-xs font-medium text-[#a3a3a3]">{prefixLabel}</p>
+      <p className="text-xs font-medium text-[#d1d1d1]">{prefixLabel}</p>
       <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
         <Field label="Agência">
           <input className={inputCls} value={agencia} onChange={(e) => setAgencia(e.target.value)} disabled={disabled} maxLength={4} />
@@ -412,12 +412,12 @@ function TransferenciaEntreContasCard() {
 
         {resposta && (
           <div className="p-3 rounded-md text-xs border bg-[#111111] border-[#2a2a2a] text-[#d4d4d4] space-y-1">
-            <p><span className="text-[#a3a3a3]">Valor transacionado:</span> {formatMoeda(resposta?.valorTransacao)}</p>
-            <p><span className="text-[#a3a3a3]">Custo da transação:</span> {formatMoeda(resposta?.custoTransacao)}</p>
-            <p><span className="text-[#a3a3a3]">Código de autenticação:</span> {resposta?.codigoAutenticacao ?? '—'}</p>
-            <p><span className="text-[#a3a3a3]">Código da transação:</span> {resposta?.codigoTransacao ?? '—'}</p>
-            <p><span className="text-[#a3a3a3]">Código do movimento:</span> {resposta?.codigoMovimento ?? '—'}</p>
-            <p><span className="text-[#a3a3a3]">Handshake real utilizado:</span> {resposta?.handshakeRealizado ? 'Sim' : 'Não (IgnoraHandshake)'}</p>
+            <p><span className="text-[#d1d1d1]">Valor transacionado:</span> {formatMoeda(resposta?.valorTransacao)}</p>
+            <p><span className="text-[#d1d1d1]">Custo da transação:</span> {formatMoeda(resposta?.custoTransacao)}</p>
+            <p><span className="text-[#d1d1d1]">Código de autenticação:</span> {resposta?.codigoAutenticacao ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Código da transação:</span> {resposta?.codigoTransacao ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Código do movimento:</span> {resposta?.codigoMovimento ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Handshake real utilizado:</span> {resposta?.handshakeRealizado ? 'Sim' : 'Não (IgnoraHandshake)'}</p>
           </div>
         )}
 
@@ -545,7 +545,7 @@ function TransferenciaTedCard() {
         />
 
         <div className="space-y-2">
-          <p className="text-xs font-medium text-[#a3a3a3]">Favorecido</p>
+          <p className="text-xs font-medium text-[#d1d1d1]">Favorecido</p>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
             <Field label="Nome">
               <input className={inputCls} value={favNome} onChange={(e) => setFavNome(e.target.value)} disabled={submitting} />
@@ -615,12 +615,12 @@ function TransferenciaTedCard() {
 
         {resposta && (
           <div className="p-3 rounded-md text-xs border bg-[#111111] border-[#2a2a2a] text-[#d4d4d4] space-y-1">
-            <p><span className="text-[#a3a3a3]">Valor transacionado:</span> {formatMoeda(resposta?.valorTransacao)}</p>
-            <p><span className="text-[#a3a3a3]">Custo da transação:</span> {formatMoeda(resposta?.custoTransacao)}</p>
-            <p><span className="text-[#a3a3a3]">Código de autenticação:</span> {resposta?.codigoAutenticacao ?? '—'}</p>
-            <p><span className="text-[#a3a3a3]">Código da transação:</span> {resposta?.codigoTransacao ?? '—'}</p>
-            <p><span className="text-[#a3a3a3]">Código do movimento:</span> {resposta?.codigoMovimento ?? '—'}</p>
-            <p><span className="text-[#a3a3a3]">Handshake real utilizado:</span> {resposta?.handshakeRealizado ? 'Sim' : 'Não (IgnoraHandshake)'}</p>
+            <p><span className="text-[#d1d1d1]">Valor transacionado:</span> {formatMoeda(resposta?.valorTransacao)}</p>
+            <p><span className="text-[#d1d1d1]">Custo da transação:</span> {formatMoeda(resposta?.custoTransacao)}</p>
+            <p><span className="text-[#d1d1d1]">Código de autenticação:</span> {resposta?.codigoAutenticacao ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Código da transação:</span> {resposta?.codigoTransacao ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Código do movimento:</span> {resposta?.codigoMovimento ?? '—'}</p>
+            <p><span className="text-[#d1d1d1]">Handshake real utilizado:</span> {resposta?.handshakeRealizado ? 'Sim' : 'Não (IgnoraHandshake)'}</p>
           </div>
         )}
 

@@ -21,14 +21,14 @@ function ListaCrud({ titulo, colunas, linhas, onSalvar, formVazio, renderForm, r
       </div>
       <table className="w-full text-xs">
         <thead>
-          <tr className="border-b border-[#1f1f1f] text-[#666666] uppercase tracking-wider">
+          <tr className="border-b border-[#1f1f1f] text-[#b3b3b3] uppercase tracking-wider">
             {colunas.map(c => <th key={c} className="text-left py-2 font-semibold">{c}</th>)}
             <th className="text-right py-2 font-semibold">Ações</th>
           </tr>
         </thead>
         <tbody>
           {linhas.map(l => renderLinha(l, () => { setErro(''); setForm({ ...l }) }))}
-          {linhas.length === 0 && <tr><td colSpan={colunas.length + 1} className="py-6 text-center text-[#666666]">Nenhum registro</td></tr>}
+          {linhas.length === 0 && <tr><td colSpan={colunas.length + 1} className="py-6 text-center text-[#b3b3b3]">Nenhum registro</td></tr>}
         </tbody>
       </table>
       {form && (
@@ -36,7 +36,7 @@ function ListaCrud({ titulo, colunas, linhas, onSalvar, formVazio, renderForm, r
           {renderForm(form, setForm)}
           {erro && <p className="text-xs text-red-400 mt-2">{erro}</p>}
           <div className="flex justify-end gap-2 mt-3">
-            <button onClick={() => setForm(null)} className="px-3 py-1.5 border border-[#2a2a2a] text-[#a3a3a3] rounded text-xs hover:text-white transition">Cancelar</button>
+            <button onClick={() => setForm(null)} className="px-3 py-1.5 border border-[#2a2a2a] text-[#d1d1d1] rounded text-xs hover:text-white transition">Cancelar</button>
             <button onClick={salvar} className="px-3 py-1.5 bg-white text-black rounded text-xs font-semibold hover:bg-gray-200 transition">Salvar</button>
           </div>
         </div>
@@ -69,17 +69,17 @@ export default function CadastrosTab() {
         }}
         renderLinha={(l, editar) => (
           <tr key={l.id} className={`border-b border-[#141414] ${!l.ativo ? 'opacity-40' : ''}`}>
-            <td className="py-2 text-[#a3a3a3]">{l.codigo}</td>
+            <td className="py-2 text-[#d1d1d1]">{l.codigo}</td>
             <td className="py-2 text-white">{l.nome}</td>
-            <td className="py-2 text-[#666666]">{l.ativo ? 'Sim' : 'Não'}</td>
-            <td className="py-2 text-right"><button onClick={editar} className="text-[#666666] hover:text-white">Editar</button></td>
+            <td className="py-2 text-[#b3b3b3]">{l.ativo ? 'Sim' : 'Não'}</td>
+            <td className="py-2 text-right"><button onClick={editar} className="text-[#b3b3b3] hover:text-white">Editar</button></td>
           </tr>
         )}
         renderForm={(f, set) => (
           <div className="grid grid-cols-3 gap-3">
             <input value={f.codigo} onChange={e => set({ ...f, codigo: e.target.value })} placeholder="Código (ex.: 04)" className={inputCls} />
             <input value={f.nome} onChange={e => set({ ...f, nome: e.target.value })} placeholder="Nome" className={inputCls} />
-            <label className="text-xs text-[#a3a3a3] flex items-center gap-2">
+            <label className="text-xs text-[#d1d1d1] flex items-center gap-2">
               <input type="checkbox" checked={f.ativo} onChange={e => set({ ...f, ativo: e.target.checked })} /> Ativo
             </label>
           </div>
@@ -98,17 +98,17 @@ export default function CadastrosTab() {
         }}
         renderLinha={(l, editar) => (
           <tr key={l.id} className={`border-b border-[#141414] ${!l.ativo ? 'opacity-40' : ''}`}>
-            <td className="py-2 text-[#a3a3a3]">{l.codigo}</td>
+            <td className="py-2 text-[#d1d1d1]">{l.codigo}</td>
             <td className="py-2 text-white max-w-[260px] truncate" title={l.descricao}>{l.descricao}</td>
-            <td className="py-2 text-[#666666]">{l.exige_complemento ? 'Sim' : 'Não'}</td>
-            <td className="py-2 text-right"><button onClick={editar} className="text-[#666666] hover:text-white">Editar</button></td>
+            <td className="py-2 text-[#b3b3b3]">{l.exige_complemento ? 'Sim' : 'Não'}</td>
+            <td className="py-2 text-right"><button onClick={editar} className="text-[#b3b3b3] hover:text-white">Editar</button></td>
           </tr>
         )}
         renderForm={(f, set) => (
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-3 gap-3">
               <input value={f.codigo} onChange={e => set({ ...f, codigo: e.target.value })} placeholder="Código (ex.: H07)" className={inputCls} />
-              <label className="text-xs text-[#a3a3a3] flex items-center gap-2 col-span-2">
+              <label className="text-xs text-[#d1d1d1] flex items-center gap-2 col-span-2">
                 <input type="checkbox" checked={f.exige_complemento} onChange={e => set({ ...f, exige_complemento: e.target.checked })} />
                 Exige complemento
               </label>

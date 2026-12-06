@@ -495,8 +495,8 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
   if (boletos.length === 0) {
     return (
       <div className="p-8 text-center">
-        <p className="text-[#a3a3a3] text-sm font-medium">Nenhum boleto emitido ainda</p>
-        <p className="text-[#666666] text-xs mt-2">Clique em "Emitir boleto" para começar</p>
+        <p className="text-[#d1d1d1] text-sm font-medium">Nenhum boleto emitido ainda</p>
+        <p className="text-[#b3b3b3] text-xs mt-2">Clique em "Emitir boleto" para começar</p>
       </div>
     )
   }
@@ -512,7 +512,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
             onChange={toggleAll}
             className="w-4 h-4 cursor-pointer accent-white flex-shrink-0"
           />
-          <div className="flex-1 flex gap-1 text-[11px] font-semibold text-[#666666] uppercase tracking-wider">
+          <div className="flex-1 flex gap-1 text-[11px] font-semibold text-[#b3b3b3] uppercase tracking-wider">
             <SortableHeader column="num_lancamento" label="LANC" flex="0 0 40px" align="text-right" />
             <SortableHeader column="nosso_numero" label="Nosso Número" flex="0 0 120px" align="text-right" />
             {showGerado && (
@@ -553,33 +553,33 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                 className="w-4 h-4 cursor-pointer accent-white flex-shrink-0"
               />
               <div className="flex-1 flex gap-1 text-[11px] items-center">
-                <div style={{ flex: '0 0 40px' }} className="text-[#a3a3a3] text-right">
+                <div style={{ flex: '0 0 40px' }} className="text-[#d1d1d1] text-right">
                   {boleto.num_lancamento || '—'}
                 </div>
-                <div style={{ flex: '0 0 120px' }} className="text-[#a3a3a3] font-mono text-right" title={boleto._registroBB ? 'Nosso Número do Banco do Brasil' : undefined}>
+                <div style={{ flex: '0 0 120px' }} className="text-[#d1d1d1] font-mono text-right" title={boleto._registroBB ? 'Nosso Número do Banco do Brasil' : undefined}>
                   {nossoNumeroExibido(boleto) || '—'}
                 </div>
                 {showGerado && (
-                  <div style={{ flex: '0 0 50px' }} className="text-[#a3a3a3] text-center">
+                  <div style={{ flex: '0 0 50px' }} className="text-[#d1d1d1] text-center">
                     {boleto.created_at ? formatDate(boleto.created_at) : '—'}
                   </div>
                 )}
-                <div style={{ flex: '0 0 50px' }} className="text-[#a3a3a3] text-center">
+                <div style={{ flex: '0 0 50px' }} className="text-[#d1d1d1] text-center">
                   {boleto.data_emissao ? formatDate(boleto.data_emissao) : '—'}
                 </div>
-                <div style={{ flex: '0 0 105px' }} className="text-[#a3a3a3] font-medium text-right">
+                <div style={{ flex: '0 0 105px' }} className="text-[#d1d1d1] font-medium text-right">
                   {boleto.num_titulo || boleto.numero_documento || '—'}
                 </div>
-                <div style={{ flex: '0 0 65px' }} className="text-[#a3a3a3] font-mono text-right">
+                <div style={{ flex: '0 0 65px' }} className="text-[#d1d1d1] font-mono text-right">
                   {boleto.valor ? formatCurrency(boleto.valor) : '0,00'}
                 </div>
-                <div style={{ flex: '0 0 50px' }} className="text-[#a3a3a3] text-center">
+                <div style={{ flex: '0 0 50px' }} className="text-[#d1d1d1] text-center">
                   {boleto.data_vencimento ? formatDate(boleto.data_vencimento) : '—'}
                 </div>
-                <div style={{ flex: '1' }} className="text-[#a3a3a3] truncate text-left">
+                <div style={{ flex: '1' }} className="text-[#d1d1d1] truncate text-left">
                   {boleto.sacado_nome || '—'}
                 </div>
-                <div style={{ flex: '0 0 110px' }} className="text-[#a3a3a3] font-mono text-center">
+                <div style={{ flex: '0 0 110px' }} className="text-[#d1d1d1] font-mono text-center">
                   {boleto.sacado_cic || '—'}
                 </div>
                 <div style={{ flex: '0 0 60px' }} className="flex justify-center">
@@ -594,7 +594,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                 <div style={{ flex: '0 0 40px' }} className="flex justify-center relative" ref={menuRef}>
                   <button
                     onClick={() => handleMenuToggle(index)}
-                    className="text-[#a3a3a3] hover:text-white transition p-1"
+                    className="text-[#d1d1d1] hover:text-white transition p-1"
                     title="Ações"
                   >
                     <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -701,14 +701,14 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                     <a
                       href={pdfPreviewUrl}
                       download={`boleto_${pdfPreviewBoleto.num_titulo || pdfPreviewBoleto.numero_documento || pdfPreviewBoleto.id || 'doc'}.pdf`}
-                      className="text-xs text-[#a3a3a3] hover:text-white border border-[#2a2a2a] hover:border-[#444] px-3 py-1 rounded transition"
+                      className="text-xs text-[#d1d1d1] hover:text-white border border-[#2a2a2a] hover:border-[#444] px-3 py-1 rounded transition"
                     >
                       ⬇ Baixar
                     </a>
                   )}
                   <button
                     onClick={() => setPdfPreviewOpen(false)}
-                    className="text-[#666666] hover:text-white transition text-2xl"
+                    className="text-[#b3b3b3] hover:text-white transition text-2xl"
                   >
                     ✕
                   </button>
@@ -736,7 +736,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                 <h2 className="text-white text-sm font-medium">Duplicata</h2>
                 <button
                   onClick={() => setDuplicataPdfOpen(false)}
-                  className="text-[#666666] hover:text-white transition text-2xl"
+                  className="text-[#b3b3b3] hover:text-white transition text-2xl"
                 >
                   ✕
                 </button>
@@ -746,7 +746,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
               <div className="p-6">
                 {generatingDuplicata ? (
                   <div className="flex items-center justify-center h-[950px]">
-                    <p className="text-[#a3a3a3]">Gerando Duplicata...</p>
+                    <p className="text-[#d1d1d1]">Gerando Duplicata...</p>
                   </div>
                 ) : (
                   <iframe
@@ -772,14 +772,14 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                     <a
                       href={notaFiscalPdfUrl}
                       download="nota_fiscal.pdf"
-                      className="text-xs text-[#a3a3a3] hover:text-white border border-[#2a2a2a] hover:border-[#444] px-3 py-1 rounded transition"
+                      className="text-xs text-[#d1d1d1] hover:text-white border border-[#2a2a2a] hover:border-[#444] px-3 py-1 rounded transition"
                     >
                       ⬇ Baixar
                     </a>
                   )}
                   <button
                     onClick={() => setNotaFiscalPdfOpen(false)}
-                    className="text-[#666666] hover:text-white transition text-2xl"
+                    className="text-[#b3b3b3] hover:text-white transition text-2xl"
                   >
                     ✕
                   </button>
@@ -790,7 +790,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
               <div className="p-6">
                 {generatingNotaFiscal || !notaFiscalPdfUrl ? (
                   <div className="flex items-center justify-center h-[950px]">
-                    <p className="text-[#a3a3a3]">Gerando Nota Fiscal...</p>
+                    <p className="text-[#d1d1d1]">Gerando Nota Fiscal...</p>
                   </div>
                 ) : (
                   <iframe
@@ -813,7 +813,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                 <h2 className="text-white text-sm font-medium">Borderô</h2>
                 <button
                   onClick={() => setBorderoPdfOpen(false)}
-                  className="text-[#666666] hover:text-white transition text-2xl"
+                  className="text-[#b3b3b3] hover:text-white transition text-2xl"
                 >
                   ✕
                 </button>
@@ -823,7 +823,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
               <div className="p-6">
                 {generatingBordero || !borderoPdfUrl ? (
                   <div className="flex items-center justify-center h-[950px]">
-                    <p className="text-[#a3a3a3]">Gerando Borderô...</p>
+                    <p className="text-[#d1d1d1]">Gerando Borderô...</p>
                   </div>
                 ) : (
                   <iframe

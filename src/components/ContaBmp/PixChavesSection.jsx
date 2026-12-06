@@ -35,7 +35,7 @@ function RawJson({ data }) {
   if (!data) return null
   return (
     <details className="mt-2 bg-[#111111] border border-[#2a2a2a] rounded-md p-3">
-      <summary className="text-xs text-[#a3a3a3] cursor-pointer select-none">Resposta completa (JSON)</summary>
+      <summary className="text-xs text-[#d1d1d1] cursor-pointer select-none">Resposta completa (JSON)</summary>
       <pre className="mt-2 text-[11px] text-[#d4d4d4] whitespace-pre-wrap break-all max-h-[420px] overflow-auto">
         {JSON.stringify(data, null, 2)}
       </pre>
@@ -48,7 +48,7 @@ function TabelaGenerica({ linhas, colunas, chaveLinha }) {
     <div className="mt-2 w-full overflow-x-auto border border-[#2a2a2a] rounded-md">
       <table className="w-full text-xs">
         <thead>
-          <tr className="bg-[#141414] text-[#666666] uppercase tracking-wider">
+          <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
             {colunas.map((c) => (
               <th key={c.key} className="text-left px-3 py-2">{c.label}</th>
             ))}
@@ -281,11 +281,11 @@ function ConsultarChaveCard() {
 
       {chaveInfo && (
         <div className="mt-2 w-full grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
-          <div><span className="text-[#666666]">Chave: </span><span className="text-[#d4d4d4]">{chaveInfo.chave ?? '—'}</span></div>
-          <div><span className="text-[#666666]">Correntista: </span><span className="text-[#d4d4d4]">{chaveInfo.nomeCorrentista ?? '—'}</span></div>
-          <div><span className="text-[#666666]">Nome fantasia: </span><span className="text-[#d4d4d4]">{chaveInfo.nomeFantasia ?? '—'}</span></div>
-          <div><span className="text-[#666666]">Documento: </span><span className="text-[#d4d4d4]">{chaveInfo.documentoFederal ?? '—'}</span></div>
-          <div><span className="text-[#666666]">Banco: </span><span className="text-[#d4d4d4]">{chaveInfo.banco?.descricao ?? '—'}</span></div>
+          <div><span className="text-[#b3b3b3]">Chave: </span><span className="text-[#d4d4d4]">{chaveInfo.chave ?? '—'}</span></div>
+          <div><span className="text-[#b3b3b3]">Correntista: </span><span className="text-[#d4d4d4]">{chaveInfo.nomeCorrentista ?? '—'}</span></div>
+          <div><span className="text-[#b3b3b3]">Nome fantasia: </span><span className="text-[#d4d4d4]">{chaveInfo.nomeFantasia ?? '—'}</span></div>
+          <div><span className="text-[#b3b3b3]">Documento: </span><span className="text-[#d4d4d4]">{chaveInfo.documentoFederal ?? '—'}</span></div>
+          <div><span className="text-[#b3b3b3]">Banco: </span><span className="text-[#d4d4d4]">{chaveInfo.banco?.descricao ?? '—'}</span></div>
         </div>
       )}
 
@@ -597,14 +597,14 @@ function PortabilidadeCard({ codigoInicial }) {
 
       {info && (
         <div className="mt-2 w-full grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
-          <div><span className="text-[#666666]">Chave: </span><span className="text-[#d4d4d4]">{info.chave ?? '—'}</span></div>
-          <div><span className="text-[#666666]">Solicitante: </span><span className="text-[#d4d4d4]">{info.nomeSolicitante ?? info.participanteSolicitante ?? '—'}</span></div>
-          <div><span className="text-[#666666]">Documento solicitante: </span><span className="text-[#d4d4d4]">{info.documentoSolicitante ?? '—'}</span></div>
-          <div><span className="text-[#666666]">Status reivindicação: </span><span className="text-[#d4d4d4]">{info.statusReivindicacao ?? '—'}</span></div>
-          <div><span className="text-[#666666]">Situação: </span><span className="text-[#d4d4d4]">{info.situacao ?? '—'}</span></div>
-          <div><span className="text-[#666666]">Prazo resolução: </span><span className="text-[#d4d4d4]">{formatDataHora(info.prazoResolucao)}</span></div>
-          <div><span className="text-[#666666]">Prazo conclusão: </span><span className="text-[#d4d4d4]">{formatDataHora(info.prazoConclusao)}</span></div>
-          <div><span className="text-[#666666]">Data inclusão: </span><span className="text-[#d4d4d4]">{formatDataHora(info.dtInclusao)}</span></div>
+          <div><span className="text-[#b3b3b3]">Chave: </span><span className="text-[#d4d4d4]">{info.chave ?? '—'}</span></div>
+          <div><span className="text-[#b3b3b3]">Solicitante: </span><span className="text-[#d4d4d4]">{info.nomeSolicitante ?? info.participanteSolicitante ?? '—'}</span></div>
+          <div><span className="text-[#b3b3b3]">Documento solicitante: </span><span className="text-[#d4d4d4]">{info.documentoSolicitante ?? '—'}</span></div>
+          <div><span className="text-[#b3b3b3]">Status reivindicação: </span><span className="text-[#d4d4d4]">{info.statusReivindicacao ?? '—'}</span></div>
+          <div><span className="text-[#b3b3b3]">Situação: </span><span className="text-[#d4d4d4]">{info.situacao ?? '—'}</span></div>
+          <div><span className="text-[#b3b3b3]">Prazo resolução: </span><span className="text-[#d4d4d4]">{formatDataHora(info.prazoResolucao)}</span></div>
+          <div><span className="text-[#b3b3b3]">Prazo conclusão: </span><span className="text-[#d4d4d4]">{formatDataHora(info.prazoConclusao)}</span></div>
+          <div><span className="text-[#b3b3b3]">Data inclusão: </span><span className="text-[#d4d4d4]">{formatDataHora(info.dtInclusao)}</span></div>
         </div>
       )}
 
@@ -744,7 +744,7 @@ function FavorecidoCard() {
       </form>
 
       {resposta?.codigoFavorecido && (
-        <p className="mt-2 text-xs text-[#a3a3a3]">Código do favorecido: <span className="text-white">{resposta.codigoFavorecido}</span></p>
+        <p className="mt-2 text-xs text-[#d1d1d1]">Código do favorecido: <span className="text-white">{resposta.codigoFavorecido}</span></p>
       )}
 
       <RawJson data={resposta?.raw} />
@@ -822,7 +822,7 @@ function MfaCard() {
       </form>
 
       {resposta?.codigoAutenticacao && (
-        <p className="mt-3 text-xs text-[#a3a3a3]">
+        <p className="mt-3 text-xs text-[#d1d1d1]">
           Código de autenticação: <span className="text-white">{resposta.codigoAutenticacao}</span>
         </p>
       )}

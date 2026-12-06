@@ -40,7 +40,7 @@ function RawJson({ data }) {
   if (!data) return null
   return (
     <details className="mt-2 bg-[#111111] border border-[#2a2a2a] rounded-md p-2">
-      <summary className="text-xs text-[#a3a3a3] cursor-pointer select-none">Resposta completa (JSON)</summary>
+      <summary className="text-xs text-[#d1d1d1] cursor-pointer select-none">Resposta completa (JSON)</summary>
       <pre className="mt-2 text-[11px] text-[#d4d4d4] whitespace-pre-wrap break-all max-h-[420px] overflow-auto">
         {JSON.stringify(data, null, 2)}
       </pre>
@@ -53,7 +53,7 @@ function TabelaGenerica({ linhas, selecionados, onToggle, onToggleTodos, colunas
     <div className="mt-2 overflow-x-auto border border-[#2a2a2a] rounded-md">
       <table className="w-full text-xs">
         <thead>
-          <tr className="bg-[#141414] text-[#666666] uppercase tracking-wider">
+          <tr className="bg-[#141414] text-[#b3b3b3] uppercase tracking-wider">
             <th className="text-left px-3 py-2 w-8">
               <input type="checkbox" checked={linhas.length > 0 && selecionados.size === linhas.length} onChange={onToggleTodos} />
             </th>
@@ -191,7 +191,7 @@ function ProtestaveisCard() {
         <>
           {selecionados.size > 0 && (
             <div className="mt-2 flex items-center justify-between bg-[#111111] border border-[#2a2a2a] rounded-md px-3 py-2">
-              <p className="text-xs text-[#a3a3a3]">{selecionados.size} boleto(s) selecionado(s)</p>
+              <p className="text-xs text-[#d1d1d1]">{selecionados.size} boleto(s) selecionado(s)</p>
               <SecondaryButton type="button" onClick={handleSolicitarProtesto} disabled={solicitando}>
                 {solicitando ? 'Enviando...' : 'Solicitar protesto'}
               </SecondaryButton>
@@ -265,7 +265,7 @@ function HistoricoInstrumentoModal({ codigoBarras, onClose }) {
       <div className="w-full max-w-2xl">
         <div className="flex items-center justify-between mb-2">
           <h2 className="text-white text-sm font-semibold">Protesto — {codigoBarras}</h2>
-          <button type="button" onClick={onClose} className="text-[#a3a3a3] hover:text-white text-sm">Fechar ✕</button>
+          <button type="button" onClick={onClose} className="text-[#d1d1d1] hover:text-white text-sm">Fechar ✕</button>
         </div>
         <Card>
           <Feedback feedback={feedback} />
@@ -391,7 +391,7 @@ function ProtestadosCard() {
         <>
           {selecionados.size > 0 && (
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2 bg-[#111111] border border-[#2a2a2a] rounded-md px-3 py-2">
-              <p className="text-xs text-[#a3a3a3]">{selecionados.size} boleto(s) selecionado(s)</p>
+              <p className="text-xs text-[#d1d1d1]">{selecionados.size} boleto(s) selecionado(s)</p>
               <div className="flex gap-2">
                 <SecondaryButton
                   type="button"
@@ -437,7 +437,7 @@ function ProtestadosCard() {
               <button
                 type="button"
                 onClick={() => setModalCodigoBarras(cb)}
-                className="w-7 h-7 inline-flex items-center justify-center rounded-md text-[#a3a3a3] hover:text-white hover:bg-[#1f1f1f] transition"
+                className="w-7 h-7 inline-flex items-center justify-center rounded-md text-[#d1d1d1] hover:text-white hover:bg-[#1f1f1f] transition"
                 title="Histórico / Instrumento"
               >
                 ⋯
