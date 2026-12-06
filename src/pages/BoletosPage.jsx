@@ -2240,6 +2240,8 @@ export default function BoletosPage() {
                           {registrandoBB ? '⏳ Registrando...' : '🏦 Registrar'}
                         </button>
                       )}
+                      {/* CNAB400: somente usuário Master */}
+                      {userType === 'M' && (<>
                       <button
                         onClick={() => setShowCnab400Sub(!showCnab400Sub)}
                         disabled={generatingCNAB400}
@@ -2277,6 +2279,7 @@ export default function BoletosPage() {
                           </button>
                         </div>
                       )}
+                      </>)}
                     </>
                   )}
                   <button
