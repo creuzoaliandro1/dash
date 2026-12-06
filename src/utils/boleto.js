@@ -705,6 +705,17 @@ const modulo11Barcode = (numero) => {
 // Gera string de 44 digitos do codigo de barras BMP (banco 274)
 // usando campos diretos de capt_boletos + CONTAS
 export const generateBarcodeFromBoleto = (boleto, contaData) => {
+    // Nosso Número no padrão BB (17 dígitos, convênio 3687748): código de barras do BB
+    // 001 9 DV fator(4) valor(10) 000000 nossoNumero(17) carteira(2)
+    const nnBB = String(boleto.nosso_numero || '').replace(/\D/g, '')
+    if (nnBB.length === 17 && nnBB.startsWith('3687748')) {
+        const fatorBB = calcularFatorVencimento(boleto.data_vencimento)
+        const valorBB = getValorForBarcode(boleto.valor)
+        const livre = `000000${nnBB}17`
+        const dvBB = modulo11Barcode(`0019${fatorBB}${valorBB}${livre}`)
+        return `0019${dvBB}${fatorBB}${valorBB}${livre}`
+    }
+
     const banco = '274'
     const moeda = '9'
     const fator = calcularFatorVencimento(boleto.data_vencimento)

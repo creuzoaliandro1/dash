@@ -130,32 +130,48 @@ export const getBoletosCompletos = async (ids) => {
   }
 }
 
-// Buscar proximo nosso_numero da conta e incrementar CONTAS.nnumero
-// IMPORTANTE: Retorna APENAS O NÚMERO BASE (SEM DV)
-// O DV é calculado apenas na geração do CNAB400 (pos 82)
-// Retorna: CONTAS.nnumero + 1 (ex: nnumero=50007 → retorna "50008")
-export const getNextNossoNumero = async (contaId) => {
-  try {
-    // Incremento ATÔMICO via RPC (UPDATE ... RETURNING com lock de linha).
-    // Substitui o antigo SELECT+UPDATE, que sob importação em paralelo
-    // (Promise.all) lia o mesmo nnumero em chamadas simultâneas e gerava
-    // nosso_numero DUPLICADO. A RPC garante uma faixa exclusiva por chamada.
-    const { data, error } = await supabase
-      .rpc('next_nosso_numero', { p_conta_id: contaId, p_count: 1 })
-      .single()
-
-    if (error) throw error
-    if (!data || data.last_num == null) {
-      throw new Error('RPC next_nosso_numero não retornou valor')
-    }
-
-    // Armazena APENAS O NÚMERO, SEM DV (DV é recalculado na geração do CNAB400)
-    return { nossoNumero: String(data.last_num), error: null }
-  } catch (err) {
-    console.error('Erro ao gerar nosso numero:', err)
-    return { nossoNumero: null, error: err }
+// Nosso Número no padrão BB, reservado no Firebird (fonte da verdade):
+// convênio 3687748 (7) + COD_CEDENTE (4) + CEDENTE.NN_CEFSR11 (6) = 17 dígitos.
+// A Edge Function firebird-nosso-numero soma `quantidade` ao NN_CEFSR11 do cedente
+// e devolve a faixa. Números reservados nunca são reaproveitados.
+export const reservarNossosNumerosFirebird = async (contaId, quantidade = 1) => {
+  const { data, error } = await supabase.functions.invoke('firebird-nosso-numero', {
+    body: { contaId, quantidade },
+  })
+  if (error) {
+    let msg = error.message
+    try { const j = await error.context?.json?.(); if (j?.error) msg = j.error } catch { /* sem corpo */ }
+    throw new Error(msg)
   }
+  if (!Array.isArray(data?.nossosNumeros) || data.nossosNumeros.length !== quantidade) {
+    throw new Error(data?.error || 'Firebird não devolveu o Nosso Número')
+  }
+  return data.nossosNumeros
 }
+
+// Próximo Nosso Número da conta (17 dígitos, padrão BB, via Firebird).
+// A importação cria boletos em paralelo (lotes de 50): os pedidos da mesma conta
+// feitos no mesmo instante são agrupados numa única reserva no Firebird.
+const filaNossoNumero = new Map() // contaId -> [resolve, ...]
+export const getNextNossoNumero = (contaId) => new Promise((resolve) => {
+  const chave = String(contaId)
+  let fila = filaNossoNumero.get(chave)
+  if (!fila) {
+    fila = []
+    filaNossoNumero.set(chave, fila)
+    setTimeout(async () => {
+      filaNossoNumero.delete(chave)
+      try {
+        const nns = await reservarNossosNumerosFirebird(contaId, fila.length)
+        fila.forEach((r, i) => r({ nossoNumero: nns[i], error: null }))
+      } catch (err) {
+        console.error('Erro ao gerar nosso numero (Firebird):', err)
+        fila.forEach((r) => r({ nossoNumero: null, error: err }))
+      }
+    }, 50)
+  }
+  fila.push(resolve)
+})
 
 // Criar novo boleto
 // opts.permitirSacadoIncompleto: grava mesmo sem endereço/contato completo
@@ -169,9 +185,8 @@ export const createBoleto = async (contaId, boletoData, opts = {}) => {
       return { data: null, error: erroSacado }
     }
 
-    // IMPORTANTE: SEMPRE gera novo nosso_numero usando o contador CONTAS.nnumero
-    // Isso garante que cada boleto (importado ou novo) tenha um número único e sequencial
-    // Não usa NOSSO_NUMERO do arquivo importado - sempre gera um novo
+    // IMPORTANTE: SEMPRE gera novo nosso_numero no padrão BB, reservado no Firebird
+    // (CEDENTE.NN_CEFSR11). Não usa NOSSO_NUMERO do arquivo importado.
     const { nossoNumero: gerado, error: nnErr } = await getNextNossoNumero(contaId)
     if (nnErr || !gerado) {
       const msg = nnErr?.message || 'erro desconhecido'
@@ -179,7 +194,7 @@ export const createBoleto = async (contaId, boletoData, opts = {}) => {
       throw new Error('Falha ao gerar nosso número da conta: ' + msg)
     }
     const nossoNumeroFinal = gerado
-    console.log('[BoletoService] nosso_numero gerado:', nossoNumeroFinal, '(contador CONTAS.nnumero + 1)')
+    console.log('[BoletoService] nosso_numero gerado:', nossoNumeroFinal, '(Firebird CEDENTE.NN_CEFSR11)')
 
     // Mapear dados para as colunas corretas da tabela capt_boletos
     const dataToInsert = {
@@ -341,22 +356,16 @@ export const createBoletosBulk = async (contaId, boletosData) => {
       return { data: null, error: contaErr || new Error('Conta não encontrada') }
     }
 
-    // 1.1) Reserva ATÔMICA da faixa de nosso_numero para todo o lote (sem corrida).
-    // A RPC incrementa CONTAS.nnumero em N de uma só vez e devolve a faixa
-    // [first_num .. last_num] exclusiva desta chamada.
-    const { data: faixa, error: faixaErr } = await supabase
-      .rpc('next_nosso_numero', { p_conta_id: contaId, p_count: boletosData.length })
-      .single()
-    if (faixaErr || !faixa || faixa.first_num == null) {
-      return { data: null, error: faixaErr || new Error('Falha ao reservar faixa de nosso_numero') }
+    // 1.1) Reserva no Firebird a faixa de Nosso Número (padrão BB) do lote todo.
+    let nossosNumeros
+    try {
+      nossosNumeros = await reservarNossosNumerosFirebird(contaId, boletosData.length)
+    } catch (e) {
+      return { data: null, error: new Error('Falha ao gerar o Nosso Número no Firebird: ' + e.message) }
     }
 
-    // nnumeroBase é incrementado para first_num já na primeira iteração do map
-    let nnumeroBase = Number(faixa.first_num) - 1
-
     // 2) Monta todos os registros em memória
-    const registros = boletosData.map((boletoData) => {
-      nnumeroBase += 1
+    const registros = boletosData.map((boletoData, idx) => {
       const dataToInsert = {
         conta_id: contaId,
         numero_documento: boletoData.NUM_TITULO || boletoData.NUMERO_DOCUMENTO || '',
@@ -364,7 +373,7 @@ export const createBoletosBulk = async (contaId, boletosData) => {
         data_emissao: convertDateToPG(boletoData.EMISSAO || boletoData.DATA_EMISSAO),
         data_vencimento: convertDateToPG(boletoData.VENCIMENTO || boletoData.DATA_VENCIMENTO),
         valor: parseFloat(boletoData.VALOR || 0),
-        nosso_numero: String(nnumeroBase),
+        nosso_numero: nossosNumeros[idx],
         status: boletoData.STATUS || 'pendente',
         situacao: boletoData.SITUACAO || 'Gravado',
         sacado_cic: boletoData.SACADO_CIC || '',
@@ -423,8 +432,7 @@ export const createBoletosBulk = async (contaId, boletosData) => {
       }
     }
 
-    // 4) (removido) O contador CONTAS.nnumero já foi avançado atomicamente
-    // pela RPC next_nosso_numero no passo 1.1 — não há mais update aqui.
+    // 4) O sequencial do cedente já foi avançado no Firebird no passo 1.1.
 
     console.log(`[BoletoService][Bulk] ${imported} inserido(s), ${errors} erro(s)`)
     return { data: { imported, errors: errors + incompletos.length, total: totalRecebido, incompletos }, error: null }
@@ -3934,7 +3942,7 @@ export const checkBoletosJaRegistrados = async (boletos) => {
 
 // Regenera nosso_numero + codigo_barras (e demais campos dependentes) de UM boleto
 // já existente, reaproveitando a mesma rotina de gravação de boleto novo:
-// 1) reserva um nosso_numero novo (RPC next_nosso_numero)
+// 1) reserva um nosso_numero novo (Firebird, padrão BB)
 // 2) grava via updateBoleto, que detecta a mudança em 'nosso_numero' e
 //    regenera automaticamente codigo_barras (e juros, se valor também mudar)
 // Verifica, lendo capt_boletos DIRETAMENTE do banco (não confia no campo

@@ -11,6 +11,8 @@ const soDigitos = (s) => String(s ?? '').replace(/\D/g, '')
 
 export function montarNossoNumeroAntecipacao(nossoNumero, codCedente) {
   const num = soDigitos(nossoNumero)
+  // Já no padrão BB (convênio 3687748 + cedente(4) + sequencial(6)): usa como está.
+  if (num.length === 17 && num.startsWith('3687748')) return num
   if (num.length > 0 && num.length <= 5) {
     const ced = soDigitos(codCedente).padStart(3, '0')
     return (PREFIXO_NOSSO_NUMERO + ced + '5' + num.padStart(5, '0')).slice(0, 30)

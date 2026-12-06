@@ -37,8 +37,9 @@
 // Entrada:  POST { boletoIds: string[] }   (uuid de capt_boletos ou "ope_<NUM_LANCAMENTO>"
 //           para título só na OPEITE; até 50 por chamada)
 //
-// Nosso Número: convênio (7) + COD_CEDENTE (4) + CEDENTE.NN_CEFSR11 (6), com o
-// sequencial incrementado no Firebird a cada boleto (secrets FIREBIRD_API_KEY/URL).
+// Nosso Número: convênio (7) + COD_CEDENTE (4) + CEDENTE.NN_CEFSR11 (6). Boleto
+// importado já tem o NN reservado no Firebird (firebird-nosso-numero): reaproveita o
+// sequencial; senão incrementa no Firebird aqui (secrets FIREBIRD_API_KEY/URL).
 // Saída:    { ok, ambiente, resultados: [{ boletoId, ok, jaRegistrado?, nossoNumero?,
 //             linhaDigitavel?, erro? }] }  ou  { ok: false, error }
 
@@ -156,6 +157,20 @@ async function firebird(method: string, table: string, id: string, body?: unknow
 // soma 1 e grava de volta ANTES de usar (o número fica consumido mesmo se o BB recusar,
 // nunca é reaproveitado). Confere a gravação relendo o registro.
 async function proximoSequencialCedente(codCedente: number): Promise<number> {
+  // Mesma trava por cedente da firebird-nosso-numero (importação de boletos).
+  let travado = false
+  for (let i = 0; i < 40 && !travado; i++) {
+    await db.from("firebird_nn_lock").delete().eq("cod_cedente", codCedente).lt("ate", new Date().toISOString())
+    const { error } = await db.from("firebird_nn_lock").insert({ cod_cedente: codCedente, ate: new Date(Date.now() + 60000).toISOString() })
+    if (!error) travado = true
+    else await new Promise((r) => setTimeout(r, 500))
+  }
+  if (!travado) throw new Error("Outra geração de Nosso Número deste cedente está em andamento; tente de novo em instantes")
+  try { return await reservarSequencial(codCedente) }
+  finally { await db.from("firebird_nn_lock").delete().eq("cod_cedente", codCedente) }
+}
+
+async function reservarSequencial(codCedente: number): Promise<number> {
   const id = String(codCedente)
   // deno-lint-ignore no-explicit-any
   const ler = async () => { const d: any = await firebird("GET", "CEDENTE", id); return d?.row ?? d }
@@ -322,10 +337,17 @@ serve(async (req) => {
       if (t.codCedente == null) problemas.push("sem COD_CEDENTE (conta do boleto sem cedente)")
       if (problemas.length) { resultados.push({ boletoId: id, ok: false, erro: problemas.join("; ") }); continue }
 
-      // Nosso Número: sequencial do cedente no Firebird (CEDENTE.NN_CEFSR11), incrementado lá.
+      // Nosso Número: o boleto importado já nasce com o NN do padrão BB (17 dígitos,
+      // reservado no Firebird pela firebird-nosso-numero): reaproveita o sequencial.
+      // Sem ele (título só na OPEITE ou boleto antigo), reserva agora no Firebird.
       let nossoNumero: string, sequencial: number
       try {
-        sequencial = await proximoSequencialCedente(t.codCedente!)
+        const nnAtual = String(t.dados.nosso_numero ?? "").replace(/\D/g, "")
+        if (nnAtual.length === 17 && nnAtual.startsWith("3687748") && Number(nnAtual.slice(7, 11)) === t.codCedente) {
+          sequencial = Number(nnAtual.slice(11))
+        } else {
+          sequencial = await proximoSequencialCedente(t.codCedente!)
+        }
         nossoNumero = numeroTituloCliente(conv.numeroConvenio, t.codCedente!, sequencial)
       } catch (e) {
         const erro = (e as Error).message
@@ -333,6 +355,11 @@ serve(async (req) => {
         resultados.push({ boletoId: id, ok: false, erro: "Nosso Número: " + erro })
         continue
       }
+
+      // Tentativa anterior com o mesmo Nosso Número que não registrou (erro): libera o
+      // número nela (fica como histórico) para a nova tentativa poder usá-lo.
+      await db.from("capt_boletos_bb").update({ numero_titulo_cliente: null })
+        .eq("ambiente", ambiente).eq("numero_titulo_cliente", nossoNumero).neq("status", "registrado")
 
       const { data: linha, error: errIns } = await db.from("capt_boletos_bb").insert({
         boleto_id: t.boletoId, num_lancamento: t.numLancamento, cod_cedente: t.codCedente,
