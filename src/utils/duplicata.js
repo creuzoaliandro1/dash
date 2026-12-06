@@ -500,7 +500,7 @@ export const renderDuplicataOnDoc = async (pdf, boleto, conta, startY = 10) => {
   const card6Height = (card6MaxRow - card6MinRow + 1) * rowHeight - spacing * 2
   pdf.setFontSize(8)
   pdf.setFont(undefined, 'normal')
-  rotulo('USO DA INSTITUIÇÃO', card6X + card6Width / 2, card6Y + card6Height / 6, { align: 'center', baseline: 'middle' })
+  rotulo('USO INSTITUIÇÃO', card6X + card6Width / 2, card6Y + card6Height / 6, { align: 'center', baseline: 'middle' })
 
   pdf.setFontSize(8)
   pdf.setFont(undefined, 'normal')
