@@ -154,9 +154,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
       {/* Brand */}
       <div className="flex items-center gap-3 px-4 pt-4 pb-2 border-b border-[#616161] flex-shrink-0">
         <div className="flex flex-col flex-1 items-center leading-tight">
-          <img src={logoCapt} alt="Capt Digital" className="h-20 w-auto select-none" draggable={false} />
-          <p className="self-end text-[10px] text-[#aaaaaa] text-right mt-0.5" title="Data e hora do build (DDMM.HHMM.AA)">Versão {__APP_VERSION__}</p>
-        </div>
+          <img src={logoCapt} alt="Capt Digital" className="h-20 w-auto select-none" draggable={false} />        </div>
       </div>
 
       {/* Perfil Ativo */}
@@ -181,7 +179,6 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
 
       {/* Navigation */}
       <nav className="px-3 py-2 flex flex-col gap-1">
-        <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2">Principal</p>
         {navItems.map((item) => (
           <button
             key={item.id}
@@ -385,6 +382,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
             <p className="text-xs text-[#b3b3b3] truncate">{isMaster ? 'Master' : 'Usuário'}</p>
           </div>
         </div>
+        <p className="text-[10px] text-[#aaaaaa] text-right mt-2" title="Data e hora do build (DDMM.HHMM.AA)">Versão {__APP_VERSION__}</p>
       </div>
     </aside>
   )
