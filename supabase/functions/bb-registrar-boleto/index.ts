@@ -13,6 +13,8 @@
 //   BB_CONVENIO       -> número do convênio de cobrança
 //   BB_CARTEIRA       -> número da carteira (ex.: 17)
 //   BB_VARIACAO       -> variação da carteira (ex.: 35)
+//   BB_AGENCIA / BB_CONTA -> opcionais, agência e conta do beneficiário (sem dígito) para a
+//                        consulta GET /boletos; padrão 3515 / 7790
 //   BB_PAGADOR_TESTE  -> opcional, só fora de produção: "CPF ou CNPJ;Nome" de teste do
 //                        Portal Developers BB, que substitui o pagador real.
 //                        Pagadores aceitos na homologação do BB:
@@ -42,6 +44,9 @@
 // sequencial; senão incrementa no Firebird aqui (secrets FIREBIRD_API_KEY/URL).
 // Saída:    { ok, ambiente, resultados: [{ boletoId, ok, jaRegistrado?, nossoNumero?,
 //             linhaDigitavel?, erro? }] }  ou  { ok: false, error }
+//
+// Consulta: POST { acao: "listar", situacao?, vencimentoInicio?, ... } lista os boletos do
+// convênio direto no BB (GET /boletos), com o estado atual de cada um (ver listarBoletosBB).
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
@@ -195,6 +200,142 @@ const mensagemErroBB = (data: any, status: number) => {
   return data?.message || data?.error_description || data?.error || `HTTP ${status}`
 }
 
+// ------------------------------------------------------------- Listagem (GET /boletos)
+// Entrada: { acao: "listar", situacao?: "A" | "B" | "todos", vencimentoInicio?, vencimentoFim?,
+//            registroInicio?, registroFim? }   (datas "aaaa-mm-dd")
+//   A = em ser (em aberto)  ·  B = baixados / liquidados / protestados
+// Agência e conta do beneficiário: secrets BB_AGENCIA / BB_CONTA (sem dígito),
+// padrão 3515 / 7790 (convênio 3687748).
+// Saída: { ok, ambiente, total, truncado, boletos: [...] } — cada boleto vem do BB e é
+// enriquecido com o registro local (capt_boletos_bb), o pagador e o cedente.
+const MAX_PAGINAS = 40 // 300 boletos por página no BB
+const dataBB = (iso?: string) => {
+  const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/)
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : ""
+}
+const dataIso = (bb?: string) => {
+  const m = String(bb || "").match(/^(\d{2})\.(\d{2})\.(\d{4})/)
+  return m ? `${m[3]}-${m[2]}-${m[1]}` : null
+}
+
+// deno-lint-ignore no-explicit-any
+async function listarBoletosBB(urls: { api: string; oauth: string }, ambiente: string, body: any) {
+  const appKey = env("BB_APP_KEY")
+  const agencia = (Deno.env.get("BB_AGENCIA") || "3515").replace(/\D/g, "")
+  const conta = (Deno.env.get("BB_CONTA") || "7790").replace(/\D/g, "")
+  const carteira = Deno.env.get("BB_CARTEIRA") || ""
+  const variacao = Deno.env.get("BB_VARIACAO") || ""
+  const sit = String(body?.situacao || "todos").toUpperCase()
+  const situacoes = sit === "A" || sit === "B" ? [sit] : ["A", "B"]
+
+  const token = await obterToken(urls.oauth)
+  // deno-lint-ignore no-explicit-any
+  const boletos: any[] = []
+  let truncado = false
+
+  for (const situacao of situacoes) {
+    let indice = 0
+    for (let pagina = 0; ; pagina++) {
+      if (pagina >= MAX_PAGINAS) { truncado = true; break }
+      const qs = new URLSearchParams({
+        "gw-dev-app-key": appKey,
+        indicadorSituacao: situacao,
+        agenciaBeneficiario: agencia,
+        contaBeneficiario: conta,
+      })
+      if (carteira) qs.set("carteiraConvenio", carteira)
+      if (variacao) qs.set("variacaoCarteiraConvenio", variacao)
+      const filtros: [string, string][] = [
+        ["dataInicioVencimento", dataBB(body?.vencimentoInicio)],
+        ["dataFimVencimento", dataBB(body?.vencimentoFim)],
+        ["dataInicioRegistro", dataBB(body?.registroInicio)],
+        ["dataFimRegistro", dataBB(body?.registroFim)],
+      ]
+      for (const [k, v] of filtros) if (v) qs.set(k, v)
+      if (indice) qs.set("indice", String(indice))
+
+      const res = await fetchBB(`${urls.api}/boletos?${qs}`, {
+        method: "GET",
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      const data = await res.json().catch(() => ({}))
+      // 404 = nenhum boleto para o filtro
+      if (res.status === 404) break
+      if (!res.ok) throw new Error(`BB recusou a consulta (${situacao === "A" ? "em ser" : "baixados"}): ${mensagemErroBB(data, res.status)}`)
+      for (const b of data.boletos ?? []) boletos.push({ ...b, indicadorSituacao: situacao })
+      if (String(data.indicadorContinuidade || "N").toUpperCase() !== "S" || !data.proximoIndice) break
+      indice = Number(data.proximoIndice)
+    }
+  }
+
+  // Enriquecimento com o que foi registrado pelo sistema (capt_boletos_bb).
+  const numeros = [...new Set(boletos.map((b) => String(b.numeroBoletoBB || "")).filter(Boolean))]
+  // deno-lint-ignore no-explicit-any
+  const locais = new Map<string, any>()
+  for (let i = 0; i < numeros.length; i += 200) {
+    const { data } = await db.from("capt_boletos_bb")
+      .select("numero_titulo_cliente, boleto_id, num_lancamento, cod_cedente, status, registrado_em, linha_digitavel, pagador_nome:requisicao->pagador->>nome, pagador_doc:requisicao->pagador->>numeroInscricao, seu_numero:requisicao->>numeroTituloBeneficiario")
+      .eq("ambiente", ambiente).in("numero_titulo_cliente", numeros.slice(i, i + 200))
+    for (const r of data ?? []) locais.set(String(r.numero_titulo_cliente), r)
+  }
+  const boletoIds = [...new Set([...locais.values()].map((r) => r.boleto_id).filter(Boolean))]
+  // deno-lint-ignore no-explicit-any
+  const captPorId = new Map<string, any>()
+  for (let i = 0; i < boletoIds.length; i += 200) {
+    const { data } = await db.from("capt_boletos")
+      .select("id, sacado_nome, sacado_cic, numero_documento")
+      .in("id", boletoIds.slice(i, i + 200))
+    for (const r of data ?? []) captPorId.set(String(r.id), r)
+  }
+  // Cedente a partir do Nosso Número (convênio 7 + COD_CEDENTE 4 + sequencial 6).
+  const cedDe = (nn: string, local?: { cod_cedente?: number }) => {
+    if (local?.cod_cedente != null) return Number(local.cod_cedente)
+    const d = nn.replace(/\D/g, "")
+    return d.length === 17 ? Number(d.slice(7, 11)) : null
+  }
+  const cedentes = [...new Set(boletos.map((b) => cedDe(String(b.numeroBoletoBB || ""), locais.get(String(b.numeroBoletoBB)))).filter((v): v is number => v != null))]
+  const { data: contasCed } = cedentes.length
+    ? await db.from("CONTAS").select("cod_cedente, nome_correntista").in("cod_cedente", cedentes)
+    : { data: [] }
+  const nomeCed = new Map((contasCed ?? []).map((c) => [Number(c.cod_cedente), c.nome_correntista]))
+
+  const lista = boletos.map((b) => {
+    const nn = String(b.numeroBoletoBB || "")
+    const local = locais.get(nn)
+    const capt = local?.boleto_id ? captPorId.get(String(local.boleto_id)) : null
+    const ced = cedDe(nn, local)
+    return {
+      nossoNumero: nn,
+      indicadorSituacao: b.indicadorSituacao,
+      estado: b.estadoTituloCobranca ?? null,
+      codigoEstado: b.codigoEstadoTituloCobranca ?? null,
+      dataRegistro: dataIso(b.dataRegistro),
+      dataVencimento: dataIso(b.dataVencimento),
+      dataMovimento: dataIso(b.dataMovimento),
+      dataCredito: dataIso(b.dataCreditoLiquidacao),
+      valorOriginal: b.valorOriginal ?? null,
+      valorAtual: b.valorAtual ?? null,
+      valorPago: b.valorPago ?? null,
+      carteira: b.carteiraConvenio ?? null,
+      variacao: b.variacaoCarteiraConvenio ?? null,
+      contrato: b.contrato ?? null,
+      // Registro local (se o boleto foi registrado pelo sistema)
+      noSistema: !!local,
+      boletoId: local?.boleto_id ?? null,
+      numLancamento: local?.num_lancamento ?? null,
+      seuNumero: capt?.numero_documento ?? local?.seu_numero ?? null,
+      pagadorNome: capt?.sacado_nome ?? local?.pagador_nome ?? null,
+      pagadorDoc: capt?.sacado_cic ?? local?.pagador_doc ?? null,
+      linhaDigitavel: local?.linha_digitavel ?? null,
+      codCedente: ced,
+      cedenteNome: ced != null ? nomeCed.get(ced) ?? null : null,
+    }
+  })
+  lista.sort((a, b) => String(b.dataRegistro || "").localeCompare(String(a.dataRegistro || "")) || b.nossoNumero.localeCompare(a.nossoNumero))
+
+  return { ok: true, ambiente, agencia, conta, total: lista.length, truncado, boletos: lista }
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
   if (req.method !== "POST") return json({ ok: false, error: "Método não permitido" }, 405)
@@ -227,6 +368,13 @@ serve(async (req) => {
       oauth: Deno.env.get("BB_OAUTH_URL") || base.oauth,
     }
 
+    const body = await req.json().catch(() => ({}))
+
+    // Consulta (GET /boletos): lista os boletos do convênio direto no BB, com o estado atual.
+    if (body?.acao === "listar") {
+      return json(await listarBoletosBB(urls, ambiente, body))
+    }
+
     const conv: Convenio = {
       numeroConvenio: Number(env("BB_CONVENIO")),
       numeroCarteira: Number(env("BB_CARTEIRA")),
@@ -234,7 +382,6 @@ serve(async (req) => {
     }
     const appKey = env("BB_APP_KEY")
 
-    const body = await req.json().catch(() => ({}))
     const ids: string[] = [...new Set((body?.boletoIds ?? []).map(String).filter(Boolean))]
     if (!ids.length) return json({ ok: false, error: "Informe boletoIds" }, 400)
     if (ids.length > MAX_POR_CHAMADA) return json({ ok: false, error: `Máximo de ${MAX_POR_CHAMADA} boletos por chamada` }, 400)

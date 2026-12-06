@@ -29,3 +29,19 @@ export const registrarBoletosBB = async (boletoIds, onProgress) => {
   }
   return { ambiente, resultados }
 }
+
+// Lista os boletos do convênio direto no Banco do Brasil (GET /boletos), com o estado atual.
+// filtros: { situacao: 'todos' | 'A' | 'B', vencimentoInicio, vencimentoFim, registroInicio, registroFim }
+// Retorna { ambiente, agencia, conta, total, truncado, boletos: [...] }
+export const listarBoletosBB = async (filtros = {}) => {
+  const { data, error } = await supabase.functions.invoke('bb-registrar-boleto', { body: { acao: 'listar', ...filtros } })
+  if (error || !data?.ok) {
+    let msg = data?.error || error?.message || 'Falha ao consultar o Banco do Brasil'
+    try {
+      const ctx = error?.context
+      if (ctx && typeof ctx.json === 'function') msg = (await ctx.json())?.error || msg
+    } catch (_e) { /* mantém msg */ }
+    throw new Error(msg)
+  }
+  return data
+}

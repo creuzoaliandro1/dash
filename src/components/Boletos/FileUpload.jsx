@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import { processFilesForPreview, processContaCaptFileForBoletos, importContaRegistradoFile } from '../../services/importService'
 
-export default function FileUpload({ userId, onShowPreview, onImportError, userType, selectedContaId, allContas, contaData, onEfactorToggle, efactorActive, onContaCaptClick, contaCaptActive, onContaCaptImported, importadosActive, onImportadosClick }) {
+export default function FileUpload({ userId, onShowPreview, onImportError, userType, selectedContaId, allContas, contaData, onEfactorToggle, efactorActive, onContaCaptClick, contaCaptActive, onContaCaptImported, importadosActive, onImportadosClick, bbActive, onBBClick }) {
   const [isDragging, setIsDragging] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(null)
@@ -240,6 +240,23 @@ export default function FileUpload({ userId, onShowPreview, onImportError, userT
           title={contaCaptActive ? 'Desativar Conta Capt' : 'Ver registros (capt_registrado)'}
         >
           {contaCaptActive ? '✓ Conta Capt' : 'Conta Capt'}
+        </button>
+      )}
+
+      {/* Botão Banco do Brasil — ao lado do Conta Capt: boletos registrados no BB (consulta via API), apenas para Master */}
+      {userType === 'M' && (
+        <button
+          onClick={() => { if (onBBClick) onBBClick() }}
+          disabled={isLoading}
+          style={{ height: '36px', width: '120px' }}
+          className={`flex items-center justify-center shrink-0 text-xs font-medium border rounded transition cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed ${
+            bbActive
+              ? 'bg-[#1a7f1a] text-white border-[#2a9a2a] hover:bg-[#1d8a1d]'
+              : 'bg-[#1a1a1a] text-white border-[#2a2a2a] hover:bg-[#222222]'
+          }`}
+          title="Boletos registrados no Banco do Brasil (estado atual consultado na API do BB)"
+        >
+          {bbActive ? '✓ Banco do Brasil' : 'Banco do Brasil'}
         </button>
       )}
 

@@ -19,6 +19,7 @@ import { buildDuplicatasBoletosBlob, buildBorderoBlobs, buildPdfCompletoSemBolet
 import { enviarLinkBorderoWhatsApp } from '../utils/whatsappUtils'
 import ZapsignModal from '../components/Boletos/ZapsignModal'
 import ContaRegistradoTable from '../components/Boletos/ContaRegistradoTable'
+import BancoBrasilTable from '../components/Boletos/BancoBrasilTable'
 import EnviarDocumentoModal from '../components/Boletos/EnviarDocumentoModal'
 
 // Codigos de ocorrencia do retorno CNAB400 (BMP) — usados no filtro de Ocorrencia.
@@ -159,6 +160,8 @@ export default function BoletosPage() {
   const [statusFlags, setStatusFlags] = useState({ antecipa: true, registro: true, assina: true })
   const [efactorActive, setEfactorActive] = useState(false)
   const [contaCaptActive, setContaCaptActive] = useState(false)
+  // Modo Banco do Brasil: boletos registrados no BB, consultados ao vivo na API
+  const [bbActive, setBbActive] = useState(false)
   const [captReloadKey, setCaptReloadKey] = useState(0)
   // Filtro "Devolvidos": inicia desmarcado; marcado, exibe também os títulos
   // devolvidos ao cedente (capt_registrado.status = 'devolvido').
@@ -415,6 +418,7 @@ export default function BoletosPage() {
   const handleToggleEfactor = () => {
     console.log('[BoletosPage] Toggle Efactor:', !efactorActive)
     setContaCaptActive(false) // modos mutuamente exclusivos
+    setBbActive(false)
     setEfactorActive(!efactorActive)
     // loadBoletos será chamado automaticamente pelo useEffect quando efactorActive mudar
   }
@@ -422,15 +426,23 @@ export default function BoletosPage() {
   const handleToggleContaCapt = () => {
     console.log('[BoletosPage] Toggle Conta Capt:', !contaCaptActive)
     setEfactorActive(false) // modos mutuamente exclusivos
+    setBbActive(false)
     setContaCaptActive((prev) => !prev)
   }
 
+  const handleToggleBB = () => {
+    setEfactorActive(false) // modos mutuamente exclusivos
+    setContaCaptActive(false)
+    setBbActive((prev) => !prev)
+  }
+
   // "Importados" = visão padrão (capt_boletos): desliga os demais modos.
-  const importadosActive = !efactorActive && !contaCaptActive
+  const importadosActive = !efactorActive && !contaCaptActive && !bbActive
   const handleShowImportados = () => {
     console.log('[BoletosPage] Mostrar Importados (capt_boletos)')
     setEfactorActive(false)
     setContaCaptActive(false)
+    setBbActive(false)
   }
 
   // Após importar o Relatório para capt_registrado: recarrega a tabela e mostra resultado.
@@ -2101,7 +2113,7 @@ export default function BoletosPage() {
       {/* Upload Area + Action Buttons na mesma linha */}
       <div className="flex items-center gap-3">
         {/* Campo de pesquisa — flex-1, lado esquerdo */}
-        {!contaCaptActive && (
+        {!contaCaptActive && !bbActive && (
           <div className="flex-1 relative">
             <input
               type="text"
@@ -2132,9 +2144,11 @@ export default function BoletosPage() {
           onContaCaptImported={handleContaCaptImported}
           importadosActive={importadosActive}
           onImportadosClick={handleShowImportados}
+          bbActive={bbActive}
+          onBBClick={handleToggleBB}
         />
 
-        {!contaCaptActive && (
+        {!contaCaptActive && !bbActive && (
           <>
             {/* Botão Ações com Dropdown */}
             <div className="relative">
@@ -2560,7 +2574,9 @@ export default function BoletosPage() {
 
 
       {/* Tabela: capt_registrado (modo Conta Capt) ou capt_boletos */}
-      {contaCaptActive ? (
+      {bbActive ? (
+        <BancoBrasilTable />
+      ) : contaCaptActive ? (
         <ContaRegistradoTable reloadKey={captReloadKey} contaData={contaData} />
       ) : (
         <div className="flex-1 min-h-0 overflow-auto bg-[#0a0a0a] border border-[#1f1f1f] rounded-lg">
