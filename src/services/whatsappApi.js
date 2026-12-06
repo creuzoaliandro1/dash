@@ -35,22 +35,38 @@ export const waEnviarDocumento = (telefone, base64, filename, caption) =>
     body: JSON.stringify({ telefone, base64, filename, caption }),
   })
 
-// ---- WhatsApp PRÓPRIO do usuário logado (sessão por usuário no backend) ----
-const reqEu = async (path, opts = {}) => {
-  const { data } = await supabase.auth.getSession()
-  const token = data?.session?.access_token
-  if (!token) throw new Error('Sessão expirada. Faça login novamente.')
-  return req('/api/whatsapp/eu' + path, {
-    ...opts,
-    headers: { Authorization: 'Bearer ' + token, ...(opts.headers || {}) },
-  })
+// ---- WhatsApp PRÓPRIO do usuário logado, via Elus (Edge Function elus-whatsapp) ----
+// A chave do Elus fica só na Edge Function; aqui vai apenas o login do usuário.
+const elus = async (acao, extra = {}) => {
+  const { data, error } = await supabase.functions.invoke('elus-whatsapp', { body: { acao, ...extra } })
+  if (error) {
+    let msg = error.message
+    try { const j = await error.context?.json?.(); if (j?.error) msg = j.error } catch {}
+    throw new Error(msg)
+  }
+  if (data?.error) throw new Error(data.error)
+  return data
 }
 
-export const waMeuStatus = () => reqEu('/status')
-export const waMeuIniciar = () => reqEu('/iniciar', { method: 'POST' })
-export const waMeuDesconectar = () => reqEu('/desconectar', { method: 'POST' })
-export const waMeuEnviarDocumento = (telefone, base64, filename, caption) =>
-  reqEu('/enviar-documento', {
-    method: 'POST',
-    body: JSON.stringify({ telefone, base64, filename, caption }),
-  })
+export const waMeuStatus = () => elus('status')
+export const waMeuConectar = () => elus('conectar')     // { status, numero, paginaQr, urlBase }
+export const waMeuManter = () => elus('manter')
+export const waMeuDesconectar = () => elus('encerrar')
+export const waMeuEnviarDocumento = (telefone, base64, nome, legenda) =>
+  elus('enviar', { telefone, pdfBase64: base64, nome, legenda })
+
+// Carrega (uma vez) o script do componente de QR do Elus
+let scriptElus = null
+export const carregarScriptElus = (urlBase) => {
+  if (window.ElusWA) return Promise.resolve(window.ElusWA)
+  if (!scriptElus) {
+    scriptElus = new Promise((resolve, reject) => {
+      const s = document.createElement('script')
+      s.src = `${urlBase}/api/wa-temp/elus-wa.js`
+      s.onload = () => (window.ElusWA ? resolve(window.ElusWA) : reject(new Error('Componente do WhatsApp não carregou')))
+      s.onerror = () => { scriptElus = null; reject(new Error('Servidor do WhatsApp (Elus) fora do ar')) }
+      document.head.appendChild(s)
+    })
+  }
+  return scriptElus
+}
