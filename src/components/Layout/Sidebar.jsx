@@ -152,9 +152,10 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
   return (
     <aside className="w-[230px] bg-[#2f2f2f] border-r border-[#616161] flex flex-col h-screen sticky top-0">
       {/* Brand */}
-      <div className="flex items-center gap-3 px-4 pt-4 pb-2 border-b border-[#616161] flex-shrink-0">
+      <div className="h-16 flex items-center px-4 border-b border-[#616161] flex-shrink-0">
         <div className="flex flex-col flex-1 items-center leading-tight">
-          <img src={logoCapt} alt="Capt Digital" className="h-20 w-auto select-none" draggable={false} />        </div>
+          <img src={logoCapt} alt="Capt Digital" className="h-10 w-auto max-w-full select-none" draggable={false} />
+        </div>
       </div>
 
       {/* Perfil Ativo */}
