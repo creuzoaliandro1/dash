@@ -2,13 +2,13 @@
 // Segue o padrão visual do restante do app (AcessosPage / CadastroPage).
 
 export const inputCls =
-  'w-full px-2.5 py-1 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm leading-tight'
+  'w-full px-2.5 py-1 bg-[#353535] border border-[#696969] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm leading-tight'
 
 export const selectCls =
-  'w-full px-2.5 py-1 bg-[#353535] border border-[#555555] rounded-md text-white outline-none focus:border-white transition text-sm leading-tight'
+  'w-full px-2.5 py-1 bg-[#353535] border border-[#696969] rounded-md text-white outline-none focus:border-white transition text-sm leading-tight'
 
 export const textareaCls =
-  'w-full px-2.5 py-1 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm leading-tight resize-y'
+  'w-full px-2.5 py-1 bg-[#353535] border border-[#696969] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm leading-tight resize-y'
 
 export const labelCls = 'block text-xs font-medium text-[#d1d1d1] mb-0.5'
 
@@ -38,7 +38,7 @@ export function Feedback({ feedback }) {
 
 export function Card({ title, description, children }) {
   return (
-    <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg p-4">
+    <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg p-4">
       {title && <h2 className="text-sm font-semibold text-white mb-0.5">{title}</h2>}
       {description && <p className="text-xs text-[#d1d1d1] mb-2">{description}</p>}
       {children}
@@ -61,7 +61,7 @@ export function SecondaryButton({ children, ...props }) {
   return (
     <button
       {...props}
-      className="px-3 py-1 bg-[#353535] border border-[#555555] text-white font-medium rounded-md hover:border-white disabled:opacity-50 transition text-sm leading-tight"
+      className="px-3 py-1 bg-[#353535] border border-[#696969] text-white font-medium rounded-md hover:border-white disabled:opacity-50 transition text-sm leading-tight"
     >
       {children}
     </button>

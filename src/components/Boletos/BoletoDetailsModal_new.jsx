@@ -121,9 +121,9 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="sticky top-0 flex items-center justify-between p-6 border-b border-[#555555] bg-[#2f2f2f]">
+        <div className="sticky top-0 flex items-center justify-between p-6 border-b border-[#696969] bg-[#2f2f2f]">
           <h2 className="text-white text-xl font-medium">
             {viewMode === 'details' ? 'Detalhes do Boleto' : `Preview - ${selectedFile?.nome_arquivo}`}
           </h2>
@@ -155,19 +155,19 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
               {fileType === 'pdf' && fileUrl && (
                 <iframe
                   src={fileUrl}
-                  className="w-full h-[600px] border border-[#555555] rounded"
+                  className="w-full h-[600px] border border-[#696969] rounded"
                   title="PDF Preview"
                 />
               )}
 
               {fileType === 'xml' && fileContent && (
-                <pre className="bg-[#353535] border border-[#555555] rounded p-4 text-[#51cf66] text-sm overflow-auto max-h-[600px] font-mono">
+                <pre className="bg-[#353535] border border-[#696969] rounded p-4 text-[#51cf66] text-sm overflow-auto max-h-[600px] font-mono">
                   {fileContent}
                 </pre>
               )}
 
               {fileType === 'excel' && (
-                <div className="p-6 bg-[#353535] border border-[#555555] rounded text-center">
+                <div className="p-6 bg-[#353535] border border-[#696969] rounded text-center">
                   <p className="text-[#d1d1d1]">📊 Preview de Excel não está disponível</p>
                   <p className="text-[#b3b3b3] text-sm mt-2">Use o botão de download para abrir o arquivo</p>
                 </div>
@@ -212,7 +212,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
               </div>
 
               {/* Dados do Sacado */}
-              <div className="border-t border-[#555555] pt-4">
+              <div className="border-t border-[#696969] pt-4">
                 <h3 className="text-white font-medium mb-4">Dados do Sacado</h3>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
@@ -256,7 +256,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
 
               {/* Dados do Avalista */}
               {(boleto.avalista_nome || boleto.avalista_cic) && (
-                <div className="border-t border-[#555555] pt-4">
+                <div className="border-t border-[#696969] pt-4">
                   <h3 className="text-white font-medium mb-4">Dados do Avalista</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
@@ -273,14 +273,14 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
 
               {/* Código de Barras */}
               {boleto.codigo_barras && (
-                <div className="border-t border-[#555555] pt-4">
+                <div className="border-t border-[#696969] pt-4">
                   <label className="text-[#b3b3b3] text-sm">Código de Barras</label>
                   <p className="text-white font-mono text-sm break-all">{boleto.codigo_barras}</p>
                 </div>
               )}
 
               {/* Anexos */}
-              <div className="border-t border-[#555555] pt-4">
+              <div className="border-t border-[#696969] pt-4">
                 <h3 className="text-white font-medium mb-4">📎 Arquivos Anexados</h3>
                 {isLoadingAnexos ? (
                   <p className="text-[#b3b3b3] text-sm">Carregando anexos...</p>
@@ -291,7 +291,7 @@ export default function BoletoDetailsModal({ boleto, isOpen, onClose }) {
                     {anexos.map((anexo) => (
                       <div
                         key={anexo.id}
-                        className="flex items-center justify-between p-3 bg-[#353535] border border-[#555555] rounded"
+                        className="flex items-center justify-between p-3 bg-[#353535] border border-[#696969] rounded"
                       >
                         <div className="flex-1 min-w-0">
                           <p className="text-white text-sm font-medium truncate">{anexo.nome_arquivo}</p>

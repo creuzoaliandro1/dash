@@ -506,7 +506,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
     <div className="min-w-max w-full">
       {/* Header — sticky dentro do container overflow-auto do pai */}
       <div className="sticky top-0 z-10">
-        <div className="flex items-center gap-1 bg-[#353535] border-b border-[#4c4c4c] px-3 py-0.5">
+        <div className="flex items-center gap-1 bg-[#353535] border-b border-[#616161] px-3 py-0.5">
           <input
             type="checkbox"
             checked={rows.size === boletos.length && boletos.length > 0}
@@ -534,7 +534,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
       </div>{/* fim sticky */}
 
       {/* Rows */}
-      <div className="divide-y divide-[#4c4c4c]">
+      <div className="divide-y divide-[#616161]">
           {sortedBoletos.map((boleto) => {
             // Índice no array ORIGINAL (boletos), não na ordem ordenada.
             // A seleção (selectedRows) e os handlers do parent usam o índice do array original.
@@ -609,7 +609,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                     <>
                       {console.log('[Menu] Menu aberto para index:', index)}
                       <div
-                        className="absolute right-0 top-full mt-1 bg-[#3c3c3c] border border-[#555555] rounded shadow-lg z-50 min-w-48"
+                        className="absolute right-0 top-full mt-1 bg-[#3c3c3c] border border-[#696969] rounded shadow-lg z-50 min-w-48"
                         onMouseDown={(e) => {
                           console.log('[Menu] Clique detectado dentro do menu')
                           e.stopPropagation()
@@ -617,38 +617,38 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                       >
                         <button
                           onClick={() => handleGenerateSecondWay(boleto)}
-                          className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555]"
+                          className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969]"
                         >
                           2ª via do boleto
                         </button>
                         <button
                           onClick={() => handleGenerateDuplicata(boleto)}
-                          className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555]"
+                          className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969]"
                         >
                           📄 Duplicata
                         </button>
                         <button
                           onClick={() => handleGenerateBordero(boleto)}
-                          className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555]"
+                          className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969]"
                         >
                           🧾 Borderô
                         </button>
                         <button
                           onClick={() => handleOpenDetails(boleto)}
-                          className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555]"
+                          className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969]"
                         >
                           📋 Detalhes
                         </button>
                         <button
                           onClick={() => handleDownloadCessaoSingle(boleto)}
-                          className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555]"
+                          className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969]"
                         >
                           📋 Cessão de Direitos
                         </button>
                         {xmlBoletoIds.has(String(boleto.id)) && (
                           <button
                             onClick={() => handleGerarNotaFiscal(boleto)}
-                            className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555]"
+                            className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969]"
                           >
                             🧾 Nota Fiscal
                           </button>
@@ -658,7 +658,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                           onEdit(boleto)
                           setOpenMenu(null)
                         }}
-                        className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555]"
+                        className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969]"
                       >
                         Editar
                       </button>
@@ -687,15 +687,15 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
         {/* Modal de Preview da 2ª Via */}
         {pdfPreviewOpen && (
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
               {/* Header */}
-              <div className="sticky top-0 flex items-center justify-between p-3 border-b border-[#555555] bg-[#2f2f2f]">
+              <div className="sticky top-0 flex items-center justify-between p-3 border-b border-[#696969] bg-[#2f2f2f]">
                 <h2 className="text-white text-sm font-medium">2ª Via do Boleto</h2>
                 <div className="flex items-center gap-2">
                   {pdfPreviewBoleto && (
                     <button
                       onClick={() => setEnviarBoleto(pdfPreviewBoleto)}
-                      className="text-xs text-[#d1d1d1] hover:text-white border border-[#555555] hover:border-[#696969] px-3 py-1 rounded transition"
+                      className="text-xs text-[#d1d1d1] hover:text-white border border-[#696969] hover:border-[#7b7b7b] px-3 py-1 rounded transition"
                     >
                       📤 Enviar (E-mail / WhatsApp)
                     </button>
@@ -704,7 +704,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                     <a
                       href={pdfPreviewUrl}
                       download={`boleto_${pdfPreviewBoleto.num_titulo || pdfPreviewBoleto.numero_documento || pdfPreviewBoleto.id || 'doc'}.pdf`}
-                      className="text-xs text-[#d1d1d1] hover:text-white border border-[#555555] hover:border-[#696969] px-3 py-1 rounded transition"
+                      className="text-xs text-[#d1d1d1] hover:text-white border border-[#696969] hover:border-[#7b7b7b] px-3 py-1 rounded transition"
                     >
                       ⬇ Baixar
                     </a>
@@ -722,7 +722,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
               <div className="p-6">
                 <iframe
                   src={pdfPreviewUrl + '#navpanes=0&zoom=75'}
-                  className="w-full h-[950px] border border-[#555555] rounded"
+                  className="w-full h-[950px] border border-[#696969] rounded"
                   title="2ª Via Boleto"
                 />
               </div>
@@ -733,9 +733,9 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
         {/* Modal de Preview da Duplicata */}
         {duplicataPdfOpen && (
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
               {/* Header */}
-              <div className="sticky top-0 flex items-center justify-between p-3 border-b border-[#555555] bg-[#2f2f2f]">
+              <div className="sticky top-0 flex items-center justify-between p-3 border-b border-[#696969] bg-[#2f2f2f]">
                 <h2 className="text-white text-sm font-medium">Duplicata</h2>
                 <button
                   onClick={() => setDuplicataPdfOpen(false)}
@@ -754,7 +754,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                 ) : (
                   <iframe
                     src={duplicataPdfUrl + '#navpanes=0&zoom=75'}
-                    className="w-full h-[950px] border border-[#555555] rounded"
+                    className="w-full h-[950px] border border-[#696969] rounded"
                     title="Duplicata"
                   />
                 )}
@@ -766,16 +766,16 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
         {/* Modal de Preview da Nota Fiscal (DANFE/DANFSe) */}
         {notaFiscalPdfOpen && (
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
               {/* Header */}
-              <div className="sticky top-0 flex items-center justify-between p-3 border-b border-[#555555] bg-[#2f2f2f]">
+              <div className="sticky top-0 flex items-center justify-between p-3 border-b border-[#696969] bg-[#2f2f2f]">
                 <h2 className="text-white text-sm font-medium">{notaFiscalTitulo}</h2>
                 <div className="flex items-center gap-2">
                   {notaFiscalPdfUrl && (
                     <a
                       href={notaFiscalPdfUrl}
                       download="nota_fiscal.pdf"
-                      className="text-xs text-[#d1d1d1] hover:text-white border border-[#555555] hover:border-[#696969] px-3 py-1 rounded transition"
+                      className="text-xs text-[#d1d1d1] hover:text-white border border-[#696969] hover:border-[#7b7b7b] px-3 py-1 rounded transition"
                     >
                       ⬇ Baixar
                     </a>
@@ -798,7 +798,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                 ) : (
                   <iframe
                     src={notaFiscalPdfUrl + '#navpanes=0&zoom=75'}
-                    className="w-full h-[950px] border border-[#555555] rounded"
+                    className="w-full h-[950px] border border-[#696969] rounded"
                     title="Nota Fiscal"
                   />
                 )}
@@ -810,9 +810,9 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
         {/* Modal de Preview do Borderô */}
         {borderoPdfOpen && (
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
               {/* Header */}
-              <div className="sticky top-0 flex items-center justify-between p-3 border-b border-[#555555] bg-[#2f2f2f]">
+              <div className="sticky top-0 flex items-center justify-between p-3 border-b border-[#696969] bg-[#2f2f2f]">
                 <h2 className="text-white text-sm font-medium">Borderô</h2>
                 <button
                   onClick={() => setBorderoPdfOpen(false)}
@@ -831,7 +831,7 @@ export default function BoletoTable({ boletos, onEdit, onDelete, selectedRows: p
                 ) : (
                   <iframe
                     src={borderoPdfUrl + '#navpanes=0&zoom=75'}
-                    className="w-full h-[950px] border border-[#555555] rounded"
+                    className="w-full h-[950px] border border-[#696969] rounded"
                     title="Borderô"
                   />
                 )}

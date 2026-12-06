@@ -16,7 +16,7 @@ const ehNormal = (b) => b.codigoEstado === 1 || String(b.estado || "").trim().to
 const corEstado = (b) => {
   const e = String(b.estado || '').toUpperCase()
   if (b.codigoEstado === 6 || e.includes('LIQUIDADO')) return 'bg-[#123d12] text-[#7ee07e] border-[#1f6b1f]'
-  if (b.codigoEstado === 7 || e.includes('BAIXA')) return 'bg-[#4a4a4a] text-[#dddddd] border-[#616161]'
+  if (b.codigoEstado === 7 || e.includes('BAIXA')) return 'bg-[#4a4a4a] text-[#dddddd] border-[#747474]'
   if (e.includes('PROTEST') || e.includes('CARTORIO')) return 'bg-[#3d1212] text-[#f08080] border-[#6b1f1f]'
   if (b.dataVencimento && b.dataVencimento < new Date().toISOString().slice(0, 10) && b.indicadorSituacao === 'A') {
     return 'bg-[#3d2e12] text-[#f0c060] border-[#6b501f]'
@@ -101,7 +101,7 @@ export default function BancoBrasilTable() {
     XLSX.writeFile(wb, `boletos_bb_${new Date().toISOString().slice(0, 10)}.xlsx`)
   }
 
-  const inputCls = 'px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs outline-none focus:border-white'
+  const inputCls = 'px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs outline-none focus:border-white'
 
   return (
     <div className="flex-1 min-h-0 flex flex-col gap-2">
@@ -115,7 +115,7 @@ export default function BancoBrasilTable() {
         <button
           onClick={consultar}
           disabled={loading}
-          className="px-3 py-1.5 bg-[#3c3c3c] text-white border border-[#555555] rounded hover:bg-[#434343] disabled:opacity-50"
+          className="px-3 py-1.5 bg-[#3c3c3c] text-white border border-[#696969] rounded hover:bg-[#434343] disabled:opacity-50"
         >
           {loading ? 'Consultando BB…' : 'Consultar'}
         </button>
@@ -129,7 +129,7 @@ export default function BancoBrasilTable() {
         <button
           onClick={exportar}
           disabled={!boletos.length}
-          className="px-3 py-1.5 bg-[#3c3c3c] text-white border border-[#555555] rounded hover:bg-[#434343] disabled:opacity-50"
+          className="px-3 py-1.5 bg-[#3c3c3c] text-white border border-[#696969] rounded hover:bg-[#434343] disabled:opacity-50"
         >
           Exportar Excel
         </button>
@@ -142,7 +142,7 @@ export default function BancoBrasilTable() {
             <strong className="text-white">{boletos.length}</strong> boleto(s) · Original <strong className="text-white">{brl(totais.original)}</strong> · Pago <strong className="text-white">{brl(totais.pago)}</strong>
           </span>
           {resumoEstados.map(([estado, n]) => (
-            <span key={estado} className="px-2 py-0.5 rounded border border-[#555555] bg-[#353535]">{estado}: {n}</span>
+            <span key={estado} className="px-2 py-0.5 rounded border border-[#696969] bg-[#353535]">{estado}: {n}</span>
           ))}
           <span className="ml-auto">
             BB {resultado.ambiente} · ag {resultado.agencia} cc {resultado.conta}
@@ -158,7 +158,7 @@ export default function BancoBrasilTable() {
       )}
 
       {/* Tabela */}
-      <div className="flex-1 min-h-0 overflow-auto bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg">
+      <div className="flex-1 min-h-0 overflow-auto bg-[#2f2f2f] border border-[#616161] rounded-lg">
         <table className="w-full text-xs text-white border-collapse">
           <thead className="sticky top-0 bg-[#373737] z-10">
             <tr className="text-left text-[#d5d5d5]">
@@ -183,7 +183,7 @@ export default function BancoBrasilTable() {
               <tr><td colSpan={11} className="px-2 py-6 text-center text-[#c4c4c4]">Nenhum boleto encontrado no BB para o filtro.</td></tr>
             )}
             {boletos.map((b) => (
-              <tr key={`${b.indicadorSituacao}-${b.nossoNumero}`} className={`border-t border-[#484848] hover:bg-[#373737] ${loading ? 'opacity-50' : ''}`}>
+              <tr key={`${b.indicadorSituacao}-${b.nossoNumero}`} className={`border-t border-[#5e5e5e] hover:bg-[#373737] ${loading ? 'opacity-50' : ''}`}>
                 <td className="px-2 py-1.5 whitespace-nowrap font-mono">{b.nossoNumero}</td>
                 <td className="px-2 py-1.5 whitespace-nowrap">
                   <span className={`px-2 py-0.5 rounded border ${corEstado(b)}`}>{b.estado || '—'}</span>

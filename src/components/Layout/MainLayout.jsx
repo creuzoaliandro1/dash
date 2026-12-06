@@ -96,7 +96,7 @@ export default function MainLayout({ children, currentPage, setCurrentPage }) {
 
       {/* User Menu */}
       {showUserMenu && (
-        <div className="absolute top-16 right-6 bg-[#3c3c3c] border border-[#555555] rounded-lg shadow-lg p-2 w-52 z-50">
+        <div className="absolute top-16 right-6 bg-[#3c3c3c] border border-[#696969] rounded-lg shadow-lg p-2 w-52 z-50">
           <button
             onClick={() => { setShowUserMenu(false); setShowMeuWhatsApp(true) }}
             className="w-full text-left px-3 py-2 text-sm text-white hover:bg-[#4a4a4a] rounded transition"

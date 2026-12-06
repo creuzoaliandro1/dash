@@ -319,7 +319,7 @@ const ocorrenciaBadge = (cod) => {
   if (['06', '17'].includes(cod)) return 'bg-blue-900/40 text-blue-400 border-blue-800'
   if (cod === '11') return 'bg-yellow-900/40 text-yellow-400 border-yellow-800'
   if (['09', '10'].includes(cod)) return 'bg-orange-900/40 text-orange-400 border-orange-800'
-  return 'bg-[#3c3c3c] text-[#d1d1d1] border-[#555555]'
+  return 'bg-[#3c3c3c] text-[#d1d1d1] border-[#696969]'
 }
 
 // ─── Formatadores ──────────────────────────────────────────────────────────────
@@ -1101,7 +1101,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
         {isMaster && (
           <button
             onClick={() => setShowDownloadRet(true)}
-            className="p-2 text-[#d1d1d1] hover:text-white border border-[#555555] hover:border-[#696969] rounded transition"
+            className="p-2 text-[#d1d1d1] hover:text-white border border-[#696969] hover:border-[#7b7b7b] rounded transition"
             title="Baixar arquivos de retorno (.RET) salvos"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
@@ -1114,7 +1114,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
 
       {/* Upload — restrito a usuários Master */}
       {!isMaster && (
-        <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg px-6 py-3 text-xs text-[#b3b3b3]">
+        <div className="bg-[#2f2f2f] border border-[#616161] rounded-lg px-6 py-3 text-xs text-[#b3b3b3]">
           Apenas usuários Master podem anexar/importar arquivos de retorno.
         </div>
       )}
@@ -1124,7 +1124,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
         onDragLeave={(e) => { e.preventDefault(); setIsDragging(false) }}
         onDrop={handleDrop}
         className={`bg-[#2f2f2f] border-2 border-dashed rounded-lg px-6 py-4 transition ${
-          isDragging ? 'border-white bg-[#353535]' : 'border-[#555555] hover:border-[#5c5c5c]'
+          isDragging ? 'border-white bg-[#353535]' : 'border-[#696969] hover:border-[#707070]'
         } ${loading ? 'opacity-50 pointer-events-none' : ''}`}
       >
         <div className="flex items-center gap-4">
@@ -1157,7 +1157,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
         {arquivos.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2 max-h-[50vh] overflow-y-auto">
             {arquivos.map((a) => (
-              <div key={a.key || a.nome} className="flex items-center gap-2 bg-[#353535] border border-[#555555] rounded px-2.5 py-1">
+              <div key={a.key || a.nome} className="flex items-center gap-2 bg-[#353535] border border-[#696969] rounded px-2.5 py-1">
                 <svg className="w-3 h-3 text-[#b3b3b3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
@@ -1194,7 +1194,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
       {arquivos.length > 0 && (
         <div className="shrink-0 flex flex-wrap gap-3 max-h-[25vh] overflow-y-auto">
           {arquivos.map((a) => (
-            <div key={a.key || a.nome} className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg px-4 py-2 flex flex-col min-w-0">
+            <div key={a.key || a.nome} className="bg-[#2f2f2f] border border-[#616161] rounded-lg px-4 py-2 flex flex-col min-w-0">
               <span className="text-[10px] text-[#b3b3b3] uppercase tracking-wider truncate max-w-[160px]" title={a.nome}>{a.nome}</span>
               <div className="flex items-center gap-3 mt-0.5">
                 <span className="text-white text-xs font-medium">{a.registros.length} registros</span>
@@ -1208,7 +1208,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
             </div>
           ))}
           {ocorrenciasPresentes.map(cod => (
-            <div key={cod} className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg px-4 py-2 flex flex-col">
+            <div key={cod} className="bg-[#2f2f2f] border border-[#616161] rounded-lg px-4 py-2 flex flex-col">
               <span className="text-[10px] text-[#b3b3b3] uppercase tracking-wider whitespace-nowrap">{OCORRENCIAS[cod] || `Ocorr. ${cod}`}</span>
               <span className={`text-xs font-bold mt-0.5 ${
                 cod === '02' ? 'text-green-400' :
@@ -1230,7 +1230,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
               placeholder="Buscar por nome, título, nosso número..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-4 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] focus:border-white outline-none transition text-sm"
+              className="w-full px-4 py-2 bg-[#353535] border border-[#696969] rounded-md text-white placeholder-[#b3b3b3] focus:border-white outline-none transition text-sm"
             />
             <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#b3b3b3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -1241,7 +1241,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
             <select
               value={filtroArquivo}
               onChange={(e) => setFiltroArquivo(e.target.value)}
-              className="px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-sm focus:border-white outline-none"
+              className="px-3 py-2 bg-[#353535] border border-[#696969] rounded text-white text-sm focus:border-white outline-none"
             >
               <option value="todos">Todos os arquivos</option>
               {arquivos.map(a => {
@@ -1255,7 +1255,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
           <select
             value={filtroOcorrencia}
             onChange={(e) => setFiltroOcorrencia(e.target.value)}
-            className="px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-sm focus:border-white outline-none"
+            className="px-3 py-2 bg-[#353535] border border-[#696969] rounded text-white text-sm focus:border-white outline-none"
           >
             <option value="todos">Todas ocorrências</option>
             {ocorrenciasPresentes.map(cod => (
@@ -1266,12 +1266,12 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
           <div className="relative ml-auto">
             <button
               onClick={() => setOpenActionsMenu(!openActionsMenu)}
-              className="px-4 py-2 text-sm font-medium rounded transition bg-[#3c3c3c] text-white border border-[#555555] hover:bg-[#434343]"
+              className="px-4 py-2 text-sm font-medium rounded transition bg-[#3c3c3c] text-white border border-[#696969] hover:bg-[#434343]"
             >
               Ações {selectedRows.size > 0 && `(${selectedRows.size})`}
             </button>
             {openActionsMenu && (
-              <div className="absolute right-0 top-full mt-1 bg-[#3c3c3c] border border-[#555555] rounded shadow-lg z-50 min-w-52">
+              <div className="absolute right-0 top-full mt-1 bg-[#3c3c3c] border border-[#696969] rounded shadow-lg z-50 min-w-52">
                 <button
                   onClick={handleExportarPDF}
                   className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition"
@@ -1281,14 +1281,14 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                 <button
                   onClick={handleImportar}
                   disabled={processandoRet}
-                  className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition disabled:opacity-50 border-t border-[#555555]"
+                  className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition disabled:opacity-50 border-t border-[#696969]"
                 >
                   {processandoRet ? '\u23f3 Processando...' : `\ud83d\udce5 Importar ${selectedRows.size > 0 ? `(${selectedRows.size} sel.)` : '(todos)'}`}
                 </button>
                 <button
                   onClick={handleVincularGravar}
                   disabled={processandoRet}
-                  className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition disabled:opacity-50 border-t border-[#555555]"
+                  className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition disabled:opacity-50 border-t border-[#696969]"
                 >
                   {processandoRet ? '\u23f3 Processando...' : `\ud83d\udd17 Vincular OPEITE + gravar RET_CONTACAPT ${selectedRows.size > 0 ? `(${selectedRows.size} sel.)` : '(todos)'}`}
                 </button>
@@ -1300,9 +1300,9 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
 
       {/* Tabela */}
       {todosRegistros.length > 0 && (
-        <div className="shrink-0 max-h-[60vh] overflow-auto bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg">
+        <div className="shrink-0 max-h-[60vh] overflow-auto bg-[#2f2f2f] border border-[#616161] rounded-lg">
           <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-[#353535] border-b border-[#555555] z-10">
+            <thead className="sticky top-0 bg-[#353535] border-b border-[#696969] z-10">
               <tr className="[&>th]:px-3 [&>th]:py-2 [&>th]:text-left [&>th]:text-xs [&>th]:font-semibold [&>th]:text-white [&>th]:whitespace-nowrap">
                 <th className="!text-center w-8">
                   <input type="checkbox"
@@ -1349,7 +1349,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                   <tr
                     key={key}
                     onClick={() => toggleRow(key)}
-                    className={`border-b border-[#484848] hover:bg-[#353535] transition cursor-pointer [&>td]:px-3 [&>td]:py-2 [&>td]:text-xs [&>td]:whitespace-nowrap ${sel ? 'bg-[#353535]' : ''}`}
+                    className={`border-b border-[#5e5e5e] hover:bg-[#353535] transition cursor-pointer [&>td]:px-3 [&>td]:py-2 [&>td]:text-xs [&>td]:whitespace-nowrap ${sel ? 'bg-[#353535]' : ''}`}
                   >
                     <td className="!text-center">
                       <input type="checkbox" checked={sel}
@@ -1452,49 +1452,49 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
               value={buscaSalvos}
               onChange={(e) => setBuscaSalvos(e.target.value)}
               placeholder="Pesquisar..."
-              className="w-56 px-3 py-1 bg-[#353535] border border-[#555555] rounded text-white placeholder-[#b3b3b3] text-xs focus:border-white outline-none transition"
+              className="w-56 px-3 py-1 bg-[#353535] border border-[#696969] rounded text-white placeholder-[#b3b3b3] text-xs focus:border-white outline-none transition"
             />
             {/* Filtro */}
             <div className="relative">
               <button
                 onClick={() => setShowFiltroSalvos(v => !v)}
-                className="text-xs text-[#d1d1d1] hover:text-white border border-[#555555] rounded px-2.5 py-1 transition"
+                className="text-xs text-[#d1d1d1] hover:text-white border border-[#696969] rounded px-2.5 py-1 transition"
               >
                 Filtro ▾
               </button>
               {showFiltroSalvos && (
-                <div className="absolute right-0 mt-1 w-72 bg-[#353535] border border-[#555555] rounded-lg shadow-lg z-20 p-4 max-h-[70vh] overflow-y-auto">
+                <div className="absolute right-0 mt-1 w-72 bg-[#353535] border border-[#696969] rounded-lg shadow-lg z-20 p-4 max-h-[70vh] overflow-y-auto">
                   <div className="mb-3">
                     <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Vencimento</label>
                     <div className="flex gap-2">
-                      <input type="date" value={svVencIni} onChange={(e) => setSvVencIni(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" title="Início" />
-                      <input type="date" value={svVencFim} onChange={(e) => setSvVencFim(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" title="Final" />
+                      <input type="date" value={svVencIni} onChange={(e) => setSvVencIni(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" title="Início" />
+                      <input type="date" value={svVencFim} onChange={(e) => setSvVencFim(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" title="Final" />
                     </div>
                   </div>
                   <div className="mb-3">
                     <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Dt. Ocorrência</label>
                     <div className="flex gap-2">
-                      <input type="date" value={svDtOcoIni} onChange={(e) => setSvDtOcoIni(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" title="Início" />
-                      <input type="date" value={svDtOcoFim} onChange={(e) => setSvDtOcoFim(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" title="Final" />
+                      <input type="date" value={svDtOcoIni} onChange={(e) => setSvDtOcoIni(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" title="Início" />
+                      <input type="date" value={svDtOcoFim} onChange={(e) => setSvDtOcoFim(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" title="Final" />
                     </div>
                   </div>
                   <div className="mb-3">
                     <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Nº de Lançamento</label>
                     <div className="flex gap-2">
-                      <input type="number" value={svLancIni} onChange={(e) => setSvLancIni(e.target.value)} placeholder="De" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" />
-                      <input type="number" value={svLancFim} onChange={(e) => setSvLancFim(e.target.value)} placeholder="Até" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" />
+                      <input type="number" value={svLancIni} onChange={(e) => setSvLancIni(e.target.value)} placeholder="De" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" />
+                      <input type="number" value={svLancFim} onChange={(e) => setSvLancFim(e.target.value)} placeholder="Até" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" />
                     </div>
                   </div>
                   <div className="mb-3">
                     <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">VR Título (R$)</label>
                     <div className="flex gap-2">
-                      <input type="number" step="0.01" value={svVrIni} onChange={(e) => setSvVrIni(e.target.value)} placeholder="Mín" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" />
-                      <input type="number" step="0.01" value={svVrFim} onChange={(e) => setSvVrFim(e.target.value)} placeholder="Máx" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" />
+                      <input type="number" step="0.01" value={svVrIni} onChange={(e) => setSvVrIni(e.target.value)} placeholder="Mín" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" />
+                      <input type="number" step="0.01" value={svVrFim} onChange={(e) => setSvVrFim(e.target.value)} placeholder="Máx" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" />
                     </div>
                   </div>
                   <div className="mb-3">
                     <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Cedente</label>
-                    <select value={svCedente} onChange={(e) => setSvCedente(e.target.value)} className="w-full px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition">
+                    <select value={svCedente} onChange={(e) => setSvCedente(e.target.value)} className="w-full px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition">
                       <option value="">Todos</option>
                       {svCedenteOptions.map(ced => {
                         const nome = nomeCedenteRet(ced)
@@ -1504,14 +1504,14 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                   </div>
                   <div className="mb-3">
                     <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Ocorrência</label>
-                    <select value={svOcorrencia} onChange={(e) => setSvOcorrencia(e.target.value)} className="w-full px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition">
+                    <select value={svOcorrencia} onChange={(e) => setSvOcorrencia(e.target.value)} className="w-full px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition">
                       <option value="">Todas</option>
                       {svOcorrenciaOptions.map(cod => (
                         <option key={cod} value={cod}>{OCORRENCIAS[cod] ? `${cod} — ${OCORRENCIAS[cod]}` : cod}</option>
                       ))}
                     </select>
                   </div>
-                  <div className="mb-3 pt-3 border-t border-[#555555]">
+                  <div className="mb-3 pt-3 border-t border-[#696969]">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input type="checkbox" checked={filtroLanc} onChange={(e) => setFiltroLanc(e.target.checked)} className="w-4 h-4 cursor-pointer accent-white" />
                       <span className="text-xs text-white">Lançamento</span>
@@ -1520,7 +1520,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
                   </div>
                   <button
                     onClick={() => { setSvVencIni(''); setSvVencFim(''); setSvDtOcoIni(''); setSvDtOcoFim(''); setSvLancIni(''); setSvLancFim(''); setSvVrIni(''); setSvVrFim(''); setSvCedente(''); setSvOcorrencia(''); setBuscaSalvos(''); setFiltroLanc(true) }}
-                    className="w-full px-3 py-1.5 text-xs text-[#b3b3b3] border border-[#555555] rounded hover:text-white hover:border-[#696969] transition"
+                    className="w-full px-3 py-1.5 text-xs text-[#b3b3b3] border border-[#696969] rounded hover:text-white hover:border-[#7b7b7b] transition"
                   >
                     Limpar filtros
                   </button>
@@ -1530,13 +1530,13 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
             <div className="relative">
               <button
                 onClick={() => setOpenSalvosMenu(o => !o)}
-                className="text-xs text-[#d1d1d1] hover:text-white border border-[#555555] rounded px-2.5 py-1 transition"
+                className="text-xs text-[#d1d1d1] hover:text-white border border-[#696969] rounded px-2.5 py-1 transition"
               >
                 {gerandoNR ? 'Gerando remessas...' : 'Ações ▾'}
               </button>
-              {gerandoNR && <div className="absolute right-0 mt-1 w-72 bg-[#353535] border border-[#555555] rounded-lg shadow-lg z-20 px-3 py-2 text-xs text-[#d1d1d1]">{gerandoNR}</div>}
+              {gerandoNR && <div className="absolute right-0 mt-1 w-72 bg-[#353535] border border-[#696969] rounded-lg shadow-lg z-20 px-3 py-2 text-xs text-[#d1d1d1]">{gerandoNR}</div>}
               {openSalvosMenu && !gerandoNR && (
-                <div className="absolute right-0 mt-1 w-56 bg-[#353535] border border-[#555555] rounded-lg shadow-lg z-20">
+                <div className="absolute right-0 mt-1 w-56 bg-[#353535] border border-[#696969] rounded-lg shadow-lg z-20">
                   <button
                     onClick={gerarPdfSalvos}
                     className="block w-full text-left px-3 py-2 text-xs text-[#d1d1d1] hover:bg-[#3c3c3c] hover:text-white transition"
@@ -1560,12 +1560,12 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
               <button
                 onClick={() => setOpenSyncMenu(o => !o)}
                 disabled={vincTitVal || vincVencTit || vincLancDig}
-                className="text-xs text-[#d1d1d1] hover:text-white border border-[#555555] rounded px-2.5 py-1 transition disabled:opacity-50"
+                className="text-xs text-[#d1d1d1] hover:text-white border border-[#696969] rounded px-2.5 py-1 transition disabled:opacity-50"
               >
                 {(vincTitVal || vincVencTit || vincLancDig) ? 'Vinculando...' : 'Sincronizar ▾'}
               </button>
               {openSyncMenu && (
-                <div className="absolute right-0 mt-1 w-56 bg-[#353535] border border-[#555555] rounded-lg shadow-lg z-20">
+                <div className="absolute right-0 mt-1 w-56 bg-[#353535] border border-[#696969] rounded-lg shadow-lg z-20">
                   <button
                     onClick={() => { setOpenSyncMenu(false); handleVincTitVal() }}
                     disabled={vincTitVal}
@@ -1595,15 +1595,15 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
             </div>
             <button
               onClick={loadSalvos}
-              className="text-xs text-[#d1d1d1] hover:text-white border border-[#555555] rounded px-2.5 py-1 transition"
+              className="text-xs text-[#d1d1d1] hover:text-white border border-[#696969] rounded px-2.5 py-1 transition"
             >
               {loadingSalvos ? 'Atualizando...' : 'Atualizar'}
             </button>
           </div>
         </div>
-        <div className="shrink-0 overflow-auto bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg max-h-[50vh]">
+        <div className="shrink-0 overflow-auto bg-[#2f2f2f] border border-[#616161] rounded-lg max-h-[50vh]">
           <table className="w-full text-xs">
-            <thead className="sticky top-0 bg-[#353535] border-b border-[#555555] z-10">
+            <thead className="sticky top-0 bg-[#353535] border-b border-[#696969] z-10">
               <tr>
                 <th className="px-1.5 py-1 text-left w-6">
                   <input type="checkbox" checked={allSelSalvos} onChange={toggleSelAllSalvos} className="accent-green-500 cursor-pointer align-middle" />
@@ -1624,7 +1624,7 @@ Falhas: ${(r0.falhas || 0) + (r1.falhas || 0) + (r2.falhas || 0) + (ra.falhas ||
               {salvosOrdenados.map((r, i) => {
                 const k = keySalvo(r)
                 return (
-                <tr key={k + '|' + i} className="border-b border-[#484848] hover:bg-[#353535] transition">
+                <tr key={k + '|' + i} className="border-b border-[#5e5e5e] hover:bg-[#353535] transition">
                   <td className="px-1.5 py-1 leading-tight">
                     <input type="checkbox" checked={selSalvos.has(k)} onChange={() => toggleSelSalvo(k)} className="accent-green-500 cursor-pointer align-middle" />
                   </td>

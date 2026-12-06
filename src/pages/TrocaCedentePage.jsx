@@ -90,7 +90,7 @@ export default function TrocaCedentePage() {
             disabled={importando}
             className={`flex items-center gap-2 px-4 h-10 text-sm font-medium rounded transition ${
               importando
-                ? 'bg-[#3c3c3c] text-[#b3b3b3] border border-[#555555] cursor-not-allowed'
+                ? 'bg-[#3c3c3c] text-[#b3b3b3] border border-[#696969] cursor-not-allowed'
                 : 'bg-white text-black hover:bg-[#e5e5e5]'
             }`}
           >
@@ -104,19 +104,19 @@ export default function TrocaCedentePage() {
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar por nosso número, pagador, cidade, bairro, título..."
-          className="w-80 max-w-full bg-[#333333] border border-[#555555] rounded px-3 h-9 text-sm text-white placeholder-[#b3b3b3] focus:outline-none focus:border-[#616161]"
+          className="w-80 max-w-full bg-[#333333] border border-[#696969] rounded px-3 h-9 text-sm text-white placeholder-[#b3b3b3] focus:outline-none focus:border-[#747474]"
         />
         <span className="text-xs text-[#b3b3b3]">
           {filtrados.length} registro(s){termo ? ` de ${registros.length}` : ''}
         </span>
       </div>
 
-      <div className="border border-[#4c4c4c] rounded overflow-auto max-h-[calc(100vh-240px)]">
+      <div className="border border-[#616161] rounded overflow-auto max-h-[calc(100vh-240px)]">
         <table className="w-full text-[12px] text-left border-collapse">
           <thead className="sticky top-0 bg-[#353535] text-[#d1d1d1]">
             <tr>
               {COLS.map((h) => (
-                <th key={h} className="px-3 py-2 whitespace-nowrap font-medium border-b border-[#4c4c4c]">{h}</th>
+                <th key={h} className="px-3 py-2 whitespace-nowrap font-medium border-b border-[#616161]">{h}</th>
               ))}
             </tr>
           </thead>
@@ -127,7 +127,7 @@ export default function TrocaCedentePage() {
               <tr><td colSpan={COLS.length} className="px-3 py-6 text-center text-[#b3b3b3]">Nenhum registro. Importe um arquivo Excel para começar.</td></tr>
             ) : (
               filtrados.map((r) => (
-                <tr key={r.id} className="hover:bg-[#333333] border-b border-[#454545]">
+                <tr key={r.id} className="hover:bg-[#333333] border-b border-[#5b5b5b]">
                   <td className="px-3 py-1.5 whitespace-nowrap text-white">{r.nosso_numero || '—'}</td>
                   <td className="px-3 py-1.5 whitespace-nowrap text-[#d1d1d1]">{r.numero_documento || '—'}</td>
                   <td className="px-3 py-1.5 whitespace-nowrap text-[#d1d1d1] max-w-[220px] truncate" title={r.nome_pagador || ''}>{r.nome_pagador || '—'}</td>

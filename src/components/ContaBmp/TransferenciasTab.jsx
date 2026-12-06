@@ -37,7 +37,7 @@ const SITUACAO_LABELS = {
 function RawJson({ data }) {
   if (!data) return null
   return (
-    <details className="mt-2 bg-[#353535] border border-[#555555] rounded-md p-2">
+    <details className="mt-2 bg-[#353535] border border-[#696969] rounded-md p-2">
       <summary className="text-xs text-[#d1d1d1] cursor-pointer select-none">Resposta completa (JSON)</summary>
       <pre className="mt-2 text-[11px] text-[#d4d4d4] whitespace-pre-wrap break-all max-h-[420px] overflow-auto">
         {JSON.stringify(data, null, 2)}
@@ -142,7 +142,7 @@ function ConsultarLancamentoFuturoCard() {
       </form>
 
       {linhas.length > 0 && (
-        <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md w-full">
+        <div className="mt-2 overflow-x-auto border border-[#696969] rounded-md w-full">
           <table className="w-full text-xs">
             <thead>
               <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
@@ -158,7 +158,7 @@ function ConsultarLancamentoFuturoCard() {
             </thead>
             <tbody>
               {linhas.map((item, i) => (
-                <tr key={item?.codigo ?? i} className="border-t border-[#484848] text-[#d4d4d4]">
+                <tr key={item?.codigo ?? i} className="border-t border-[#5e5e5e] text-[#d4d4d4]">
                   <td className="px-3 py-2 break-all">{item?.codigo ?? '—'}</td>
                   <td className="px-3 py-2">{item?.nome ?? '—'}</td>
                   <td className="px-3 py-2">{item?.documentoFederal ?? '—'}</td>
@@ -231,7 +231,7 @@ function CancelarLancamentoFuturoCard() {
         <Feedback feedback={feedback} />
 
         {resposta && (
-          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#555555] text-[#d4d4d4] space-y-1">
+          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#696969] text-[#d4d4d4] space-y-1">
             <p><span className="text-[#d1d1d1]">Situação:</span> {SITUACAO_LABELS[resposta?.situacao] ?? resposta?.situacao ?? '—'}</p>
           </div>
         )}
@@ -411,7 +411,7 @@ function TransferenciaEntreContasCard() {
         <Feedback feedback={feedback} />
 
         {resposta && (
-          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#555555] text-[#d4d4d4] space-y-1">
+          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#696969] text-[#d4d4d4] space-y-1">
             <p><span className="text-[#d1d1d1]">Valor transacionado:</span> {formatMoeda(resposta?.valorTransacao)}</p>
             <p><span className="text-[#d1d1d1]">Custo da transação:</span> {formatMoeda(resposta?.custoTransacao)}</p>
             <p><span className="text-[#d1d1d1]">Código de autenticação:</span> {resposta?.codigoAutenticacao ?? '—'}</p>
@@ -614,7 +614,7 @@ function TransferenciaTedCard() {
         <Feedback feedback={feedback} />
 
         {resposta && (
-          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#555555] text-[#d4d4d4] space-y-1">
+          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#696969] text-[#d4d4d4] space-y-1">
             <p><span className="text-[#d1d1d1]">Valor transacionado:</span> {formatMoeda(resposta?.valorTransacao)}</p>
             <p><span className="text-[#d1d1d1]">Custo da transação:</span> {formatMoeda(resposta?.custoTransacao)}</p>
             <p><span className="text-[#d1d1d1]">Código de autenticação:</span> {resposta?.codigoAutenticacao ?? '—'}</p>

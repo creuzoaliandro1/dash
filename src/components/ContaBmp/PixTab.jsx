@@ -18,7 +18,7 @@ export default function PixTab() {
 
   return (
     <div className="w-full">
-      <div className="flex gap-1 mb-3 border-b border-[#4c4c4c] overflow-x-auto">
+      <div className="flex gap-1 mb-3 border-b border-[#616161] overflow-x-auto">
         {SUBTABS.map(([id, label]) => (
           <button
             key={id}

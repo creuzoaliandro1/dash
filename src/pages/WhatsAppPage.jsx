@@ -39,7 +39,7 @@ export default function WhatsAppPage() {
         </p>
       </div>
 
-      <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg p-6">
+      <div className="bg-[#2f2f2f] border border-[#616161] rounded-lg p-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className={`inline-block w-3 h-3 rounded-full ${
@@ -55,7 +55,7 @@ export default function WhatsAppPage() {
           <button
             onClick={() => setAbrir(true)}
             className={`px-4 py-2 text-white text-sm rounded transition ${
-              conectado ? 'bg-[#414141] border border-[#5c5c5c] hover:border-[#555]' : 'bg-green-600 hover:bg-green-500'
+              conectado ? 'bg-[#414141] border border-[#707070] hover:border-[#696969]' : 'bg-green-600 hover:bg-green-500'
             }`}
           >
             {conectado ? 'Gerenciar' : 'Conectar'}

@@ -117,7 +117,7 @@ function Celula({ valor, somenteLeitura, onSalvar, largura }) {
         if (e.key === 'Enter') e.currentTarget.blur()
         if (e.key === 'Escape') { setRascunho(valor); sair(false) }
       }}
-      className="w-full bg-[#353535] border border-[#696969] text-white px-2 py-1 rounded outline-none"
+      className="w-full bg-[#353535] border border-[#7b7b7b] text-white px-2 py-1 rounded outline-none"
       style={{ minWidth: Math.min(largura, 220) }}
     />
   )
@@ -347,13 +347,13 @@ export default function PendenciasRegistroBBModal({ onClose }) {
     }
   }
 
-  const inputData = 'bg-[#353535] border border-[#555555] text-white text-xs px-2 py-1 rounded'
+  const inputData = 'bg-[#353535] border border-[#696969] text-white text-xs px-2 py-1 rounded'
   const th = 'px-2 py-2 text-left text-[#d1d1d1] font-medium whitespace-nowrap cursor-pointer select-none hover:text-white bg-[#373737]'
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[90] p-4">
-      <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg w-full max-w-[96vw] h-[90vh] flex flex-col">
-        <div className="flex items-center justify-between p-3 border-b border-[#555555]">
+      <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg w-full max-w-[96vw] h-[90vh] flex flex-col">
+        <div className="flex items-center justify-between p-3 border-b border-[#696969]">
           <div className="flex items-center gap-4">
             <h2 className="text-white text-sm font-medium">Pendências no Banco do Brasil</h2>
             <div className="flex gap-1 text-xs">
@@ -361,7 +361,7 @@ export default function PendenciasRegistroBBModal({ onClose }) {
                 <button
                   key={k}
                   onClick={() => setAba(k)}
-                  className={`px-3 py-1 rounded border transition ${aba === k ? 'bg-white text-black border-white' : 'text-[#d1d1d1] border-[#555555] hover:border-[#696969]'}`}
+                  className={`px-3 py-1 rounded border transition ${aba === k ? 'bg-white text-black border-white' : 'text-[#d1d1d1] border-[#696969] hover:border-[#7b7b7b]'}`}
                 >
                   {t}
                 </button>
@@ -372,7 +372,7 @@ export default function PendenciasRegistroBBModal({ onClose }) {
         </div>
 
         {/* Filtros */}
-        <div className="flex flex-wrap items-end gap-3 p-3 border-b border-[#555555] text-xs text-[#d1d1d1]">
+        <div className="flex flex-wrap items-end gap-3 p-3 border-b border-[#696969] text-xs text-[#d1d1d1]">
           <label className="flex flex-col gap-1">Vencimento de
             <input type="date" value={filtros.vencDe} onChange={(e) => setFiltros({ ...filtros, vencDe: e.target.value })} className={inputData} />
           </label>
@@ -398,13 +398,13 @@ export default function PendenciasRegistroBBModal({ onClose }) {
           </label>
           <button
             onClick={() => setFiltros({ vencDe: '', vencAte: '', emisDe: '', emisAte: '', cedente: '', texto: '' })}
-            className="text-[#d1d1d1] hover:text-white border border-[#555555] hover:border-[#696969] px-3 py-1 rounded transition"
+            className="text-[#d1d1d1] hover:text-white border border-[#696969] hover:border-[#7b7b7b] px-3 py-1 rounded transition"
           >
             Limpar filtros
           </button>
         </div>
 
-        {aviso && <div className="px-3 py-2 text-xs text-yellow-300 border-b border-[#555555]">{aviso}</div>}
+        {aviso && <div className="px-3 py-2 text-xs text-yellow-300 border-b border-[#696969]">{aviso}</div>}
 
         {/* Tabela */}
         <div className="flex-1 overflow-auto">
@@ -414,7 +414,7 @@ export default function PendenciasRegistroBBModal({ onClose }) {
             ) : (
               <table className="text-xs text-white border-collapse w-full">
                 <thead className="sticky top-0 z-10">
-                  <tr className="border-b border-[#555555]">
+                  <tr className="border-b border-[#696969]">
                     <th className="px-2 py-2 bg-[#373737]">
                       <input type="checkbox" checked={todosPMarcados} onChange={alternarTodosP} title="Marcar/desmarcar os visíveis" />
                     </th>
@@ -427,7 +427,7 @@ export default function PendenciasRegistroBBModal({ onClose }) {
                 </thead>
                 <tbody>
                   {prorrogVisiveis.map((p) => (
-                    <tr key={p.bb_id} className={`border-b border-[#4c4c4c] ${marcadosP.has(p.bb_id) ? 'bg-[#16202a]' : 'hover:bg-[#353535]'}`}>
+                    <tr key={p.bb_id} className={`border-b border-[#616161] ${marcadosP.has(p.bb_id) ? 'bg-[#16202a]' : 'hover:bg-[#353535]'}`}>
                       <td className="px-2 py-1"><input type="checkbox" checked={marcadosP.has(p.bb_id)} onChange={() => alternarP(p.bb_id)} /></td>
                       <td className="px-2 py-1 whitespace-nowrap">
                         {p.prorrog_erro
@@ -458,7 +458,7 @@ export default function PendenciasRegistroBBModal({ onClose }) {
           ) : (
             <table className="text-xs text-white border-collapse">
               <thead className="sticky top-0 z-10">
-                <tr className="border-b border-[#555555]">
+                <tr className="border-b border-[#696969]">
                   <th className="px-2 py-2 bg-[#373737] sticky left-0 z-20">
                     <input type="checkbox" checked={todosVisiveisMarcados} onChange={alternarTodos} title="Marcar/desmarcar os visíveis" />
                   </th>
@@ -473,7 +473,7 @@ export default function PendenciasRegistroBBModal({ onClose }) {
               </thead>
               <tbody>
                 {visiveis.map((l) => (
-                  <tr key={l.id} className={`border-b border-[#4c4c4c] ${marcados.has(l.id) ? 'bg-[#16202a]' : 'hover:bg-[#353535]'}`}>
+                  <tr key={l.id} className={`border-b border-[#616161] ${marcados.has(l.id) ? 'bg-[#16202a]' : 'hover:bg-[#353535]'}`}>
                     <td className="px-2 py-1 sticky left-0 bg-[#2f2f2f]">
                       <input type="checkbox" checked={marcados.has(l.id)} onChange={() => alternar(l.id)} />
                     </td>
@@ -507,7 +507,7 @@ export default function PendenciasRegistroBBModal({ onClose }) {
           )}
         </div>
 
-        <div className="flex items-center justify-between gap-3 p-3 border-t border-[#555555]">
+        <div className="flex items-center justify-between gap-3 p-3 border-t border-[#696969]">
           <span className="text-xs text-[#b3b3b3]">
             {aba === 'prorrogacao'
               ? `${marcadosP.size} marcado(s) · confirmar altera no BB o vencimento para o da OPEITE`
@@ -516,7 +516,7 @@ export default function PendenciasRegistroBBModal({ onClose }) {
           <div className="flex gap-2">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-sm text-white bg-[#3c3c3c] border border-[#555555] rounded hover:bg-[#434343] transition"
+              className="px-4 py-2 text-sm text-white bg-[#3c3c3c] border border-[#696969] rounded hover:bg-[#434343] transition"
             >
               Cancelar
             </button>

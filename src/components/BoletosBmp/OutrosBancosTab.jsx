@@ -63,29 +63,29 @@ export default function OutrosBancosTab() {
         {resultado && (
           <div className="mt-2 space-y-2">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2 text-xs">
-              <div className="p-3 bg-[#353535] border border-[#555555] rounded-md">
+              <div className="p-3 bg-[#353535] border border-[#696969] rounded-md">
                 <div className="text-[#d1d1d1] mb-1">Valor total do título</div>
                 <div className="text-white">{formatMoeda(resultado?.vlrTitTotal)}</div>
               </div>
               {dadosTitulo && (
                 <>
-                  <div className="p-3 bg-[#353535] border border-[#555555] rounded-md">
+                  <div className="p-3 bg-[#353535] border border-[#696969] rounded-md">
                     <div className="text-[#d1d1d1] mb-1">Vencimento</div>
                     <div className="text-white">{formatData(dadosTitulo?.dtVencTit ?? dadosTitulo?.dtVencimento)}</div>
                   </div>
-                  <div className="p-3 bg-[#353535] border border-[#555555] rounded-md">
+                  <div className="p-3 bg-[#353535] border border-[#696969] rounded-md">
                     <div className="text-[#d1d1d1] mb-1">Valor do título</div>
                     <div className="text-white">{formatMoeda(dadosTitulo?.vlrTit)}</div>
                   </div>
-                  <div className="p-3 bg-[#353535] border border-[#555555] rounded-md">
+                  <div className="p-3 bg-[#353535] border border-[#696969] rounded-md">
                     <div className="text-[#d1d1d1] mb-1">Beneficiário</div>
                     <div className="text-white">{dadosTitulo?.nomeBeneficiario ?? dadosTitulo?.beneficiario ?? '—'}</div>
                   </div>
-                  <div className="p-3 bg-[#353535] border border-[#555555] rounded-md">
+                  <div className="p-3 bg-[#353535] border border-[#696969] rounded-md">
                     <div className="text-[#d1d1d1] mb-1">Linha digitável</div>
                     <div className="text-white break-all">{dadosTitulo?.numLinhaDigtvl ?? linhaDigitavel ?? '—'}</div>
                   </div>
-                  <div className="p-3 bg-[#353535] border border-[#555555] rounded-md">
+                  <div className="p-3 bg-[#353535] border border-[#696969] rounded-md">
                     <div className="text-[#d1d1d1] mb-1">Código de barras</div>
                     <div className="text-white break-all">{dadosTitulo?.numCodBarras ?? codigoBarras ?? '—'}</div>
                   </div>
@@ -96,7 +96,7 @@ export default function OutrosBancosTab() {
             {resultado?.raw?.juros && (
               <div>
                 <h3 className="text-xs font-semibold text-[#d1d1d1] uppercase mb-2">Juros</h3>
-                <pre className="p-3 bg-[#353535] border border-[#555555] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[200px]">
+                <pre className="p-3 bg-[#353535] border border-[#696969] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[200px]">
                   {JSON.stringify(resultado.raw.juros, null, 2)}
                 </pre>
               </div>
@@ -105,7 +105,7 @@ export default function OutrosBancosTab() {
             {resultado?.raw?.multa && (
               <div>
                 <h3 className="text-xs font-semibold text-[#d1d1d1] uppercase mb-2">Multa</h3>
-                <pre className="p-3 bg-[#353535] border border-[#555555] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[200px]">
+                <pre className="p-3 bg-[#353535] border border-[#696969] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[200px]">
                   {JSON.stringify(resultado.raw.multa, null, 2)}
                 </pre>
               </div>
@@ -114,7 +114,7 @@ export default function OutrosBancosTab() {
             {resultado?.raw?.descontos && (
               <div>
                 <h3 className="text-xs font-semibold text-[#d1d1d1] uppercase mb-2">Descontos</h3>
-                <pre className="p-3 bg-[#353535] border border-[#555555] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[200px]">
+                <pre className="p-3 bg-[#353535] border border-[#696969] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[200px]">
                   {JSON.stringify(resultado.raw.descontos, null, 2)}
                 </pre>
               </div>
@@ -123,7 +123,7 @@ export default function OutrosBancosTab() {
             {resultado?.raw?.validacoes && (
               <div>
                 <h3 className="text-xs font-semibold text-[#d1d1d1] uppercase mb-2">Validações</h3>
-                <pre className="p-3 bg-[#353535] border border-[#555555] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[200px]">
+                <pre className="p-3 bg-[#353535] border border-[#696969] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[200px]">
                   {JSON.stringify(resultado.raw.validacoes, null, 2)}
                 </pre>
               </div>
@@ -131,7 +131,7 @@ export default function OutrosBancosTab() {
 
             <details className="text-xs">
               <summary className="cursor-pointer text-[#d1d1d1] hover:text-white">Ver resposta completa</summary>
-              <pre className="mt-2 p-3 bg-[#353535] border border-[#555555] rounded-md text-[#d4d4d4] overflow-auto max-h-[420px]">
+              <pre className="mt-2 p-3 bg-[#353535] border border-[#696969] rounded-md text-[#d4d4d4] overflow-auto max-h-[420px]">
                 {JSON.stringify(resultado, null, 2)}
               </pre>
             </details>

@@ -104,11 +104,11 @@ function ConsultarCedenteCard() {
       {resultado && (
         <div className="mt-2 space-y-2">
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="p-3 bg-[#353535] border border-[#555555] rounded-md">
+            <div className="p-3 bg-[#353535] border border-[#696969] rounded-md">
               <div className="text-[#d1d1d1] mb-1">Código do cedente</div>
               <div className="text-white">{resultado?.codigo ?? '—'}</div>
             </div>
-            <div className="p-3 bg-[#353535] border border-[#555555] rounded-md">
+            <div className="p-3 bg-[#353535] border border-[#696969] rounded-md">
               <div className="text-[#d1d1d1] mb-1">Número do cedente</div>
               <div className="text-white">{resultado?.numero ?? '—'}</div>
             </div>
@@ -118,7 +118,7 @@ function ConsultarCedenteCard() {
             <div className="overflow-auto max-h-[360px]">
               <table className="w-full text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#555555] text-[#d1d1d1] text-left">
+                  <tr className="border-b border-[#696969] text-[#d1d1d1] text-left">
                     <th className="py-2 pr-3">Número</th>
                     <th className="py-2 pr-3">Descrição</th>
                     <th className="py-2 pr-3">Tipo juros</th>
@@ -129,7 +129,7 @@ function ConsultarCedenteCard() {
                 </thead>
                 <tbody>
                   {carteiras.map((c, idx) => (
-                    <tr key={c?.codigo ?? idx} className="border-b border-[#484848] text-[#d4d4d4]">
+                    <tr key={c?.codigo ?? idx} className="border-b border-[#5e5e5e] text-[#d4d4d4]">
                       <td className="py-2 pr-3">{c?.numero ?? '—'}</td>
                       <td className="py-2 pr-3">{c?.descricao ?? '—'}</td>
                       <td className="py-2 pr-3">{c?.tipoJuros ?? '—'}</td>
@@ -199,7 +199,7 @@ function IncluirCedenteCard() {
         <Feedback feedback={feedback} />
 
         {numero && (
-          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#555555] text-[#d4d4d4]">
+          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#696969] text-[#d4d4d4]">
             Número do cedente gerado: <span className="text-white">{numero}</span>
           </div>
         )}
@@ -327,7 +327,7 @@ function VincularCarteiraCard() {
       </form>
 
       {resultado && (
-        <div className="mt-2 p-3 rounded-md text-xs border bg-[#353535] border-[#555555] text-[#d4d4d4]">
+        <div className="mt-2 p-3 rounded-md text-xs border bg-[#353535] border-[#696969] text-[#d4d4d4]">
           Código da empresa CNAB: <span className="text-white">{resultado?.codigoEmpresaCNAB ?? '—'}</span>
         </div>
       )}

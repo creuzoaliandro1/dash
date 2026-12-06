@@ -37,7 +37,7 @@ export default function ContabilPage() {
         </p>
       </div>
 
-      <div className="flex gap-1 mb-5 border-b border-[#4c4c4c] overflow-x-auto">
+      <div className="flex gap-1 mb-5 border-b border-[#616161] overflow-x-auto">
         {TABS.map(([id, label]) => (
           <button key={id} onClick={() => setTab(id)}
             className={`px-4 py-2.5 text-sm font-medium transition border-b-2 -mb-px whitespace-nowrap ${

@@ -69,7 +69,7 @@ export default function TarifasTab() {
         </form>
 
         {tarifas && tarifas.length > 0 && (
-          <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md">
+          <div className="mt-2 overflow-x-auto border border-[#696969] rounded-md">
             <table className="w-full text-xs">
               <thead>
                 <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
@@ -80,7 +80,7 @@ export default function TarifasTab() {
               </thead>
               <tbody>
                 {tarifas.map((t, i) => (
-                  <tr key={i} className="border-t border-[#484848] text-[#d4d4d4]">
+                  <tr key={i} className="border-t border-[#5e5e5e] text-[#d4d4d4]">
                     <td className="px-3 py-2">{t.identificador}</td>
                     <td className="px-3 py-2">{t.descricao}</td>
                     <td className="px-3 py-2">{formatMoeda(t.vlrServico)}</td>

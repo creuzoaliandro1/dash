@@ -6,7 +6,7 @@ const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julh
 
 const STATUS_BADGE = {
   aberto: 'text-green-400 border-green-900',
-  fechado: 'text-[#d1d1d1] border-[#555555]',
+  fechado: 'text-[#d1d1d1] border-[#696969]',
   bloqueado: 'text-red-400 border-red-900',
 }
 
@@ -62,9 +62,9 @@ export default function PeriodosTab() {
     <div>
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <button onClick={() => setAno(ano - 1)} className="px-2 py-1 border border-[#555555] rounded text-[#d1d1d1] text-xs hover:text-white">←</button>
+          <button onClick={() => setAno(ano - 1)} className="px-2 py-1 border border-[#696969] rounded text-[#d1d1d1] text-xs hover:text-white">←</button>
           <span className="text-white text-sm font-semibold w-14 text-center">{ano}</span>
-          <button onClick={() => setAno(ano + 1)} className="px-2 py-1 border border-[#555555] rounded text-[#d1d1d1] text-xs hover:text-white">→</button>
+          <button onClick={() => setAno(ano + 1)} className="px-2 py-1 border border-[#696969] rounded text-[#d1d1d1] text-xs hover:text-white">→</button>
         </div>
         <button onClick={encerrarAno} disabled={processando}
           className="px-3 py-1.5 border border-red-900 text-red-400 rounded text-xs font-semibold hover:bg-red-950/40 transition disabled:opacity-50">
@@ -77,7 +77,7 @@ export default function PeriodosTab() {
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
         {periodos.map(p => (
-          <div key={p.id} className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg p-4">
+          <div key={p.id} className="bg-[#2f2f2f] border border-[#616161] rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm text-white font-medium">{MESES[p.mes - 1]}</span>
               <span className={`border rounded px-1.5 py-0.5 text-[10px] uppercase ${STATUS_BADGE[p.status]}`}>{p.status}</span>

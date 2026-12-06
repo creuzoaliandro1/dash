@@ -31,7 +31,7 @@ export default function BoletosBmpPage() {
         </p>
       </div>
 
-      <div className="flex gap-1 mb-6 border-b border-[#4c4c4c] overflow-x-auto">
+      <div className="flex gap-1 mb-6 border-b border-[#616161] overflow-x-auto">
         {TABS.map(([id, label]) => (
           <button
             key={id}

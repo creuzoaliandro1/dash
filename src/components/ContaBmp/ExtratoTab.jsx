@@ -94,7 +94,7 @@ export default function ExtratoTab() {
         </form>
 
         {movimentos && movimentos.length > 0 && (
-          <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md">
+          <div className="mt-2 overflow-x-auto border border-[#696969] rounded-md">
             <table className="w-full text-xs">
               <thead>
                 <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
@@ -107,7 +107,7 @@ export default function ExtratoTab() {
               </thead>
               <tbody>
                 {movimentos.map((m, i) => (
-                  <tr key={i} className="border-t border-[#484848] text-[#d4d4d4]">
+                  <tr key={i} className="border-t border-[#5e5e5e] text-[#d4d4d4]">
                     <td className="px-3 py-2">{formatData(m.dtMovimento)}</td>
                     <td className="px-3 py-2">{m.descricaoOperacao}</td>
                     <td className="px-3 py-2">{m.tipoLancamento}</td>

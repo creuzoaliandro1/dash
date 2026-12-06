@@ -139,12 +139,12 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
   return (
     <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-[100] p-2" onMouseDown={onClose}>
       <div
-        className="bg-[#2f2f2f] border border-[#555555] rounded-lg flex flex-col overflow-hidden"
+        className="bg-[#2f2f2f] border border-[#696969] rounded-lg flex flex-col overflow-hidden"
         style={{ width: '90vw', height: '90vh' }}
         onMouseDown={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-[#4c4c4c] flex-shrink-0">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[#616161] flex-shrink-0">
           <div className="min-w-0">
             <h2 className="text-white text-sm font-semibold truncate">
               Enviar boleto {boleto?.numero_documento ? `Nº ${boleto.numero_documento}` : ''}
@@ -155,13 +155,13 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
         </div>
 
         {/* Barra de contato + ações */}
-        <div className="px-4 py-3 border-b border-[#4c4c4c] flex-shrink-0 flex flex-wrap items-end gap-3">
+        <div className="px-4 py-3 border-b border-[#616161] flex-shrink-0 flex flex-wrap items-end gap-3">
           <div className="flex flex-col gap-1 min-w-[220px] flex-1">
             <label className="text-[10px] uppercase tracking-wider text-[#b3b3b3]">E-mail do sacado</label>
             <input
               type="email" value={email} onChange={(e) => setEmail(e.target.value)}
               placeholder="email@exemplo.com"
-              className="px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-sm focus:border-[#696969] outline-none"
+              className="px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-sm focus:border-[#7b7b7b] outline-none"
             />
           </div>
           <div className="flex flex-col gap-1 min-w-[180px] flex-1">
@@ -169,14 +169,14 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
             <input
               type="tel" value={telefone} onChange={(e) => setTelefone(e.target.value)}
               placeholder="(84) 99999-9999"
-              className="px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-sm focus:border-[#696969] outline-none"
+              className="px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-sm focus:border-[#7b7b7b] outline-none"
             />
           </div>
           <div className="flex gap-2">
             <button
               onClick={enviarEmail}
               disabled={busy || gerando}
-              className="px-4 py-2 bg-[#414141] border border-[#5c5c5c] hover:border-[#555] text-white text-sm rounded transition disabled:opacity-50 whitespace-nowrap"
+              className="px-4 py-2 bg-[#414141] border border-[#707070] hover:border-[#696969] text-white text-sm rounded transition disabled:opacity-50 whitespace-nowrap"
             >
               {enviando === 'email' ? 'Enviando…' : '✉️ Enviar por E-mail'}
             </button>
@@ -200,7 +200,7 @@ export default function EnviarDocumentoModal({ boleto, contaData, onClose }) {
         </div>
 
         {feedback && (
-          <div className={`px-4 py-2 text-sm flex-shrink-0 border-b border-[#4c4c4c] ${
+          <div className={`px-4 py-2 text-sm flex-shrink-0 border-b border-[#616161] ${
             feedback.tipo === 'ok' ? 'text-green-400 bg-green-900/15' : 'text-red-400 bg-red-900/15'
           }`}>
             {feedback.msg}

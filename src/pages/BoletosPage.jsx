@@ -53,7 +53,7 @@ const CnabProgressBar = ({ label, status }) => {
   const shown = status === 'done' ? 100 : pct
   return (
     <div className="space-y-2">
-      <div className="w-full h-2.5 bg-[#353535] border border-[#555555] rounded-full overflow-hidden">
+      <div className="w-full h-2.5 bg-[#353535] border border-[#696969] rounded-full overflow-hidden">
         <div
           className={`h-full rounded-full transition-all duration-300 ease-out ${
             status === 'error' ? 'bg-red-500' : 'bg-white'
@@ -2165,7 +2165,7 @@ export default function BoletosPage() {
               <select
                 value={getActiveContaId()}
                 onChange={(e) => handleChangePerfil(e.target.value)}
-                className="px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-sm focus:border-white focus:bg-[#3c3c3c] outline-none transition w-72"
+                className="px-3 py-2 bg-[#353535] border border-[#696969] rounded text-white text-sm focus:border-white focus:bg-[#3c3c3c] outline-none transition w-72"
               >
                 {allContas.map((conta) => (
                   <option key={conta.id} value={conta.id}>
@@ -2188,7 +2188,7 @@ export default function BoletosPage() {
               placeholder="Buscar por documento, cliente, nosso número..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-4 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
+              className="w-full px-4 py-2 bg-[#353535] border border-[#696969] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
             />
             <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#b3b3b3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -2226,20 +2226,20 @@ export default function BoletosPage() {
                 style={{ height: '36px', width: '110px' }}
                 className={`flex items-center justify-center text-sm font-medium rounded transition ${
                   selectedRows.size === 0 || generatingZip
-                    ? 'bg-[#3c3c3c] text-[#b3b3b3] border border-[#555555] cursor-not-allowed'
-                    : 'bg-[#3c3c3c] text-white border border-[#555555] hover:bg-[#434343]'
+                    ? 'bg-[#3c3c3c] text-[#b3b3b3] border border-[#696969] cursor-not-allowed'
+                    : 'bg-[#3c3c3c] text-white border border-[#696969] hover:bg-[#434343]'
                 }`}
               >
                 Ações {selectedRows.size > 0 && `(${selectedRows.size})`}
               </button>
 
               {openActionsMenu && (
-                <div className="absolute right-0 top-full mt-1 bg-[#3c3c3c] border border-[#555555] rounded shadow-lg z-50 min-w-56">
+                <div className="absolute right-0 top-full mt-1 bg-[#3c3c3c] border border-[#696969] rounded shadow-lg z-50 min-w-56">
                   {efactorActive && (
                     <button
                       onClick={handleImportOpeite}
                       disabled={importingOpeite}
-                      className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555] disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {importingOpeite ? '⏳ Importando...' : '📨 Importar'}
                     </button>
@@ -2247,20 +2247,20 @@ export default function BoletosPage() {
                   <button
                     onClick={handleGenerateSecondViaZip}
                     disabled={generatingZip}
-                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555] disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969] disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {generatingZip ? '⏳ Gerando ZIP...' : '📥 Gerar segunda via (ZIP)'}
                   </button>
                   <button
                     onClick={handleEnviarSelecionado}
-                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555]"
+                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969]"
                   >
                     📤 Enviar (E-mail / WhatsApp)
                   </button>
                   <button
                     onClick={handleAntecipacao}
                     disabled={processandoAntecipacao}
-                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555] disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969] disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {processandoAntecipacao ? '⏳ Processando...' : '💰 Antecipar'}
                   </button>
@@ -2269,7 +2269,7 @@ export default function BoletosPage() {
                     <button
                       onClick={handleRetornarAntecipacao}
                       disabled={retornandoAntecipacao}
-                      className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555] disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {retornandoAntecipacao ? '⏳ Retornando...' : '↩️ Retornar Antecipação'}
                     </button>
@@ -2277,13 +2277,13 @@ export default function BoletosPage() {
                   <button
                     onClick={() => setShowAssinarSub(!showAssinarSub)}
                     disabled={assinandoZapsign}
-                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between"
+                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between"
                   >
                     <span>{assinandoZapsign ? '⏳ Enviando...' : '✍️ Assinar (ZapSign)'}</span>
                     <span className="text-[#b3b3b3]">{showAssinarSub ? '▾' : '▸'}</span>
                   </button>
                   {showAssinarSub && (
-                    <div className="bg-[#373737] border-b border-[#555555]">
+                    <div className="bg-[#373737] border-b border-[#696969]">
                       <button
                         onClick={() => handleAssinarZapsign('com')}
                         className="w-full text-left pl-8 pr-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition"
@@ -2305,7 +2305,7 @@ export default function BoletosPage() {
                       <button
                         onClick={handleRegistrarBB}
                         disabled={registrandoBB}
-                        className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555] disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969] disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {userType === 'M'
                           ? (registrandoBB ? '⏳ Registrando...' : '🏦 Registrar')
@@ -2316,13 +2316,13 @@ export default function BoletosPage() {
                       <button
                         onClick={() => setShowCnab400Sub(!showCnab400Sub)}
                         disabled={generatingCNAB400}
-                        className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between"
+                        className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between"
                       >
                         <span>{generatingCNAB400 ? '⏳ Gerando...' : '📄 CNAB400'}</span>
                         <span className="text-[#b3b3b3]">{showCnab400Sub ? '▾' : '▸'}</span>
                       </button>
                       {showCnab400Sub && (
-                        <div className="bg-[#373737] border-b border-[#555555]">
+                        <div className="bg-[#373737] border-b border-[#696969]">
                           <button
                             onClick={() => handleGenerateRemessaCNAB400('01')}
                             className="w-full text-left pl-8 pr-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition"
@@ -2344,7 +2344,7 @@ export default function BoletosPage() {
                           <button
                             onClick={handleGenerateTrocaCedente}
                             disabled={generatingCNAB400}
-                            className="w-full text-left pl-8 pr-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-t border-[#555555] disabled:opacity-50 disabled:cursor-not-allowed"
+                            className="w-full text-left pl-8 pr-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-t border-[#696969] disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             Troca de cedente
                           </button>
@@ -2355,19 +2355,19 @@ export default function BoletosPage() {
                   )}
                   <button
                     onClick={handleDownloadCessao}
-                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555]"
+                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969]"
                   >
                     📋 Cessão de Direitos
                   </button>
                   <button
                     onClick={() => setShowRelatorioSub(!showRelatorioSub)}
-                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#555555] flex items-center justify-between"
+                    className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition border-b border-[#696969] flex items-center justify-between"
                   >
                     <span>📊 Gerar Relatório</span>
                     <span className="text-[#b3b3b3]">{showRelatorioSub ? '▾' : '▸'}</span>
                   </button>
                   {showRelatorioSub && (
-                    <div className="bg-[#373737] border-b border-[#555555]">
+                    <div className="bg-[#373737] border-b border-[#696969]">
                       <button
                         onClick={handleGerarRelatorioPDF}
                         className="w-full text-left pl-8 pr-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition"
@@ -2397,13 +2397,13 @@ export default function BoletosPage() {
               <button
                 onClick={() => setShowFiltroMenu(!showFiltroMenu)}
                 style={{ height: '36px', width: '110px' }}
-                className="flex items-center justify-center text-sm font-medium rounded transition bg-[#3c3c3c] text-white border border-[#555555] hover:bg-[#434343]"
+                className="flex items-center justify-center text-sm font-medium rounded transition bg-[#3c3c3c] text-white border border-[#696969] hover:bg-[#434343]"
               >
                 Filtro
               </button>
 
               {showFiltroMenu && (
-                <div className="absolute right-0 top-full mt-1 bg-[#3c3c3c] border border-[#555555] rounded shadow-lg z-50 p-4 min-w-72 max-h-[80vh] overflow-y-auto">
+                <div className="absolute right-0 top-full mt-1 bg-[#3c3c3c] border border-[#696969] rounded shadow-lg z-50 p-4 min-w-72 max-h-[80vh] overflow-y-auto">
                   {/* Vencimento */}
                   <div className="mb-3">
                     <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Vencimento</label>
@@ -2412,14 +2412,14 @@ export default function BoletosPage() {
                         type="date"
                         value={dataVencimentoInicio}
                         onChange={(e) => setDataVencimentoInicio(e.target.value)}
-                        className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition"
+                        className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition"
                         title="Início"
                       />
                       <input
                         type="date"
                         value={dataVencimentoFim}
                         onChange={(e) => setDataVencimentoFim(e.target.value)}
-                        className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition"
+                        className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition"
                         title="Final"
                       />
                     </div>
@@ -2433,14 +2433,14 @@ export default function BoletosPage() {
                         type="date"
                         value={dataRegistroInicio}
                         onChange={(e) => setDataRegistroInicio(e.target.value)}
-                        className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition"
+                        className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition"
                         title="Início"
                       />
                       <input
                         type="date"
                         value={dataRegistroFim}
                         onChange={(e) => setDataRegistroFim(e.target.value)}
-                        className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition"
+                        className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition"
                         title="Final"
                       />
                     </div>
@@ -2454,14 +2454,14 @@ export default function BoletosPage() {
                         type="date"
                         value={dataAntecipadoInicio}
                         onChange={(e) => setDataAntecipadoInicio(e.target.value)}
-                        className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition"
+                        className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition"
                         title="Início"
                       />
                       <input
                         type="date"
                         value={dataAntecipadoFim}
                         onChange={(e) => setDataAntecipadoFim(e.target.value)}
-                        className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition"
+                        className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition"
                         title="Final"
                       />
                     </div>
@@ -2471,8 +2471,8 @@ export default function BoletosPage() {
                   <div className="mb-3">
                     <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Dt. Ocorrência</label>
                     <div className="flex gap-2">
-                      <input type="date" value={dataOcorrenciaInicio} onChange={(e) => setDataOcorrenciaInicio(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" title="Início" />
-                      <input type="date" value={dataOcorrenciaFim} onChange={(e) => setDataOcorrenciaFim(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" title="Final" />
+                      <input type="date" value={dataOcorrenciaInicio} onChange={(e) => setDataOcorrenciaInicio(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" title="Início" />
+                      <input type="date" value={dataOcorrenciaFim} onChange={(e) => setDataOcorrenciaFim(e.target.value)} className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" title="Final" />
                     </div>
                   </div>
 
@@ -2480,8 +2480,8 @@ export default function BoletosPage() {
                   <div className="mb-3">
                     <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Nº de Lançamento</label>
                     <div className="flex gap-2">
-                      <input type="number" value={numLancInicio} onChange={(e) => setNumLancInicio(e.target.value)} placeholder="De" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" />
-                      <input type="number" value={numLancFim} onChange={(e) => setNumLancFim(e.target.value)} placeholder="Até" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" />
+                      <input type="number" value={numLancInicio} onChange={(e) => setNumLancInicio(e.target.value)} placeholder="De" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" />
+                      <input type="number" value={numLancFim} onChange={(e) => setNumLancFim(e.target.value)} placeholder="Até" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" />
                     </div>
                   </div>
 
@@ -2489,8 +2489,8 @@ export default function BoletosPage() {
                   <div className="mb-3">
                     <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">VR Título (R$)</label>
                     <div className="flex gap-2">
-                      <input type="number" step="0.01" value={vrTituloInicio} onChange={(e) => setVrTituloInicio(e.target.value)} placeholder="Mín" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" />
-                      <input type="number" step="0.01" value={vrTituloFim} onChange={(e) => setVrTituloFim(e.target.value)} placeholder="Máx" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition" />
+                      <input type="number" step="0.01" value={vrTituloInicio} onChange={(e) => setVrTituloInicio(e.target.value)} placeholder="Mín" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" />
+                      <input type="number" step="0.01" value={vrTituloFim} onChange={(e) => setVrTituloFim(e.target.value)} placeholder="Máx" className="flex-1 px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition" />
                     </div>
                   </div>
 
@@ -2498,7 +2498,7 @@ export default function BoletosPage() {
                   {userType === 'M' && (
                     <div className="mb-3">
                       <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Cedente</label>
-                      <select value={cedenteFiltro} onChange={(e) => setCedenteFiltro(e.target.value)} className="w-full px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition">
+                      <select value={cedenteFiltro} onChange={(e) => setCedenteFiltro(e.target.value)} className="w-full px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition">
                         <option value="">Todos</option>
                         {cedenteOptions.map(ced => {
                           const nome = contaNomePorCedente(ced)
@@ -2511,7 +2511,7 @@ export default function BoletosPage() {
                   {/* Ocorrência */}
                   <div className="mb-3">
                     <label className="text-xs text-[#b3b3b3] uppercase font-semibold mb-1 block">Ocorrência</label>
-                    <select value={ocorrenciaFiltro} onChange={(e) => setOcorrenciaFiltro(e.target.value)} className="w-full px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition">
+                    <select value={ocorrenciaFiltro} onChange={(e) => setOcorrenciaFiltro(e.target.value)} className="w-full px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition">
                       <option value="">Todas</option>
                       {ocorrenciaOptions.map(cod => (
                         <option key={cod} value={cod}>{OCORRENCIAS[cod] ? `${cod} — ${OCORRENCIAS[cod]}` : cod}</option>
@@ -2520,7 +2520,7 @@ export default function BoletosPage() {
                   </div>
 
                   {/* Status */}
-                  <div className="pt-3 border-t border-[#555555] flex gap-4">
+                  <div className="pt-3 border-t border-[#696969] flex gap-4">
                     <label className="flex items-center gap-1.5 cursor-pointer">
                       <input
                         type="checkbox"
@@ -2551,7 +2551,7 @@ export default function BoletosPage() {
                   </div>
 
                   {/* Flags: Antecipa / Registro / Assina */}
-                  <div className="pt-3 mt-3 border-t border-[#555555] flex gap-4">
+                  <div className="pt-3 mt-3 border-t border-[#696969] flex gap-4">
                     <label className="flex items-center gap-1.5 cursor-pointer">
                       <input
                         type="checkbox"
@@ -2582,7 +2582,7 @@ export default function BoletosPage() {
                   </div>
 
                   {/* Devolvidos */}
-                  <div className="pt-3 mt-3 border-t border-[#555555]">
+                  <div className="pt-3 mt-3 border-t border-[#696969]">
                     <label className="flex items-center gap-1.5 cursor-pointer">
                       <input
                         type="checkbox"
@@ -2609,7 +2609,7 @@ export default function BoletosPage() {
                       setStatusFlags({ antecipa: true, registro: true, assina: true, cedente: true })
                       setShowDevolvidos(false)
                     }}
-                    className="mt-3 w-full px-3 py-1.5 text-xs text-[#b3b3b3] border border-[#555555] rounded hover:text-white hover:border-[#696969] transition"
+                    className="mt-3 w-full px-3 py-1.5 text-xs text-[#b3b3b3] border border-[#696969] rounded hover:text-white hover:border-[#7b7b7b] transition"
                   >
                     Limpar filtros
                   </button>
@@ -2631,7 +2631,7 @@ export default function BoletosPage() {
               onClick={() => handleSyncZapSign(false)}
               disabled={syncingZap}
               style={{ height: '36px', width: '36px' }}
-              className="flex items-center justify-center bg-[#3c3c3c] text-white border border-[#555555] rounded hover:bg-[#434343] transition disabled:opacity-50"
+              className="flex items-center justify-center bg-[#3c3c3c] text-white border border-[#696969] rounded hover:bg-[#434343] transition disabled:opacity-50"
               title={syncingZap ? 'Sincronizando...' : 'Sincronizar (Assina · Registro · Nº Lançamento · RET_CONTACAPT: status e troca de cedente)'}
             >
               <svg
@@ -2653,7 +2653,7 @@ export default function BoletosPage() {
       ) : contaCaptActive ? (
         <ContaRegistradoTable reloadKey={captReloadKey} contaData={contaData} />
       ) : (
-        <div className="flex-1 min-h-0 overflow-auto bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg">
+        <div className="flex-1 min-h-0 overflow-auto bg-[#2f2f2f] border border-[#616161] rounded-lg">
           <BoletoTable
             boletos={getFilteredBoletos()}
             onEdit={handleEdit}
@@ -2692,7 +2692,7 @@ export default function BoletosPage() {
       {/* Modal de Importação Efactor — confirmação + escolha de cedente de destino */}
       {showEfactorImportModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
-          <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg p-6 max-w-md w-full mx-4">
+          <div className="bg-[#2f2f2f] border border-[#616161] rounded-lg p-6 max-w-md w-full mx-4">
             <h2 className="text-lg font-semibold text-white mb-4">Importar registros do Efactor</h2>
 
             {efactorImportStep === 'choice' ? (
@@ -2703,13 +2703,13 @@ export default function BoletosPage() {
                 <div className="flex justify-end gap-3">
                   <button
                     onClick={() => setShowEfactorImportModal(false)}
-                    className="px-4 py-2 bg-[#3c3c3c] text-white text-sm border border-[#555555] rounded hover:bg-[#434343] transition"
+                    className="px-4 py-2 bg-[#3c3c3c] text-white text-sm border border-[#696969] rounded hover:bg-[#434343] transition"
                   >
                     Cancelar
                   </button>
                   <button
                     onClick={() => executeImportOpeite(getActiveContaId())}
-                    className="px-4 py-2 bg-[#3c3c3c] text-white text-sm border border-[#555555] rounded hover:bg-[#434343] transition"
+                    className="px-4 py-2 bg-[#3c3c3c] text-white text-sm border border-[#696969] rounded hover:bg-[#434343] transition"
                   >
                     Não (perfil atual)
                   </button>
@@ -2735,7 +2735,7 @@ export default function BoletosPage() {
                       executeImportOpeite(val)
                     }
                   }}
-                  className="w-full bg-[#353535] border border-[#555555] rounded px-3 py-2 text-sm text-white mb-2 focus:outline-none focus:border-[#616161]"
+                  className="w-full bg-[#353535] border border-[#696969] rounded px-3 py-2 text-sm text-white mb-2 focus:outline-none focus:border-[#747474]"
                 >
                   <option value="">Selecione um perfil...</option>
                   {allContas.map((c) => (
@@ -2750,13 +2750,13 @@ export default function BoletosPage() {
                 <div className="flex justify-between gap-3 mt-4">
                   <button
                     onClick={() => setEfactorImportStep('choice')}
-                    className="px-4 py-2 bg-[#3c3c3c] text-white text-sm border border-[#555555] rounded hover:bg-[#434343] transition"
+                    className="px-4 py-2 bg-[#3c3c3c] text-white text-sm border border-[#696969] rounded hover:bg-[#434343] transition"
                   >
                     ← Voltar
                   </button>
                   <button
                     onClick={() => setShowEfactorImportModal(false)}
-                    className="px-4 py-2 bg-[#3c3c3c] text-white text-sm border border-[#555555] rounded hover:bg-[#434343] transition"
+                    className="px-4 py-2 bg-[#3c3c3c] text-white text-sm border border-[#696969] rounded hover:bg-[#434343] transition"
                   >
                     Cancelar
                   </button>
@@ -2770,12 +2770,12 @@ export default function BoletosPage() {
       {/* Import Result Modal */}
       {showImportResult && importStatus && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50">
-          <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg p-6 max-w-md w-full mx-4">
+          <div className="bg-[#2f2f2f] border border-[#616161] rounded-lg p-6 max-w-md w-full mx-4">
             <h2 className="text-lg font-semibold text-white mb-4">{importStatus.title}</h2>
 
             {importStatus.type === 'success' ? (
               <div className="space-y-4">
-                <div className="p-4 bg-[#353535] border border-[#4c4c4c] rounded">
+                <div className="p-4 bg-[#353535] border border-[#616161] rounded">
                   <p className="text-2xl font-bold text-white">{importStatus.importedCount || importStatus.totalImported}</p>
                   <p className="text-sm text-[#b3b3b3] mt-1">Boleto(s) importado(s) com sucesso</p>
                   {importStatus.errorCount > 0 && (
@@ -2798,7 +2798,7 @@ export default function BoletosPage() {
                 )}
               </div>
             ) : (
-              <div className="p-4 bg-[#3c3c3c] border border-[#666666] rounded">
+              <div className="p-4 bg-[#3c3c3c] border border-[#787878] rounded">
                 <p className="text-[#d1d1d1] text-sm whitespace-pre-wrap">{importStatus.message}</p>
               </div>
             )}
@@ -2826,14 +2826,14 @@ export default function BoletosPage() {
       {/* Modal de confirmação: boleto(s) já possuem nosso_numero/codigo_barras/remessa gerados */}
       {cnab400Regenerar && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[70] p-4">
-          <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg max-w-md w-full p-6 space-y-4">
+          <div className="bg-[#2f2f2f] border border-[#616161] rounded-lg max-w-md w-full p-6 space-y-4">
             <h3 className="text-white font-semibold text-base">⚠️ Remessa já Gerada</h3>
             <p className="text-[#d1d1d1] text-sm">
               O(s) título(s) abaixo já possuem <span className="text-white font-medium">Nosso Número</span>, <span className="text-white font-medium">código de barras</span> e uma <span className="text-white font-medium">remessa</span> gerados anteriormente:
             </p>
             <ul className="space-y-1 max-h-48 overflow-y-auto">
               {cnab400Regenerar.titulos.map((boleto, i) => (
-                <li key={i} className="text-sm text-white bg-[#353535] border border-[#555555] rounded px-3 py-1.5 font-mono">
+                <li key={i} className="text-sm text-white bg-[#353535] border border-[#696969] rounded px-3 py-1.5 font-mono">
                   {boleto.numero_documento || boleto.id}
                   <span className="text-[#b3b3b3] ml-2 font-sans">Nosso Nº {boleto.nosso_numero}</span>
                   {boleto.sacado_nome ? <span className="text-[#b3b3b3] ml-2 font-sans">{boleto.sacado_nome}</span> : null}
@@ -2846,13 +2846,13 @@ export default function BoletosPage() {
             <div className="flex gap-3 justify-end pt-2">
               <button
                 onClick={() => setCnab400Regenerar(null)}
-                className="px-5 py-2 text-sm text-white border border-[#555555] rounded hover:bg-[#353535] transition"
+                className="px-5 py-2 text-sm text-white border border-[#696969] rounded hover:bg-[#353535] transition"
               >
                 Cancelar
               </button>
               <button
                 onClick={() => handleResolverCnab400Regenerar(false)}
-                className="px-5 py-2 text-sm text-white border border-[#555555] rounded hover:bg-[#353535] transition"
+                className="px-5 py-2 text-sm text-white border border-[#696969] rounded hover:bg-[#353535] transition"
               >
                 Manter anterior
               </button>
@@ -2870,14 +2870,14 @@ export default function BoletosPage() {
       {/* Popup de progresso da geracao do arquivo CNAB400 (.REM) */}
       {cnab400Progress && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[80] p-4">
-          <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg max-w-md w-full p-6 space-y-5">
+          <div className="bg-[#2f2f2f] border border-[#616161] rounded-lg max-w-md w-full p-6 space-y-5">
             <div className="flex items-center gap-3">
               {cnab400Progress.status === 'error' ? (
                 <span className="text-red-400 text-xl leading-none">⚠️</span>
               ) : cnab400Progress.status === 'done' ? (
                 <span className="text-green-400 text-xl leading-none">✓</span>
               ) : (
-                <span className="inline-block w-5 h-5 border-2 border-[#555555] border-t-white rounded-full animate-spin" />
+                <span className="inline-block w-5 h-5 border-2 border-[#696969] border-t-white rounded-full animate-spin" />
               )}
               <h3 className="text-white font-semibold text-base">
                 {cnab400Progress.status === 'error'
@@ -2894,7 +2894,7 @@ export default function BoletosPage() {
               <div className="flex justify-end pt-1">
                 <button
                   onClick={() => fecharBarraCnab()}
-                  className="px-5 py-2 text-sm text-white border border-[#555555] rounded hover:bg-[#353535] transition"
+                  className="px-5 py-2 text-sm text-white border border-[#696969] rounded hover:bg-[#353535] transition"
                 >
                   Fechar
                 </button>
@@ -2907,14 +2907,14 @@ export default function BoletosPage() {
       {/* Modal de confirmação: títulos já registrados no CNAB400 */}
       {cnab400Confirm && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[70] p-4">
-          <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg max-w-md w-full p-6 space-y-4">
+          <div className="bg-[#2f2f2f] border border-[#616161] rounded-lg max-w-md w-full p-6 space-y-4">
             <h3 className="text-white font-semibold text-base">⚠️ Títulos já Registrados</h3>
             <p className="text-[#d1d1d1] text-sm">
               Os seguintes títulos já constam em <span className="text-white font-medium">capt_registrado</span> e podem ter sido processados pelo banco:
             </p>
             <ul className="space-y-1 max-h-48 overflow-y-auto">
               {cnab400Confirm.titulos.map(({ boleto }, i) => (
-                <li key={i} className="text-sm text-white bg-[#353535] border border-[#555555] rounded px-3 py-1.5 font-mono">
+                <li key={i} className="text-sm text-white bg-[#353535] border border-[#696969] rounded px-3 py-1.5 font-mono">
                   {boleto.num_titulo || boleto.numero_documento || boleto.id}
                   {boleto.sacado_nome ? <span className="text-[#b3b3b3] ml-2 font-sans">{boleto.sacado_nome}</span> : null}
                 </li>
@@ -2924,7 +2924,7 @@ export default function BoletosPage() {
             <div className="flex gap-3 justify-end pt-2">
               <button
                 onClick={() => setCnab400Confirm(null)}
-                className="px-5 py-2 text-sm text-white border border-[#555555] rounded hover:bg-[#353535] transition"
+                className="px-5 py-2 text-sm text-white border border-[#696969] rounded hover:bg-[#353535] transition"
               >
                 Cancelar
               </button>

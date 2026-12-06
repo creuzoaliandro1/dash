@@ -100,7 +100,7 @@ function NovoFavorecidoForm() {
         <Feedback feedback={feedback} />
 
         {codigoFavorecido && (
-          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#555555] text-[#d4d4d4]">
+          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#696969] text-[#d4d4d4]">
             Código do favorecido: <span className="text-white">{codigoFavorecido}</span>
           </div>
         )}

@@ -45,7 +45,7 @@ export default function ChangePasswordPage({ user, onPasswordChanged }) {
   return (
     <div className="flex items-center justify-center h-screen bg-black">
       <div className="w-full max-w-md">
-        <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg p-7">
+        <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg p-7">
           <div className="mb-6">
             <h1 className="text-lg font-semibold text-white">Capt</h1>
             <p className="text-xs text-[#b3b3b3] uppercase tracking-wider mt-1">Defina sua nova senha</p>
@@ -64,7 +64,7 @@ export default function ChangePasswordPage({ user, onPasswordChanged }) {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 autoComplete="new-password"
-                className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
+                className="w-full px-3 py-2 bg-[#353535] border border-[#696969] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
                 disabled={loading}
               />
             </div>
@@ -77,7 +77,7 @@ export default function ChangePasswordPage({ user, onPasswordChanged }) {
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
                 autoComplete="new-password"
-                className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
+                className="w-full px-3 py-2 bg-[#353535] border border-[#696969] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
                 disabled={loading}
               />
             </div>

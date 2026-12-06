@@ -202,7 +202,7 @@ export default function ConsultarRegistradosTab() {
         {boletos && boletos.length > 0 && (
           <>
             {selecionados.size > 0 && (
-              <div className="mt-2 flex items-center justify-between bg-[#353535] border border-[#555555] rounded-md px-3 py-2">
+              <div className="mt-2 flex items-center justify-between bg-[#353535] border border-[#696969] rounded-md px-3 py-2">
                 <p className="text-xs text-[#d1d1d1]">{selecionados.size} boleto(s) selecionado(s)</p>
                 <SecondaryButton type="button" onClick={cancelarSelecionados} disabled={cancelandoLote}>
                   {cancelandoLote ? 'Cancelando...' : 'Cancelar selecionados'}
@@ -210,7 +210,7 @@ export default function ConsultarRegistradosTab() {
               </div>
             )}
 
-            <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md">
+            <div className="mt-2 overflow-x-auto border border-[#696969] rounded-md">
               <table className="w-full text-xs">
                 <thead>
                   <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
@@ -236,7 +236,7 @@ export default function ConsultarRegistradosTab() {
                   {boletos.map((b, i) => {
                     const chave = chaveDaLinha(b, i)
                     return (
-                      <tr key={chave} className="border-t border-[#484848] text-[#d4d4d4]">
+                      <tr key={chave} className="border-t border-[#5e5e5e] text-[#d4d4d4]">
                         <td className="px-3 py-2">
                           <input type="checkbox" checked={selecionados.has(chave)} onChange={() => toggleSelecionado(chave)} />
                         </td>

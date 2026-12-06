@@ -7,8 +7,8 @@
   --surface: #2f2f2f;
   --surface-2: #353535;
   --surface-3: #3c3c3c;
-  --border: #4c4c4c;
-  --border-strong: #555555;
+  --border: #616161;
+  --border-strong: #696969;
   --text: #ffffff;
   --text-2: #d1d1d1;
   --text-3: #b3b3b3;
@@ -124,7 +124,7 @@ body {
 .badge.atrasado {
   background: #474747;
   color: #fff;
-  border-color: #666666;
+  border-color: #787878;
 }
 
 .badge.atrasado .dot {
@@ -183,5 +183,5 @@ body {
    Bolinhas e barras (rounded-full) e botões sem fundo ficam de fora. */
 button:is([class^="bg-"], [class*=" bg-"]):not([class*="border"]):not([class*="bg-transparent"]),
 div:is([class^="bg-"], [class*=" bg-"])[class*="rounded"]:not([class*="border"]):not([class*="rounded-full"]):not([class*="bg-transparent"]):not([class*="bg-black"]) {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
 }

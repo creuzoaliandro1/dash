@@ -7,11 +7,11 @@ import {
   exportarConsultaExcel, exportarConsultaPdf,
 } from '../utils/consultaCpf'
 
-const inputCls = 'px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition w-full'
+const inputCls = 'px-3 py-2 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition w-full'
 const labelCls = 'text-xs font-semibold text-[#d1d1d1] uppercase tracking-wider'
-const cardCls = 'bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg'
+const cardCls = 'bg-[#2f2f2f] border border-[#616161] rounded-lg'
 const btnCls = 'px-4 py-2 bg-white text-black text-sm font-medium rounded hover:opacity-90 transition disabled:opacity-50'
-const btnSecCls = 'px-4 py-2 bg-[#3c3c3c] border border-[#555555] text-white text-sm font-medium rounded hover:bg-[#434343] transition disabled:opacity-50'
+const btnSecCls = 'px-4 py-2 bg-[#3c3c3c] border border-[#696969] text-white text-sm font-medium rounded hover:bg-[#434343] transition disabled:opacity-50'
 
 const COR_TIPO = { ok: 'text-green-400', erro: 'text-red-400', invalido: 'text-yellow-400', pendente: 'text-[#c4c4c4]' }
 const PAGINA = 300
@@ -279,7 +279,7 @@ export default function ConsultaCpfPage() {
             </div>
 
             {dados && (
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#4c4c4c] pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#616161] pt-4">
                 <p className="text-xs text-[#d1d1d1]">
                   {plural(dados.linhas.length, 'linha com CPF', 'linhas com CPF')} · <span className="text-white font-semibold">{plural(dados.chaves.length, 'CPF único a consultar', 'CPFs únicos a consultar')}</span>
                   {dados.duplicados > 0 && ` · ${plural(dados.duplicados, 'repetido', 'repetidos')}`}
@@ -349,10 +349,10 @@ export default function ConsultaCpfPage() {
             {' — '}<span className="text-white">{plural(selecionadas.length, 'selecionada', 'selecionadas')} para exportar{foraDoFiltro > 0 ? ` (${foraDoFiltro} fora da pesquisa)` : ''}</span>
           </p>
 
-          <div className="overflow-auto flex-1 min-h-0 border border-[#4c4c4c] rounded">
+          <div className="overflow-auto flex-1 min-h-0 border border-[#616161] rounded">
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-[#333333] z-10">
-                <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#4c4c4c]">
+                <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#616161]">
                   <th className="py-2 px-2 w-8">
                     <input
                       type="checkbox"
@@ -368,7 +368,7 @@ export default function ConsultaCpfPage() {
               </thead>
               <tbody>
                 {filtradas.slice(0, limite).map((r) => (
-                  <tr key={r.id} onClick={() => toggleUm(r.id)} className={`border-b border-[#454545] cursor-pointer hover:bg-[#353535] ${sel.has(r.id) ? 'text-white bg-[#363636]' : 'text-[#d1d1d1]'}`}>
+                  <tr key={r.id} onClick={() => toggleUm(r.id)} className={`border-b border-[#5b5b5b] cursor-pointer hover:bg-[#353535] ${sel.has(r.id) ? 'text-white bg-[#363636]' : 'text-[#d1d1d1]'}`}>
                     <td className="py-1.5 px-2 text-center" onClick={(e) => e.stopPropagation()}>
                       <input type="checkbox" checked={sel.has(r.id)} onChange={() => toggleUm(r.id)} className="w-4 h-4 accent-white cursor-pointer" />
                     </td>

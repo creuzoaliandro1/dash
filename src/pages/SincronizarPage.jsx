@@ -622,7 +622,7 @@ export default function SincronizarPage() {
   }
 
   const th = 'text-left px-3 py-2 font-semibold text-[#d1d1d1] uppercase text-xs whitespace-nowrap'
-  const td = 'px-3 py-2 whitespace-nowrap border-t border-[#4c4c4c]'
+  const td = 'px-3 py-2 whitespace-nowrap border-t border-[#616161]'
   const thc = 'cursor-pointer select-none hover:text-white'
 
   return (
@@ -645,10 +645,10 @@ export default function SincronizarPage() {
             <button
               onClick={() => setShowAcoes((x) => !x)}
               disabled={exportando}
-              className={`px-3 py-2 rounded border text-sm ${showAcoes ? 'bg-white text-black border-white' : 'bg-[#3c3c3c] border-[#555555] hover:bg-[#434343]'} ${exportando ? 'opacity-60 cursor-wait' : ''}`}
+              className={`px-3 py-2 rounded border text-sm ${showAcoes ? 'bg-white text-black border-white' : 'bg-[#3c3c3c] border-[#696969] hover:bg-[#434343]'} ${exportando ? 'opacity-60 cursor-wait' : ''}`}
             >{exportando ? 'Exportando…' : (cruzando && !showCruz) ? 'Gerando…' : 'Ações'}</button>
             {showAcoes && (
-              <div className="absolute right-0 mt-1 w-72 bg-[#353535] border border-[#555555] rounded-lg shadow-lg z-20 p-1">
+              <div className="absolute right-0 mt-1 w-72 bg-[#353535] border border-[#696969] rounded-lg shadow-lg z-20 p-1">
                 <button
                   onClick={exportarRegistradosCO}
                   disabled={exportando || loading}
@@ -664,7 +664,7 @@ export default function SincronizarPage() {
                   disabled={exportando || loading}
                   className="w-full text-left px-3 py-2 text-sm rounded hover:bg-[#414141] disabled:opacity-50"
                 >Remessa Prorrogação</button>
-                <div className="my-1 border-t border-[#4c4c4c]" />
+                <div className="my-1 border-t border-[#616161]" />
                 <button
                   onClick={exportarCruzamento}
                   disabled={exportando || loading || cruzando}
@@ -680,7 +680,7 @@ export default function SincronizarPage() {
           </div>
           <button
             onClick={() => setShowFiltro((x) => !x)}
-            className={`px-3 py-2 rounded border text-sm ${showFiltro ? 'bg-white text-black border-white' : 'bg-[#3c3c3c] border-[#555555] hover:bg-[#434343]'}`}
+            className={`px-3 py-2 rounded border text-sm ${showFiltro ? 'bg-white text-black border-white' : 'bg-[#3c3c3c] border-[#696969] hover:bg-[#434343]'}`}
           >Filtro</button>
         </div>
       </div>
@@ -688,26 +688,26 @@ export default function SincronizarPage() {
       {erro && <div className="mb-3 text-sm text-red-400">Erro: {erro}</div>}
 
       {showFiltro && (
-        <div className="mb-4 p-4 bg-[#353535] border border-[#4c4c4c] rounded-lg grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+        <div className="mb-4 p-4 bg-[#353535] border border-[#616161] rounded-lg grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
           <div>
             <label className="block text-xs text-[#b3b3b3] uppercase mb-1">Vencimento (DT_VENCI)</label>
             <div className="flex gap-2">
-              <input type="date" value={f.vencDe} onChange={(e) => setF({ ...f, vencDe: e.target.value })} className="bg-[#2f2f2f] border border-[#555555] rounded px-2 py-1 w-full" />
-              <input type="date" value={f.vencAte} onChange={(e) => setF({ ...f, vencAte: e.target.value })} className="bg-[#2f2f2f] border border-[#555555] rounded px-2 py-1 w-full" />
+              <input type="date" value={f.vencDe} onChange={(e) => setF({ ...f, vencDe: e.target.value })} className="bg-[#2f2f2f] border border-[#696969] rounded px-2 py-1 w-full" />
+              <input type="date" value={f.vencAte} onChange={(e) => setF({ ...f, vencAte: e.target.value })} className="bg-[#2f2f2f] border border-[#696969] rounded px-2 py-1 w-full" />
             </div>
           </div>
           <div>
             <label className="block text-xs text-[#b3b3b3] uppercase mb-1">Lançamento (DT_LANCA)</label>
             <div className="flex gap-2">
-              <input type="date" value={f.lancaDe} onChange={(e) => setF({ ...f, lancaDe: e.target.value })} className="bg-[#2f2f2f] border border-[#555555] rounded px-2 py-1 w-full" />
-              <input type="date" value={f.lancaAte} onChange={(e) => setF({ ...f, lancaAte: e.target.value })} className="bg-[#2f2f2f] border border-[#555555] rounded px-2 py-1 w-full" />
+              <input type="date" value={f.lancaDe} onChange={(e) => setF({ ...f, lancaDe: e.target.value })} className="bg-[#2f2f2f] border border-[#696969] rounded px-2 py-1 w-full" />
+              <input type="date" value={f.lancaAte} onChange={(e) => setF({ ...f, lancaAte: e.target.value })} className="bg-[#2f2f2f] border border-[#696969] rounded px-2 py-1 w-full" />
             </div>
           </div>
           <div>
             <label className="block text-xs text-[#b3b3b3] uppercase mb-1">Nº Lançamento (intervalo)</label>
             <div className="flex gap-2">
-              <input type="number" placeholder="de" value={f.numDe} onChange={(e) => setF({ ...f, numDe: e.target.value })} className="bg-[#2f2f2f] border border-[#555555] rounded px-2 py-1 w-full" />
-              <input type="number" placeholder="até" value={f.numAte} onChange={(e) => setF({ ...f, numAte: e.target.value })} className="bg-[#2f2f2f] border border-[#555555] rounded px-2 py-1 w-full" />
+              <input type="number" placeholder="de" value={f.numDe} onChange={(e) => setF({ ...f, numDe: e.target.value })} className="bg-[#2f2f2f] border border-[#696969] rounded px-2 py-1 w-full" />
+              <input type="number" placeholder="até" value={f.numAte} onChange={(e) => setF({ ...f, numAte: e.target.value })} className="bg-[#2f2f2f] border border-[#696969] rounded px-2 py-1 w-full" />
             </div>
           </div>
           <div className="sm:col-span-3 flex items-center justify-between">
@@ -715,12 +715,12 @@ export default function SincronizarPage() {
               <input type="checkbox" checked={f.debitavel} onChange={(e) => setF({ ...f, debitavel: e.target.checked })} />
               Debitável <span className="text-[#b3b3b3]">(desmarcado = só sem linha digitável)</span>
             </label>
-            <button onClick={() => setF(F0)} className="px-3 py-1 rounded bg-[#3c3c3c] border border-[#555555] hover:bg-[#434343]">Limpar</button>
+            <button onClick={() => setF(F0)} className="px-3 py-1 rounded bg-[#3c3c3c] border border-[#696969] hover:bg-[#434343]">Limpar</button>
           </div>
         </div>
       )}
 
-      <div className="overflow-auto max-h-[70vh] border border-[#4c4c4c] rounded-lg">
+      <div className="overflow-auto max-h-[70vh] border border-[#616161] rounded-lg">
         <table className="w-full text-sm">
           <thead className="bg-[#353535] sticky top-0 z-10">
             <tr>
@@ -759,7 +759,7 @@ export default function SincronizarPage() {
 
       {showCruz && (
         <div className="fixed inset-0 z-50 bg-[#2f2f2f] text-white flex flex-col">
-          <div className="flex items-center justify-between px-6 py-4 border-b border-[#4c4c4c]">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-[#616161]">
             <div>
               <h2 className="text-xl font-semibold">Sincronizar</h2>
               <p className="text-sm text-[#d1d1d1]">
@@ -773,10 +773,10 @@ export default function SincronizarPage() {
                 <button
                   onClick={() => setShowCruzAcoes((x) => !x)}
                   disabled={cruzando}
-                  className={`px-3 py-2 rounded border text-sm ${showCruzAcoes ? 'bg-white text-black border-white' : 'bg-[#3c3c3c] border-[#555555] hover:bg-[#434343]'} disabled:opacity-50`}
+                  className={`px-3 py-2 rounded border text-sm ${showCruzAcoes ? 'bg-white text-black border-white' : 'bg-[#3c3c3c] border-[#696969] hover:bg-[#434343]'} disabled:opacity-50`}
                 >Ações</button>
                 {showCruzAcoes && (
-                  <div className="absolute right-0 mt-1 w-64 bg-[#353535] border border-[#555555] rounded-lg shadow-lg z-20 p-1">
+                  <div className="absolute right-0 mt-1 w-64 bg-[#353535] border border-[#696969] rounded-lg shadow-lg z-20 p-1">
                     <button
                       onClick={() => baixarCruzSelecionados('xlsx')}
                       disabled={cruzSelRows.length === 0}
@@ -792,12 +792,12 @@ export default function SincronizarPage() {
               </div>
               <button
                 onClick={() => setShowCruz(false)}
-                className="px-3 py-2 rounded border border-[#555555] bg-[#3c3c3c] text-sm hover:bg-[#434343]"
+                className="px-3 py-2 rounded border border-[#696969] bg-[#3c3c3c] text-sm hover:bg-[#434343]"
               >Fechar</button>
             </div>
           </div>
 
-          <div className="flex-1 overflow-auto mx-6 my-4 border border-[#4c4c4c] rounded-lg">
+          <div className="flex-1 overflow-auto mx-6 my-4 border border-[#616161] rounded-lg">
             <table className="w-full text-sm">
               {!cruzando && (
                 <thead className="bg-[#353535] sticky top-0 z-10">
@@ -820,7 +820,7 @@ export default function SincronizarPage() {
                 )}
                 {!cruzando && cruzRows.map((r) => (
                   <tr key={r.id} className={`hover:bg-[#313131] ${cruzSelSet.has(r.id) ? 'bg-[#373737]' : ''}`}>
-                    <td className="px-3 py-2 border-t border-[#4c4c4c]">
+                    <td className="px-3 py-2 border-t border-[#616161]">
                       <input type="checkbox" checked={cruzSelSet.has(r.id)} onChange={() => toggleCruzRow(r.id)} />
                     </td>
                     {cruzViewDef.cols.map((c) => (
@@ -836,8 +836,8 @@ export default function SincronizarPage() {
 
       {showProrrogacao && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setShowProrrogacao(false)}>
-          <div className="bg-[#333333] border border-[#555555] rounded-lg w-full max-w-5xl max-h-[85vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[#4c4c4c]">
+          <div className="bg-[#333333] border border-[#696969] rounded-lg w-full max-w-5xl max-h-[85vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[#616161]">
               <div>
                 <h2 className="text-white font-semibold">Registros com prorrogação</h2>
                 <p className="text-xs text-[#b3b3b3]">OPEITE STATUS=PR com vencimento em capt_registrado diferente do novo vencimento (por Nº de lançamento) · {prRegistros.length} registro(s)</p>
@@ -871,7 +871,7 @@ export default function SincronizarPage() {
                   )}
                   {prRegistros.map((r, i) => (
                     <tr key={`${r.lanc}-${i}`} className="hover:bg-[#313131]">
-                      <td className="px-3 py-2 border-t border-[#4c4c4c]">
+                      <td className="px-3 py-2 border-t border-[#616161]">
                         <input type="checkbox" checked={!!prSel[i]}
                           onChange={() => setPrSel((prev) => prev.map((v, j) => (j === i ? !v : v)))} />
                       </td>
@@ -890,10 +890,10 @@ export default function SincronizarPage() {
                 </tbody>
               </table>
             </div>
-            <div className="flex items-center justify-between px-4 py-3 border-t border-[#4c4c4c]">
+            <div className="flex items-center justify-between px-4 py-3 border-t border-[#616161]">
               <span className="text-xs text-[#b3b3b3]">{prSel.filter(Boolean).length} selecionado(s)</span>
               <div className="flex gap-2">
-                <button onClick={() => setShowProrrogacao(false)} className="px-3 py-2 rounded border border-[#555555] text-sm hover:bg-[#3c3c3c]">Fechar</button>
+                <button onClick={() => setShowProrrogacao(false)} className="px-3 py-2 rounded border border-[#696969] text-sm hover:bg-[#3c3c3c]">Fechar</button>
                 <button onClick={exportarProrrogacao} disabled={prSel.filter(Boolean).length === 0}
                   className="px-3 py-2 rounded border border-white bg-white text-black text-sm hover:bg-[#e5e5e5] disabled:opacity-50">Exportar Excel</button>
               </div>
@@ -904,8 +904,8 @@ export default function SincronizarPage() {
 
       {showRemessaPR && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => !gerandoRem && setShowRemessaPR(false)}>
-          <div className="bg-[#333333] border border-[#555555] rounded-lg w-full max-w-5xl max-h-[85vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between px-4 py-3 border-b border-[#4c4c4c]">
+          <div className="bg-[#333333] border border-[#696969] rounded-lg w-full max-w-5xl max-h-[85vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[#616161]">
               <div>
                 <h2 className="text-white font-semibold">Remessa Prorrogação (CNAB400 · alteração)</h2>
                 <p className="text-xs text-[#b3b3b3]">Altera o vencimento (ocorrência 06) · 1 arquivo .rem/.zip por conta · edite a nova data se necessário</p>
@@ -938,7 +938,7 @@ export default function SincronizarPage() {
                   )}
                   {remRows.map((r, i) => (
                     <tr key={`${r.lanc}-${i}`} className="hover:bg-[#313131]">
-                      <td className="px-3 py-2 border-t border-[#4c4c4c]">
+                      <td className="px-3 py-2 border-t border-[#616161]">
                         <input type="checkbox" checked={!!r.sel}
                           onChange={() => setRemRows((prev) => prev.map((x, j) => (j === i ? { ...x, sel: !x.sel } : x)))} />
                       </td>
@@ -952,7 +952,7 @@ export default function SincronizarPage() {
                       <td className={td}>
                         <input type="date" value={r.nova}
                           onChange={(e) => setRemRows((prev) => prev.map((x, j) => (j === i ? { ...x, nova: e.target.value } : x)))}
-                          className="bg-[#2f2f2f] border border-[#555555] rounded px-2 py-1 text-white" />
+                          className="bg-[#2f2f2f] border border-[#696969] rounded px-2 py-1 text-white" />
                       </td>
                       <td className={td}>{fmtData(r.solicitadaEm)}</td>
                     </tr>
@@ -960,10 +960,10 @@ export default function SincronizarPage() {
                 </tbody>
               </table>
             </div>
-            <div className="flex items-center justify-between px-4 py-3 border-t border-[#4c4c4c]">
+            <div className="flex items-center justify-between px-4 py-3 border-t border-[#616161]">
               <span className="text-xs text-[#b3b3b3]">{remRows.filter((r) => r.sel).length} selecionado(s) · gera 1 .zip por conta</span>
               <div className="flex gap-2">
-                <button onClick={() => setShowRemessaPR(false)} disabled={gerandoRem} className="px-3 py-2 rounded border border-[#555555] text-sm hover:bg-[#3c3c3c] disabled:opacity-50">Fechar</button>
+                <button onClick={() => setShowRemessaPR(false)} disabled={gerandoRem} className="px-3 py-2 rounded border border-[#696969] text-sm hover:bg-[#3c3c3c] disabled:opacity-50">Fechar</button>
                 <button onClick={gerarRemessaProrrogacao} disabled={gerandoRem || remRows.filter((r) => r.sel).length === 0}
                   className="px-3 py-2 rounded border border-white bg-white text-black text-sm hover:bg-[#e5e5e5] disabled:opacity-50">{gerandoRem ? 'Gerando…' : 'Gerar remessa'}</button>
               </div>

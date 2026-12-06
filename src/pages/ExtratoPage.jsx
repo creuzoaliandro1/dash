@@ -291,7 +291,7 @@ export default function ExtratoPage() {
         onDragLeave={(e) => { e.preventDefault(); setIsDragging(false) }}
         onDrop={handleDrop}
         className={`bg-[#2f2f2f] border-2 border-dashed rounded-lg px-6 py-3 transition ${
-          isDragging ? 'border-white bg-[#353535]' : 'border-[#555555] hover:border-[#5c5c5c]'
+          isDragging ? 'border-white bg-[#353535]' : 'border-[#696969] hover:border-[#707070]'
         } ${importing ? 'opacity-50 pointer-events-none' : ''}`}
       >
         <div className="flex items-center gap-4">
@@ -336,7 +336,7 @@ export default function ExtratoPage() {
             placeholder="Buscar por nome, operação, ID, CIC, observação..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
+            className="w-full px-4 py-2 bg-[#353535] border border-[#696969] rounded-md text-white placeholder-[#b3b3b3] focus:border-white focus:bg-[#3c3c3c] outline-none transition text-sm"
           />
           <svg className="absolute right-3 top-2.5 w-4 h-4 text-[#b3b3b3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -348,14 +348,14 @@ export default function ExtratoPage() {
             type="date"
             value={dataIni}
             onChange={(e) => setDataIni(e.target.value)}
-            className="px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition w-36"
+            className="px-3 py-2 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition w-36"
             title="Data início"
           />
           <input
             type="date"
             value={dataFim}
             onChange={(e) => setDataFim(e.target.value)}
-            className="px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition w-36"
+            className="px-3 py-2 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition w-36"
             title="Data fim"
           />
           {(searchTerm || dataIni || dataFim) && (
@@ -376,14 +376,14 @@ export default function ExtratoPage() {
             disabled={selectedRows.size === 0}
             className={`px-4 py-2 text-sm font-medium rounded transition ${
               selectedRows.size === 0
-                ? 'bg-[#3c3c3c] text-[#b3b3b3] border border-[#555555] cursor-not-allowed'
-                : 'bg-[#3c3c3c] text-white border border-[#555555] hover:bg-[#434343]'
+                ? 'bg-[#3c3c3c] text-[#b3b3b3] border border-[#696969] cursor-not-allowed'
+                : 'bg-[#3c3c3c] text-white border border-[#696969] hover:bg-[#434343]'
             }`}
           >
             Ações {selectedRows.size > 0 && `(${selectedRows.size})`}
           </button>
           {openActionsMenu && (
-            <div className="absolute right-0 top-full mt-1 bg-[#3c3c3c] border border-[#555555] rounded shadow-lg z-50 min-w-48">
+            <div className="absolute right-0 top-full mt-1 bg-[#3c3c3c] border border-[#696969] rounded shadow-lg z-50 min-w-48">
               <button
                 onClick={handleExportarPDF}
                 className="w-full text-left px-4 py-2 text-sm text-white hover:bg-[#4a4a4a] transition"
@@ -396,14 +396,14 @@ export default function ExtratoPage() {
       </div>
 
       {/* Tabela */}
-      <div className="flex-1 min-h-0 overflow-auto bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg">
+      <div className="flex-1 min-h-0 overflow-auto bg-[#2f2f2f] border border-[#616161] rounded-lg">
         {loading ? (
           <div className="p-6 text-center text-[#b3b3b3] text-sm">Carregando...</div>
         ) : sorted.length === 0 ? (
           <div className="p-6 text-center text-[#b3b3b3] text-sm">Nenhum lançamento encontrado.</div>
         ) : (
           <table className="w-full text-sm">
-            <thead className="sticky top-0 bg-[#353535] border-b border-[#555555] z-10">
+            <thead className="sticky top-0 bg-[#353535] border-b border-[#696969] z-10">
               <tr>
                 <th className="px-3 py-2 text-center w-10">
                   <input
@@ -443,7 +443,7 @@ export default function ExtratoPage() {
                 return (
                   <tr
                     key={e.ID}
-                    className={`border-b border-[#484848] hover:bg-[#353535] transition ${isSelected ? 'bg-[#353535]' : ''}`}
+                    className={`border-b border-[#5e5e5e] hover:bg-[#353535] transition ${isSelected ? 'bg-[#353535]' : ''}`}
                   >
                     <td className="px-3 py-2 text-center w-10">
                       <input

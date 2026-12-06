@@ -89,7 +89,7 @@ export default function ImprimirTab() {
         )}
 
         {jsonConteudo && (
-          <pre className="mt-5 p-3 bg-[#353535] border border-[#555555] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[420px]">
+          <pre className="mt-5 p-3 bg-[#353535] border border-[#696969] rounded-md text-[#d4d4d4] text-xs overflow-auto max-h-[420px]">
             {JSON.stringify(jsonConteudo, null, 2)}
           </pre>
         )}

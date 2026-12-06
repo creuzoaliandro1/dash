@@ -90,14 +90,14 @@ export default function FileAttachment({ boletoId, contaId, onAttachmentsChange 
 
   if (!boletoId) {
     return (
-      <div className="p-4 bg-[#2f2f2f] border border-[#555555] rounded-lg">
+      <div className="p-4 bg-[#2f2f2f] border border-[#696969] rounded-lg">
         <p className="text-[#b3b3b3] text-sm">💾 Salve o boleto primeiro para adicionar anexos</p>
       </div>
     )
   }
 
   return (
-    <div className="p-4 bg-[#2f2f2f] border border-[#555555] rounded-lg">
+    <div className="p-4 bg-[#2f2f2f] border border-[#696969] rounded-lg">
       <h3 className="text-white font-medium mb-4">📎 Anexos</h3>
 
       {/* Mensagem de status */}
@@ -140,7 +140,7 @@ export default function FileAttachment({ boletoId, contaId, onAttachmentsChange 
       ) : (
         <div className="space-y-2">
           {anexos.map((anexo) => (
-            <div key={anexo.id} className="flex items-center justify-between p-3 bg-[#353535] border border-[#555555] rounded">
+            <div key={anexo.id} className="flex items-center justify-between p-3 bg-[#353535] border border-[#696969] rounded">
               <div className="flex-1 min-w-0">
                 <p className="text-white text-sm font-medium truncate">{anexo.nome_arquivo}</p>
                 <p className="text-[#b3b3b3] text-xs">

@@ -317,7 +317,7 @@ export default function CadastroPage() {
         </button>
       </div>
 
-      <div className="flex-1 min-h-0 overflow-auto bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg">
+      <div className="flex-1 min-h-0 overflow-auto bg-[#2f2f2f] border border-[#616161] rounded-lg">
         {loading ? (
           <div className="flex items-center justify-center h-full text-[#b3b3b3] text-sm">Carregando contas…</div>
         ) : error ? (
@@ -332,19 +332,19 @@ export default function CadastroPage() {
                   <th
                     key={col.key}
                     style={{ minWidth: col.width }}
-                    className="text-left font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2 border-b border-[#555555] whitespace-nowrap"
+                    className="text-left font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2 border-b border-[#696969] whitespace-nowrap"
                   >
                     {col.label}
                   </th>
                 ))}
-                <th className="text-center font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2 border-b border-[#555555] whitespace-nowrap">
+                <th className="text-center font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2 border-b border-[#696969] whitespace-nowrap">
                   Ações
                 </th>
               </tr>
             </thead>
             <tbody>
               {contas.map((conta) => (
-                <tr key={conta.id} className="border-b border-[#484848] hover:bg-[#333333]">
+                <tr key={conta.id} className="border-b border-[#5e5e5e] hover:bg-[#333333]">
                   {COLUMNS.map((col) => (
                     <td key={col.key} style={{ minWidth: col.width }} className="px-2 py-0.5">
                       {renderCell(conta, col)}
@@ -369,7 +369,7 @@ export default function CadastroPage() {
       {/* Modal Nova conta */}
       {showNewModal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg max-w-md w-full p-6">
+          <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg max-w-md w-full p-6">
             <h2 className="text-white text-sm font-semibold mb-1">Nova conta</h2>
             <p className="text-xs text-[#d1d1d1] mb-4">
               Cria o registro em CONTAS e já provisiona o login (Supabase Auth) com a senha padrão{' '}
@@ -384,7 +384,7 @@ export default function CadastroPage() {
                   type="text"
                   value={newNome}
                   onChange={(e) => setNewNome(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
+                  className="w-full px-3 py-2 bg-[#353535] border border-[#696969] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
                   disabled={creating}
                 />
               </div>
@@ -395,7 +395,7 @@ export default function CadastroPage() {
                   value={newEmail}
                   onChange={(e) => setNewEmail(e.target.value)}
                   placeholder="email@exemplo.com"
-                  className="w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
+                  className="w-full px-3 py-2 bg-[#353535] border border-[#696969] rounded-md text-white placeholder-[#b3b3b3] outline-none focus:border-white transition text-sm"
                   disabled={creating}
                 />
               </div>
@@ -415,7 +415,7 @@ export default function CadastroPage() {
                 <button
                   type="button"
                   onClick={() => setShowNewModal(false)}
-                  className="flex-1 px-3 py-2 bg-[#353535] border border-[#555555] text-white text-sm rounded-md hover:border-white transition"
+                  className="flex-1 px-3 py-2 bg-[#353535] border border-[#696969] text-white text-sm rounded-md hover:border-white transition"
                   disabled={creating}
                 >
                   Fechar

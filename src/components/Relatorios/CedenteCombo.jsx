@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 
-const inputCls = 'px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition w-full'
+const inputCls = 'px-3 py-2 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition w-full'
 const nomeDe = (c) => (c ? (c.RAZAO_SOCIAL || c.NOME_FANTASIA || '') : '')
 
 // Combobox de cedente: digite o código (COD_CEDENTE) ou parte do nome.
@@ -60,7 +60,7 @@ export default function CedenteCombo({ cedentes, value, onChange, permitirTodos 
         placeholder={placeholder || (permitirTodos ? 'Todos — digite o código ou o nome' : 'Digite o código ou o nome do cedente')}
       />
       {aberto && (
-        <ul className="absolute z-20 mt-1 w-full max-h-64 overflow-auto bg-[#353535] border border-[#555555] rounded shadow-lg">
+        <ul className="absolute z-20 mt-1 w-full max-h-64 overflow-auto bg-[#353535] border border-[#696969] rounded shadow-lg">
           {permitirTodos && <li>
             <button type="button" onClick={() => escolher(null)} className={`w-full text-left px-3 py-1.5 text-xs hover:bg-[#3c3c3c] ${value === '' ? 'text-white font-semibold' : 'text-[#d1d1d1]'}`}>
               Todos

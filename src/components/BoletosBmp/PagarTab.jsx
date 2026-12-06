@@ -147,25 +147,25 @@ export default function PagarTab() {
         {resultado && (
           <div className="mt-2 space-y-2">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-              <div className="bg-[#353535] border border-[#555555] rounded-md p-2">
+              <div className="bg-[#353535] border border-[#696969] rounded-md p-2">
                 <p className="text-[11px] text-[#d1d1d1] mb-1">Valor pago</p>
                 <p className="text-white text-sm font-medium">{formatMoeda(resultado.valorTransacao)}</p>
               </div>
-              <div className="bg-[#353535] border border-[#555555] rounded-md p-2">
+              <div className="bg-[#353535] border border-[#696969] rounded-md p-2">
                 <p className="text-[11px] text-[#d1d1d1] mb-1">Custo da transação</p>
                 <p className="text-white text-sm font-medium">{formatMoeda(resultado.custoTransacao)}</p>
               </div>
-              <div className="bg-[#353535] border border-[#555555] rounded-md p-2">
+              <div className="bg-[#353535] border border-[#696969] rounded-md p-2">
                 <p className="text-[11px] text-[#d1d1d1] mb-1">Código do movimento</p>
                 <p className="text-white text-sm font-medium break-all">{resultado.codigoMovimento ?? '—'}</p>
               </div>
-              <div className="bg-[#353535] border border-[#555555] rounded-md p-2 col-span-2 md:col-span-3">
+              <div className="bg-[#353535] border border-[#696969] rounded-md p-2 col-span-2 md:col-span-3">
                 <p className="text-[11px] text-[#d1d1d1] mb-1">Código de transação</p>
                 <p className="text-white text-sm font-medium break-all">{resultado.codigoTransacao ?? '—'}</p>
               </div>
             </div>
 
-            <details className="bg-[#353535] border border-[#555555] rounded-md p-2">
+            <details className="bg-[#353535] border border-[#696969] rounded-md p-2">
               <summary className="text-xs text-[#d1d1d1] cursor-pointer select-none">Resposta completa (JSON)</summary>
               <pre className="mt-2 text-[11px] text-[#d4d4d4] whitespace-pre-wrap break-all">
                 {JSON.stringify(resultado.raw ?? resultado, null, 2)}

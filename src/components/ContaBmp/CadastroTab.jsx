@@ -371,7 +371,7 @@ function CriarContaForm() {
         <Feedback feedback={feedback} />
 
         {resultado && (
-          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#555555] text-[#d4d4d4] space-y-1">
+          <div className="p-3 rounded-md text-xs border bg-[#353535] border-[#696969] text-[#d4d4d4] space-y-1">
             <p><span className="text-[#d1d1d1]">Número:</span> {resultado.numero ?? '—'}</p>
             <p><span className="text-[#d1d1d1]">Dígito:</span> {resultado.digito ?? '—'}</p>
             <p><span className="text-[#d1d1d1]">Conta pagamento:</span> {resultado.contaPagamento ?? '—'}</p>
@@ -445,7 +445,7 @@ function ConsultarContaForm() {
         <Feedback feedback={feedback} />
 
         {contas && contas.length > 0 && (
-          <div className="overflow-x-auto border border-[#555555] rounded-md">
+          <div className="overflow-x-auto border border-[#696969] rounded-md">
             <table className="w-full text-xs">
               <thead>
                 <tr className="bg-[#373737] text-[#b3b3b3] uppercase tracking-wider">
@@ -461,7 +461,7 @@ function ConsultarContaForm() {
               </thead>
               <tbody>
                 {contas.map((c, i) => (
-                  <tr key={i} className="border-t border-[#484848] text-[#d4d4d4]">
+                  <tr key={i} className="border-t border-[#5e5e5e] text-[#d4d4d4]">
                     <td className="px-3 py-2">{c.agencia}</td>
                     <td className="px-3 py-2">{c.conta}</td>
                     <td className="px-3 py-2">{c.contaPgto}</td>

@@ -10,8 +10,8 @@ export default {
         'dark-surface': '#2f2f2f',
         'dark-surface-2': '#353535',
         'dark-surface-3': '#3c3c3c',
-        'dark-border': '#4c4c4c',
-        'dark-border-strong': '#555555',
+        'dark-border': '#616161',
+        'dark-border-strong': '#696969',
       },
       fontFamily: {
         'inter': ["'Inter', -apple-system, BlinkMacSystemFont, sans-serif"],

@@ -87,8 +87,8 @@ const ESPECIES = [
   [99, 'Outros'],
 ]
 
-const inputCls = 'w-full px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-sm focus:border-white focus:bg-[#3c3c3c] outline-none transition'
-const inputDisabledCls = 'w-full px-3 py-2 bg-[#2f2f2f] border border-[#555555] rounded text-[#b3b3b3] text-sm outline-none cursor-not-allowed'
+const inputCls = 'w-full px-3 py-2 bg-[#353535] border border-[#696969] rounded text-white text-sm focus:border-white focus:bg-[#3c3c3c] outline-none transition'
+const inputDisabledCls = 'w-full px-3 py-2 bg-[#2f2f2f] border border-[#696969] rounded text-[#b3b3b3] text-sm outline-none cursor-not-allowed'
 const labelCls = 'block text-xs font-medium text-[#d1d1d1] mb-1.5'
 
 // Campos que "deve pedir obrigatóriamente" no boleto avulso (Novo). AVALISTA e
@@ -254,9 +254,9 @@ export default function BoletoFormModal({ boleto, onSave, onClose, contaId, onNf
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto">
+      <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg w-full max-w-4xl max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-[#4c4c4c] sticky top-0 bg-[#2f2f2f] z-10">
+        <div className="flex items-center justify-between p-6 border-b border-[#616161] sticky top-0 bg-[#2f2f2f] z-10">
           <h2 className="text-xl font-semibold text-white">
             {boleto ? 'Editar Boleto' : 'Emitir Novo Boleto'}
           </h2>
@@ -305,7 +305,7 @@ export default function BoletoFormModal({ boleto, onSave, onClose, contaId, onNf
                 <p className="text-red-400 text-xs mt-2">{nfConsulta.erro}</p>
               )}
               {nfConsulta.resumo && (
-                <div className="mt-2 p-3 bg-[#353535] border border-[#555555] rounded text-xs text-[#d1d1d1] space-y-0.5">
+                <div className="mt-2 p-3 bg-[#353535] border border-[#696969] rounded text-xs text-[#d1d1d1] space-y-0.5">
                   <p className="text-green-400 font-medium">XML da NF-e anexado ✓</p>
                   <p>
                     NF {nfConsulta.resumo.numero}{nfConsulta.resumo.serie ? `/${nfConsulta.resumo.serie}` : ''}
@@ -599,7 +599,7 @@ export default function BoletoFormModal({ boleto, onSave, onClose, contaId, onNf
           {!boleto && (
             <div>
               <h3 className="text-sm font-semibold text-white mb-4 uppercase tracking-wide">Documentos</h3>
-              <div className="p-4 bg-[#2f2f2f] border border-[#555555] rounded-lg">
+              <div className="p-4 bg-[#2f2f2f] border border-[#696969] rounded-lg">
                 <div className="mb-4">
                   <label className="block w-full">
                     <input type="file" accept=".xlsx,.xls,.xml,.pdf" multiple onChange={handleAddPendingFiles} className="hidden" />
@@ -614,7 +614,7 @@ export default function BoletoFormModal({ boleto, onSave, onClose, contaId, onNf
                 ) : (
                   <div className="space-y-2">
                     {pendingFiles.map((file, idx) => (
-                      <div key={idx} className="flex items-center justify-between p-3 bg-[#353535] border border-[#555555] rounded">
+                      <div key={idx} className="flex items-center justify-between p-3 bg-[#353535] border border-[#696969] rounded">
                         <div className="flex-1 min-w-0">
                           <button
                             type="button"
@@ -648,8 +648,8 @@ export default function BoletoFormModal({ boleto, onSave, onClose, contaId, onNf
           )}
 
           {/* Buttons */}
-          <div className="flex gap-3 justify-end pt-4 border-t border-[#4c4c4c]">
-            <button type="button" onClick={onClose} className="px-4 py-2 bg-transparent text-white text-sm font-medium border border-[#555555] rounded hover:bg-[#353535] transition">
+          <div className="flex gap-3 justify-end pt-4 border-t border-[#616161]">
+            <button type="button" onClick={onClose} className="px-4 py-2 bg-transparent text-white text-sm font-medium border border-[#696969] rounded hover:bg-[#353535] transition">
               Cancelar
             </button>
             <button type="submit" className="px-4 py-2 bg-white text-black text-sm font-medium rounded hover:opacity-90 transition">

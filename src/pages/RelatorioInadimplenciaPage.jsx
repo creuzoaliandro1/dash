@@ -16,9 +16,9 @@ const FILTROS_INICIAIS = {
   analise: false, // análise dos sacados do borderô selecionado
 }
 
-const inputCls = 'px-3 py-2 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-white outline-none transition w-full'
+const inputCls = 'px-3 py-2 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-white outline-none transition w-full'
 const labelCls = 'text-xs font-semibold text-[#d1d1d1] uppercase tracking-wider'
-const cardCls = 'bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg'
+const cardCls = 'bg-[#2f2f2f] border border-[#616161] rounded-lg'
 
 const fmtMoeda = (v) => (parseFloat(v) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const fmtData = (d) => {
@@ -78,11 +78,11 @@ const ANALISE_COLUNAS = [
 function SecaoAnalise({ titulo, rows, soma }) {
   return (
     <>
-      <tr className="border-b border-[#484848]">
+      <tr className="border-b border-[#5e5e5e]">
         <td colSpan={ANALISE_COLUNAS.length} className="pt-2 pb-1 px-2 pl-4 text-[#d1d1d1] font-semibold">{titulo}</td>
       </tr>
       {rows.map((r) => (
-        <tr key={r.KEY} className={`border-b border-[#454545] ${r.DO_BORDERO ? 'text-white' : 'text-[#c4c4c4]'}`}>
+        <tr key={r.KEY} className={`border-b border-[#5b5b5b] ${r.DO_BORDERO ? 'text-white' : 'text-[#c4c4c4]'}`}>
           <td className="py-1 px-2 text-center" title={r.NOME_CEDENTE}>{r.DO_BORDERO ? '► ' : ''}{r.COD_CEDENTE}</td>
           <td className="py-1 px-2 text-center">{r.COD_OPERACAO}</td>
           <td className="py-1 px-2">{r.NUM_TITULO}</td>
@@ -96,9 +96,9 @@ function SecaoAnalise({ titulo, rows, soma }) {
         </tr>
       ))}
       {rows.length === 0 && (
-        <tr className="border-b border-[#454545]"><td colSpan={ANALISE_COLUNAS.length} className="py-1 px-2 pl-6 text-[#b3b3b3]">Nenhum título</td></tr>
+        <tr className="border-b border-[#5b5b5b]"><td colSpan={ANALISE_COLUNAS.length} className="py-1 px-2 pl-6 text-[#b3b3b3]">Nenhum título</td></tr>
       )}
-      <tr className="border-b border-[#555555] text-white font-semibold">
+      <tr className="border-b border-[#696969] text-white font-semibold">
         <td colSpan={ANALISE_COLUNAS.length - 2} className="py-1.5 px-2 text-right">Subtotal ({soma.qtd} título{soma.qtd === 1 ? '' : 's'})</td>
         <td className="py-1.5 px-2 text-right whitespace-nowrap">{fmtMoeda(soma.total)}</td>
         <td className="py-1.5 px-2 text-right whitespace-nowrap">{fmtMoeda(soma.corrigido)}</td>
@@ -110,7 +110,7 @@ function SecaoAnalise({ titulo, rows, soma }) {
 // Linha de total (sem detalhar títulos) dos CO.
 function ResumoCO({ titulo, r }) {
   return (
-    <tr className="border-b border-[#555555] text-[#d4d4d4]">
+    <tr className="border-b border-[#696969] text-[#d4d4d4]">
       <td colSpan={ANALISE_COLUNAS.length - 2} className="py-1.5 px-2 pl-4"><span className="font-semibold">{titulo}</span> — {r.qtd} título{r.qtd === 1 ? '' : 's'}</td>
       <td className="py-1.5 px-2 text-right whitespace-nowrap font-semibold text-white">{fmtMoeda(r.total)}</td>
       <td className="py-1.5 px-2" />
@@ -139,7 +139,7 @@ function BorderoCombo({ borderos, carregando, value, onChange }) {
         <svg className={`w-3 h-3 flex-shrink-0 transition ${aberto ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
       </button>
       {aberto && (
-        <div className="absolute z-20 mt-1 w-full min-w-[22rem] max-h-72 overflow-auto bg-[#353535] border border-[#555555] rounded shadow-lg">
+        <div className="absolute z-20 mt-1 w-full min-w-[22rem] max-h-72 overflow-auto bg-[#353535] border border-[#696969] rounded shadow-lg">
           <table className="w-full text-xs">
             <thead className="sticky top-0 bg-[#353535] text-[#b3b3b3] uppercase tracking-wider">
               <tr>
@@ -433,12 +433,12 @@ export default function RelatorioInadimplenciaPage() {
               {carregando ? 'Filtrando...' : 'Filtrar'}
             </button>
             <div ref={acoesRef} className="relative">
-              <button type="button" onClick={() => setAcoesAberto((v) => !v)} className="px-4 py-2 bg-[#3c3c3c] border border-[#555555] text-white text-sm font-medium rounded hover:bg-[#434343] transition flex items-center gap-2">
+              <button type="button" onClick={() => setAcoesAberto((v) => !v)} className="px-4 py-2 bg-[#3c3c3c] border border-[#696969] text-white text-sm font-medium rounded hover:bg-[#434343] transition flex items-center gap-2">
                 Ações
                 <svg className={`w-3 h-3 transition ${acoesAberto ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
               </button>
               {acoesAberto && (
-                <div className="absolute right-0 z-20 mt-1 w-72 bg-[#353535] border border-[#555555] rounded shadow-lg py-1">
+                <div className="absolute right-0 z-20 mt-1 w-72 bg-[#353535] border border-[#696969] rounded shadow-lg py-1">
                   {aplicado.analise ? (
                   <button type="button" onClick={imprimirAnalise} disabled={analise.length === 0} className="w-full text-left px-3 py-2 text-xs text-white hover:bg-[#3c3c3c] disabled:text-[#aaaaaa] disabled:hover:bg-transparent">
                     Imprimir análise ({analise.length} sacado{analise.length === 1 ? '' : 's'})
@@ -476,7 +476,7 @@ export default function RelatorioInadimplenciaPage() {
           <div className="max-h-64 overflow-auto">
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-[#2f2f2f]">
-                <tr className="text-[#b3b3b3] uppercase tracking-wider border-b border-[#4c4c4c]">
+                <tr className="text-[#b3b3b3] uppercase tracking-wider border-b border-[#616161]">
                   <th className="py-2 px-2 w-8">
                     <input
                       type="checkbox"
@@ -496,7 +496,7 @@ export default function RelatorioInadimplenciaPage() {
               </thead>
               <tbody>
                 {porCedente.map((g) => (
-                  <tr key={g.COD_CEDENTE} onClick={() => toggleCed(g.COD_CEDENTE)} className={`border-b border-[#454545] cursor-pointer hover:bg-[#353535] ${selCed.has(g.COD_CEDENTE) ? 'text-[#d4d4d4]' : 'text-[#b3b3b3]'}`}>
+                  <tr key={g.COD_CEDENTE} onClick={() => toggleCed(g.COD_CEDENTE)} className={`border-b border-[#5b5b5b] cursor-pointer hover:bg-[#353535] ${selCed.has(g.COD_CEDENTE) ? 'text-[#d4d4d4]' : 'text-[#b3b3b3]'}`}>
                     <td className="py-1.5 px-2 text-center" onClick={(e) => e.stopPropagation()}>
                       <input type="checkbox" checked={selCed.has(g.COD_CEDENTE)} onChange={() => toggleCed(g.COD_CEDENTE)} className="w-4 h-4 accent-white cursor-pointer" />
                     </td>
@@ -530,10 +530,10 @@ export default function RelatorioInadimplenciaPage() {
           </p>
         </div>
 
-        <div className="overflow-auto flex-1 min-h-0 border border-[#4c4c4c] rounded">
+        <div className="overflow-auto flex-1 min-h-0 border border-[#616161] rounded">
           <table className="w-full text-xs">
             <thead className="sticky top-0 bg-[#333333] z-10">
-              <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#4c4c4c]">
+              <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#616161]">
                 <th className="py-2 px-2 w-8">
                   <input
                     type="checkbox"
@@ -556,12 +556,12 @@ export default function RelatorioInadimplenciaPage() {
               {grupos.map((g) => (
                 <Fragment key={g.chave}>
                 {agrupado && (
-                  <tr className="bg-[#373737] border-b border-[#4c4c4c]">
+                  <tr className="bg-[#373737] border-b border-[#616161]">
                     <td colSpan={COLUNAS.length + 1} className="py-2 px-2 text-white font-semibold">{rotuloGrupo(g)}</td>
                   </tr>
                 )}
                 {g.rows.map((r) => (
-                <tr key={r.KEY} onClick={() => toggleUm(r.KEY)} className={`border-b border-[#454545] cursor-pointer ${sel.has(r.KEY) ? 'text-[#e5e5e5]' : 'text-[#b3b3b3]'} hover:bg-[#353535]`}>
+                <tr key={r.KEY} onClick={() => toggleUm(r.KEY)} className={`border-b border-[#5b5b5b] cursor-pointer ${sel.has(r.KEY) ? 'text-[#e5e5e5]' : 'text-[#b3b3b3]'} hover:bg-[#353535]`}>
                   <td className="py-1.5 px-2 text-center" onClick={(e) => e.stopPropagation()}>
                     <input type="checkbox" checked={sel.has(r.KEY)} onChange={() => toggleUm(r.KEY)} className="w-4 h-4 accent-white cursor-pointer" />
                   </td>
@@ -586,7 +586,7 @@ export default function RelatorioInadimplenciaPage() {
                 </tr>
                 ))}
                 {agrupado && (
-                  <tr className="border-b border-[#555555] text-white font-semibold">
+                  <tr className="border-b border-[#696969] text-white font-semibold">
                     <td colSpan={COLUNAS.length - 1} className="py-1.5 px-2 text-right">Subtotal ({g.qtd} título{g.qtd === 1 ? '' : 's'})</td>
                     <td className="py-1.5 px-2 text-right whitespace-nowrap">{fmtMoeda(g.total)}</td>
                     <td className="py-1.5 px-2 text-right whitespace-nowrap">{fmtMoeda(g.corrigido)}</td>
@@ -613,17 +613,17 @@ export default function RelatorioInadimplenciaPage() {
           <p className="text-xs text-[#d1d1d1]">
             Análise dos sacados do borderô <span className="text-white">{aplicado.codOperacao}</span> do cedente <span className="text-white">{aplicado.codCedente} - {nomeCedenteAplicado}</span> — {analise.length} sacado(s). Considera todos os títulos de cada sacado, em todos os cedentes.
           </p>
-          <div className="overflow-auto flex-1 min-h-0 border border-[#4c4c4c] rounded">
+          <div className="overflow-auto flex-1 min-h-0 border border-[#616161] rounded">
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-[#333333] z-10">
-                <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#4c4c4c]">
+                <tr className="text-[#c4c4c4] uppercase tracking-wider border-b border-[#616161]">
                   {ANALISE_COLUNAS.map((c) => <th key={c.label} className={`py-2 px-2 font-semibold whitespace-nowrap ${c.cls || 'text-left'}`}>{c.label}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {totaisAnalise.map((s) => (
                   <Fragment key={s.COD_SACADO}>
-                    <tr className="bg-[#393939] border-b border-[#4c4c4c]">
+                    <tr className="bg-[#393939] border-b border-[#616161]">
                       <td colSpan={ANALISE_COLUNAS.length} className="py-2 px-2 text-white font-semibold">
                         Sacado: {s.NOME_SACADO || '(sem nome)'}{s.CIC_SACADO ? ` · ${fmtCic(s.CIC_SACADO)}` : ''}
                       </td>
@@ -657,7 +657,7 @@ export default function RelatorioInadimplenciaPage() {
               <button onClick={baixar} className="px-4 py-1.5 bg-white text-black text-xs font-medium rounded hover:opacity-90 transition">Baixar PDF</button>
             </div>
           </div>
-          <iframe title={`Relatório de ${nomeAplicado}`} src={pdfUrl} className="h-[600px] w-full rounded-lg border border-[#4c4c4c] bg-white" />
+          <iframe title={`Relatório de ${nomeAplicado}`} src={pdfUrl} className="h-[600px] w-full rounded-lg border border-[#616161] bg-white" />
         </div>
       )}
     </div>

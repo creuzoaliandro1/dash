@@ -90,8 +90,8 @@ export default function MeuWhatsAppModal({ onClose, sistema = false }) {
 
   return (
     <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-[100] p-4" onMouseDown={onClose}>
-      <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg w-full max-w-lg" onMouseDown={(e) => e.stopPropagation()}>
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#4c4c4c]">
+      <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg w-full max-w-lg" onMouseDown={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#616161]">
           <div className="flex items-center gap-3">
             <span className={`inline-block w-3 h-3 rounded-full ${
               conectado ? 'bg-green-500' : status === 'erro' ? 'bg-yellow-500' : status === 'encerrada' ? 'bg-red-500' : 'bg-blue-500'

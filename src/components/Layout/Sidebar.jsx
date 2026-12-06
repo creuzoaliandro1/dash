@@ -150,9 +150,9 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
   ]
 
   return (
-    <aside className="w-[230px] bg-[#2f2f2f] border-r border-[#4c4c4c] flex flex-col h-screen sticky top-0">
+    <aside className="w-[230px] bg-[#2f2f2f] border-r border-[#616161] flex flex-col h-screen sticky top-0">
       {/* Brand */}
-      <div className="flex items-center gap-3 px-4 pt-4 pb-2 border-b border-[#4c4c4c] flex-shrink-0">
+      <div className="flex items-center gap-3 px-4 pt-4 pb-2 border-b border-[#616161] flex-shrink-0">
         <div className="flex flex-col flex-1 items-center leading-tight">
           <img src={logoCapt} alt="Capt Digital" className="h-20 w-auto select-none" draggable={false} />
           <p className="self-end text-[10px] text-[#aaaaaa] text-right mt-0.5" title="Data e hora do build (DDMM.HHMM.AA)">Versão {__APP_VERSION__}</p>
@@ -166,7 +166,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
           <select
             value={activeContaId}
             onChange={handleContaChange}
-            className="w-full px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-[#696969] outline-none transition cursor-pointer"
+            className="w-full px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-[#7b7b7b] outline-none transition cursor-pointer"
           >
             {allContas.map(conta => (
               <option key={conta.id} value={String(conta.id)}>
@@ -198,7 +198,7 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
       </nav>
 
       {/* Operations Section - visible to all users (Retorno) and Master (Conta Capt, E-Factor) */}
-      <div className="px-3 py-2 mt-4 flex flex-col gap-1 border-t border-[#4c4c4c] pt-4">
+      <div className="px-3 py-2 mt-4 flex flex-col gap-1 border-t border-[#616161] pt-4">
         <p className="text-xs font-semibold text-[#b3b3b3] uppercase tracking-wider px-2 py-2">Operações</p>
 
         {/* Importar with submenu */}
@@ -375,9 +375,9 @@ export default function Sidebar({ currentPage, setCurrentPage, allContas = [], o
       </div>
 
       {/* Footer */}
-      <div className="mt-auto px-3 py-3 border-t border-[#4c4c4c]">
+      <div className="mt-auto px-3 py-3 border-t border-[#616161]">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 bg-[#3c3c3c] border border-[#555555] rounded-full flex items-center justify-center text-white text-xs font-semibold flex-shrink-0">
+          <div className="w-7 h-7 bg-[#3c3c3c] border border-[#696969] rounded-full flex items-center justify-center text-white text-xs font-semibold flex-shrink-0">
             {initials}
           </div>
           <div className="flex-1 min-w-0">

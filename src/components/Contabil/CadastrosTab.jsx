@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import * as ctb from '../../services/contabilService'
 
-const inputCls = 'px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-[#696969] outline-none'
+const inputCls = 'px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-[#7b7b7b] outline-none'
 
 function ListaCrud({ titulo, colunas, linhas, onSalvar, formVazio, renderForm, renderLinha }) {
   const [form, setForm] = useState(null)
@@ -13,7 +13,7 @@ function ListaCrud({ titulo, colunas, linhas, onSalvar, formVazio, renderForm, r
   }
 
   return (
-    <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg p-4">
+    <div className="bg-[#2f2f2f] border border-[#616161] rounded-lg p-4">
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-sm font-semibold text-white">{titulo}</h3>
         <button onClick={() => { setErro(''); setForm(formVazio()) }}
@@ -21,7 +21,7 @@ function ListaCrud({ titulo, colunas, linhas, onSalvar, formVazio, renderForm, r
       </div>
       <table className="w-full text-xs">
         <thead>
-          <tr className="border-b border-[#4c4c4c] text-[#b3b3b3] uppercase tracking-wider">
+          <tr className="border-b border-[#616161] text-[#b3b3b3] uppercase tracking-wider">
             {colunas.map(c => <th key={c} className="text-left py-2 font-semibold">{c}</th>)}
             <th className="text-right py-2 font-semibold">Ações</th>
           </tr>
@@ -32,11 +32,11 @@ function ListaCrud({ titulo, colunas, linhas, onSalvar, formVazio, renderForm, r
         </tbody>
       </table>
       {form && (
-        <div className="mt-3 border-t border-[#4c4c4c] pt-3">
+        <div className="mt-3 border-t border-[#616161] pt-3">
           {renderForm(form, setForm)}
           {erro && <p className="text-xs text-red-400 mt-2">{erro}</p>}
           <div className="flex justify-end gap-2 mt-3">
-            <button onClick={() => setForm(null)} className="px-3 py-1.5 border border-[#555555] text-[#d1d1d1] rounded text-xs hover:text-white transition">Cancelar</button>
+            <button onClick={() => setForm(null)} className="px-3 py-1.5 border border-[#696969] text-[#d1d1d1] rounded text-xs hover:text-white transition">Cancelar</button>
             <button onClick={salvar} className="px-3 py-1.5 bg-white text-black rounded text-xs font-semibold hover:bg-gray-200 transition">Salvar</button>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function CadastrosTab() {
           carregar()
         }}
         renderLinha={(l, editar) => (
-          <tr key={l.id} className={`border-b border-[#434343] ${!l.ativo ? 'opacity-40' : ''}`}>
+          <tr key={l.id} className={`border-b border-[#5a5a5a] ${!l.ativo ? 'opacity-40' : ''}`}>
             <td className="py-2 text-[#d1d1d1]">{l.codigo}</td>
             <td className="py-2 text-white">{l.nome}</td>
             <td className="py-2 text-[#b3b3b3]">{l.ativo ? 'Sim' : 'Não'}</td>
@@ -97,7 +97,7 @@ export default function CadastrosTab() {
           carregar()
         }}
         renderLinha={(l, editar) => (
-          <tr key={l.id} className={`border-b border-[#434343] ${!l.ativo ? 'opacity-40' : ''}`}>
+          <tr key={l.id} className={`border-b border-[#5a5a5a] ${!l.ativo ? 'opacity-40' : ''}`}>
             <td className="py-2 text-[#d1d1d1]">{l.codigo}</td>
             <td className="py-2 text-white max-w-[260px] truncate" title={l.descricao}>{l.descricao}</td>
             <td className="py-2 text-[#b3b3b3]">{l.exige_complemento ? 'Sim' : 'Não'}</td>

@@ -65,7 +65,7 @@ export default function Header({ showUserMenu, setShowUserMenu, onLogout, allCon
 
   return (
     <>
-    <header className="h-16 bg-[#2f2f2f] border-b border-[#4c4c4c] flex items-center justify-end px-8 sticky top-0 z-40 backdrop-blur-lg">
+    <header className="h-16 bg-[#2f2f2f] border-b border-[#616161] flex items-center justify-end px-8 sticky top-0 z-40 backdrop-blur-lg">
 
       <div className="flex items-center gap-3">
         {isTipoM && pendentesBB.total > 0 && (
@@ -84,7 +84,7 @@ export default function Header({ showUserMenu, setShowUserMenu, onLogout, allCon
         )}
         <button
           onClick={() => setShowUserMenu(!showUserMenu)}
-          className="w-7 h-7 bg-[#3c3c3c] border border-[#555555] rounded-full flex items-center justify-center text-white text-xs font-semibold hover:bg-[#4a4a4a] transition cursor-pointer"
+          className="w-7 h-7 bg-[#3c3c3c] border border-[#696969] rounded-full flex items-center justify-center text-white text-xs font-semibold hover:bg-[#4a4a4a] transition cursor-pointer"
         >
           {initials}
         </button>

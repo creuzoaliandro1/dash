@@ -70,7 +70,7 @@ function TestarConexao() {
   }
 
   return (
-    <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg p-4 mb-6 flex items-center justify-between gap-4">
+    <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg p-4 mb-6 flex items-center justify-between gap-4">
       <div>
         <h2 className="text-sm font-semibold text-white mb-1">Testar conexão com o BMP</h2>
         <p className="text-xs text-[#d1d1d1]">
@@ -139,7 +139,7 @@ export default function ContaBmpPage() {
 
       <TestarConexao />
 
-      <div className="flex gap-1 mb-6 border-b border-[#4c4c4c] overflow-x-auto">
+      <div className="flex gap-1 mb-6 border-b border-[#616161] overflow-x-auto">
         {TABS.map(([id, label]) => (
           <button
             key={id}

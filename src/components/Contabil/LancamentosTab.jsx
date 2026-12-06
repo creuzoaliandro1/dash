@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import * as ctb from '../../services/contabilService'
 import { formatDate, formatCurrency } from '../../utils/formatters'
 
-const inputCls = 'px-2 py-1.5 bg-[#353535] border border-[#555555] rounded text-white text-xs focus:border-[#696969] outline-none'
+const inputCls = 'px-2 py-1.5 bg-[#353535] border border-[#696969] rounded text-white text-xs focus:border-[#7b7b7b] outline-none'
 
 const STATUS_BADGE = {
   rascunho: 'text-yellow-400 border-yellow-900',
@@ -116,10 +116,10 @@ export default function LancamentosTab() {
 
       {erro && !modal && <p className="text-xs text-red-400 mb-3">{erro}</p>}
 
-      <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg overflow-hidden">
+      <div className="bg-[#2f2f2f] border border-[#616161] rounded-lg overflow-hidden">
         <table className="w-full text-xs">
           <thead>
-            <tr className="border-b border-[#4c4c4c] text-[#b3b3b3] uppercase tracking-wider">
+            <tr className="border-b border-[#616161] text-[#b3b3b3] uppercase tracking-wider">
               <th className="text-left px-4 py-2.5 font-semibold">Nº</th>
               <th className="text-left px-3 py-2.5 font-semibold">Competência</th>
               <th className="text-left px-3 py-2.5 font-semibold">Histórico</th>
@@ -132,7 +132,7 @@ export default function LancamentosTab() {
           <tbody>
             {lancamentos.map(l => (
               <>
-                <tr key={l.id} className="border-b border-[#434343] hover:bg-[#353535] cursor-pointer"
+                <tr key={l.id} className="border-b border-[#5a5a5a] hover:bg-[#353535] cursor-pointer"
                   onClick={() => setExpandido(expandido === l.id ? null : l.id)}>
                   <td className="px-4 py-2 text-[#d1d1d1]">{l.numero || '—'}</td>
                   <td className="px-3 py-2 text-white">{formatDate(l.data_competencia)}</td>
@@ -155,7 +155,7 @@ export default function LancamentosTab() {
                   </td>
                 </tr>
                 {expandido === l.id && (
-                  <tr key={`${l.id}-det`} className="bg-[#313131] border-b border-[#434343]">
+                  <tr key={`${l.id}-det`} className="bg-[#313131] border-b border-[#5a5a5a]">
                     <td colSpan="7" className="px-8 py-3">
                       <table className="w-full text-xs">
                         <tbody>
@@ -184,7 +184,7 @@ export default function LancamentosTab() {
 
       {modal && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50" onClick={() => setModal(false)}>
-          <div className="bg-[#2f2f2f] border border-[#555555] rounded-lg p-5 w-[680px] max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
+          <div className="bg-[#2f2f2f] border border-[#696969] rounded-lg p-5 w-[680px] max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}>
             <h3 className="text-sm font-semibold text-white mb-4">Novo Lançamento Contábil</h3>
             <div className="grid grid-cols-3 gap-3 mb-3">
               <div>
@@ -238,9 +238,9 @@ export default function LancamentosTab() {
 
             {erro && <p className="text-xs text-red-400 mb-3">{erro}</p>}
             <div className="flex justify-end gap-2">
-              <button onClick={() => setModal(false)} className="px-3 py-1.5 border border-[#555555] text-[#d1d1d1] rounded text-xs hover:text-white transition">Cancelar</button>
+              <button onClick={() => setModal(false)} className="px-3 py-1.5 border border-[#696969] text-[#d1d1d1] rounded text-xs hover:text-white transition">Cancelar</button>
               <button onClick={() => salvar(false)} disabled={salvando}
-                className="px-3 py-1.5 border border-[#555555] text-white rounded text-xs hover:bg-[#3c3c3c] transition disabled:opacity-50">
+                className="px-3 py-1.5 border border-[#696969] text-white rounded text-xs hover:bg-[#3c3c3c] transition disabled:opacity-50">
                 Salvar Rascunho
               </button>
               <button onClick={() => salvar(true)} disabled={salvando || !equilibrado}

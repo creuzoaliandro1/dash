@@ -171,8 +171,8 @@ export default function ContaCaptPreview({ previewData, onCancel }) {
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg max-w-7xl w-full max-h-[90vh] flex flex-col">
-        <div className="border-b border-[#4c4c4c] px-5 py-3">
+      <div className="bg-[#2f2f2f] border border-[#616161] rounded-lg max-w-7xl w-full max-h-[90vh] flex flex-col">
+        <div className="border-b border-[#616161] px-5 py-3">
           <h2 className="text-base font-semibold text-white">Visualizar dados para importação - Conta Capt</h2>
           <p className="text-xs text-[#b3b3b3]">
             {verificando
@@ -193,7 +193,7 @@ export default function ContaCaptPreview({ previewData, onCancel }) {
           <div className="min-w-max">
             {/* Header */}
             <div className="sticky top-0 z-10">
-              <div className="flex items-center gap-3 bg-[#353535] border-b border-[#4c4c4c] px-4 py-2">
+              <div className="flex items-center gap-3 bg-[#353535] border-b border-[#616161] px-4 py-2">
                 <input
                   type="checkbox"
                   checked={selectedRows.size === editedData.length && editedData.length > 0}
@@ -218,7 +218,7 @@ export default function ContaCaptPreview({ previewData, onCancel }) {
             </div>
 
             {/* Rows */}
-            <div className="divide-y divide-[#4c4c4c]">
+            <div className="divide-y divide-[#616161]">
               {verificando && (
                 <div className="px-4 py-6 text-center text-sm text-[#b3b3b3]">Verificando registros já existentes...</div>
               )}
@@ -336,7 +336,7 @@ export default function ContaCaptPreview({ previewData, onCancel }) {
         </div>
 
         {/* Footer */}
-        <div className="border-t border-[#4c4c4c] px-5 py-3 flex gap-3 justify-between items-center">
+        <div className="border-t border-[#616161] px-5 py-3 flex gap-3 justify-between items-center">
           <label className="flex items-center gap-2 cursor-pointer">
             <input
               type="checkbox"
@@ -351,7 +351,7 @@ export default function ContaCaptPreview({ previewData, onCancel }) {
             <button
               onClick={onCancel}
               disabled={isImporting}
-              className="px-6 py-2 bg-transparent text-white text-sm font-medium border border-[#555555] rounded hover:bg-[#353535] transition disabled:opacity-50"
+              className="px-6 py-2 bg-transparent text-white text-sm font-medium border border-[#696969] rounded hover:bg-[#353535] transition disabled:opacity-50"
             >
               Cancelar
             </button>

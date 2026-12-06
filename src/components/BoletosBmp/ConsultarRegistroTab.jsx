@@ -95,7 +95,7 @@ export default function ConsultarRegistroTab() {
         </form>
 
         {registro && rows.length > 0 && (
-          <div className="mt-5 border border-[#555555] rounded-md overflow-hidden">
+          <div className="mt-5 border border-[#696969] rounded-md overflow-hidden">
             <table className="w-full text-xs">
               <tbody>
                 {rows.map(([label, value], i) => (

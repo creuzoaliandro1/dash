@@ -10,7 +10,7 @@ const novaIdempotencyKey = () => {
 export function RawJson({ data }) {
   if (!data) return null
   return (
-    <details className="mt-2 bg-[#353535] border border-[#555555] rounded-md p-2">
+    <details className="mt-2 bg-[#353535] border border-[#696969] rounded-md p-2">
       <summary className="text-xs text-[#d1d1d1] cursor-pointer select-none">Resposta completa (JSON)</summary>
       <pre className="mt-2 text-[11px] text-[#d4d4d4] whitespace-pre-wrap break-all max-h-[420px] overflow-auto">
         {JSON.stringify(data, null, 2)}
@@ -63,7 +63,7 @@ function QrImagemPreview({ imagem, emv }) {
         <img
           src={`data:image/png;base64,${imagem}`}
           alt="QR Code Pix"
-          className="w-40 h-40 bg-white rounded-md border border-[#555555] object-contain"
+          className="w-40 h-40 bg-white rounded-md border border-[#696969] object-contain"
         />
       )}
       {emv && (
@@ -790,11 +790,11 @@ function StatusTransferenciaCard() {
       </form>
 
       {resposta && (
-        <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md w-full">
+        <div className="mt-2 overflow-x-auto border border-[#696969] rounded-md w-full">
           <table className="w-full text-xs">
             <tbody>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Código de transação</td><td className="px-3 py-2 text-[#d4d4d4] break-all">{resposta.codigoTransacao ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Situação</td><td className="px-3 py-2 text-[#d4d4d4]">{situacaoLabel(resposta.situacaoPix)}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Código de transação</td><td className="px-3 py-2 text-[#d4d4d4] break-all">{resposta.codigoTransacao ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Situação</td><td className="px-3 py-2 text-[#d4d4d4]">{situacaoLabel(resposta.situacaoPix)}</td></tr>
             </tbody>
           </table>
         </div>
@@ -856,11 +856,11 @@ function ConsultarDevolucaoCard() {
       </form>
 
       {resposta && (
-        <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md w-full">
+        <div className="mt-2 overflow-x-auto border border-[#696969] rounded-md w-full">
           <table className="w-full text-xs">
             <tbody>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Código de transação</td><td className="px-3 py-2 text-[#d4d4d4] break-all">{resposta.codigoTransacao ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Situação</td><td className="px-3 py-2 text-[#d4d4d4]">{situacaoLabel(resposta.situacaoPix)}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Código de transação</td><td className="px-3 py-2 text-[#d4d4d4] break-all">{resposta.codigoTransacao ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Situação</td><td className="px-3 py-2 text-[#d4d4d4]">{situacaoLabel(resposta.situacaoPix)}</td></tr>
             </tbody>
           </table>
         </div>
@@ -920,18 +920,18 @@ function LerQrCodeCard() {
       </form>
 
       {leitura && (
-        <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md w-full">
+        <div className="mt-2 overflow-x-auto border border-[#696969] rounded-md w-full">
           <table className="w-full text-xs">
             <tbody>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Chave</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.chave ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Nome recebedor</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.nome ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Cidade</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.cidade ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Valor</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.valor != null ? formatMoeda(leitura.valor) : '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Reutilizável</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.reutilizavel != null ? (leitura.reutilizavel ? 'Sim' : 'Não') : '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Código de leitura (UUID)</td><td className="px-3 py-2 text-[#d4d4d4] break-all">{leitura.codigoLeituraQRCode ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Tipo QR Code</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.tipoQRCode ?? leitura.tpQRCode ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Documento federal</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.documentoFederal ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Informações adicionais</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.informacoesAdicionais ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Chave</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.chave ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Nome recebedor</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.nome ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Cidade</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.cidade ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Valor</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.valor != null ? formatMoeda(leitura.valor) : '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Reutilizável</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.reutilizavel != null ? (leitura.reutilizavel ? 'Sim' : 'Não') : '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Código de leitura (UUID)</td><td className="px-3 py-2 text-[#d4d4d4] break-all">{leitura.codigoLeituraQRCode ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Tipo QR Code</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.tipoQRCode ?? leitura.tpQRCode ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Documento federal</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.documentoFederal ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Informações adicionais</td><td className="px-3 py-2 text-[#d4d4d4]">{leitura.informacoesAdicionais ?? '—'}</td></tr>
             </tbody>
           </table>
         </div>
@@ -997,16 +997,16 @@ function ConsultarQrHibridoCard() {
       )}
 
       {info && (
-        <div className="mt-2 overflow-x-auto border border-[#555555] rounded-md w-full">
+        <div className="mt-2 overflow-x-auto border border-[#696969] rounded-md w-full">
           <table className="w-full text-xs">
             <tbody>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">TXID</td><td className="px-3 py-2 text-[#d4d4d4]">{info.txId ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Chave</td><td className="px-3 py-2 text-[#d4d4d4]">{info.chave ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Valor</td><td className="px-3 py-2 text-[#d4d4d4]">{info.valor != null ? formatMoeda(info.valor) : '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Vencimento</td><td className="px-3 py-2 text-[#d4d4d4]">{info.dtVencimento ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Recebedor</td><td className="px-3 py-2 text-[#d4d4d4]">{info.nomeRecebedor ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Devedor</td><td className="px-3 py-2 text-[#d4d4d4]">{info.nomeDevedor ?? '—'}</td></tr>
-              <tr className="border-t border-[#484848]"><td className="px-3 py-2 text-[#b3b3b3]">Situação</td><td className="px-3 py-2 text-[#d4d4d4]">{info.situacao ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">TXID</td><td className="px-3 py-2 text-[#d4d4d4]">{info.txId ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Chave</td><td className="px-3 py-2 text-[#d4d4d4]">{info.chave ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Valor</td><td className="px-3 py-2 text-[#d4d4d4]">{info.valor != null ? formatMoeda(info.valor) : '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Vencimento</td><td className="px-3 py-2 text-[#d4d4d4]">{info.dtVencimento ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Recebedor</td><td className="px-3 py-2 text-[#d4d4d4]">{info.nomeRecebedor ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Devedor</td><td className="px-3 py-2 text-[#d4d4d4]">{info.nomeDevedor ?? '—'}</td></tr>
+              <tr className="border-t border-[#5e5e5e]"><td className="px-3 py-2 text-[#b3b3b3]">Situação</td><td className="px-3 py-2 text-[#d4d4d4]">{info.situacao ?? '—'}</td></tr>
             </tbody>
           </table>
         </div>

@@ -67,19 +67,19 @@ export default function SaldoTab() {
 
         {saldo && (
           <div className="mt-2 grid grid-cols-2 md:grid-cols-3 gap-2">
-            <div className="bg-[#353535] border border-[#555555] rounded-md p-2">
+            <div className="bg-[#353535] border border-[#696969] rounded-md p-2">
               <p className="text-[11px] text-[#d1d1d1] mb-1">Saldo</p>
               <p className="text-white text-sm font-medium">{formatMoeda(saldo.vlrSaldo)}</p>
             </div>
-            <div className="bg-[#353535] border border-[#555555] rounded-md p-2">
+            <div className="bg-[#353535] border border-[#696969] rounded-md p-2">
               <p className="text-[11px] text-[#d1d1d1] mb-1">Bloqueado</p>
               <p className="text-white text-sm font-medium">{formatMoeda(saldo.vlrBloqueado)}</p>
             </div>
-            <div className="bg-[#353535] border border-[#555555] rounded-md p-2">
+            <div className="bg-[#353535] border border-[#696969] rounded-md p-2">
               <p className="text-[11px] text-[#d1d1d1] mb-1">Agendado</p>
               <p className="text-white text-sm font-medium">{formatMoeda(saldo.vlrAgendado)}</p>
             </div>
-            <div className="bg-[#353535] border border-[#555555] rounded-md p-2 col-span-2 md:col-span-3">
+            <div className="bg-[#353535] border border-[#696969] rounded-md p-2 col-span-2 md:col-span-3">
               <p className="text-[11px] text-[#d1d1d1] mb-1">Última atualização</p>
               <p className="text-white text-sm font-medium">{formatDataHora(saldo.dtUltAtualizacao)}</p>
             </div>

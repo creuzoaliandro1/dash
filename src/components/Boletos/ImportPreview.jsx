@@ -168,7 +168,7 @@ function DetailField({ label, field, isDate, currentValue, onSave, required, inv
         onChange={handleChange}
         onBlur={handleBlur}
         placeholder={isDate ? 'dd/mm/aa' : ''}
-        className={`w-full px-2 py-1.5 bg-[#2f2f2f] border rounded text-white text-xs focus:border-white outline-none transition ${invalid ? 'border-red-600' : 'border-[#555555]'}`}
+        className={`w-full px-2 py-1.5 bg-[#2f2f2f] border rounded text-white text-xs focus:border-white outline-none transition ${invalid ? 'border-red-600' : 'border-[#696969]'}`}
       />
     </div>
   )
@@ -798,10 +798,10 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-[#2f2f2f] border border-[#4c4c4c] rounded-lg max-w-3xl w-full max-h-[90vh] flex flex-col">
+      <div className="bg-[#2f2f2f] border border-[#616161] rounded-lg max-w-3xl w-full max-h-[90vh] flex flex-col">
 
         {/* Header */}
-        <div className="border-b border-[#4c4c4c] px-5 py-3">
+        <div className="border-b border-[#616161] px-5 py-3">
           <h2 className="text-base font-semibold text-white">Visualizar dados para importação</h2>
           <p className="text-xs text-[#b3b3b3]">
             {checkingDedup
@@ -829,7 +829,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
                     type="button"
                     onClick={() => unirInputRef.current?.click()}
                     disabled={unindo || isImporting || checkingDedup}
-                    className="px-2 py-0.5 border border-[#555555] rounded text-white hover:bg-[#3c3c3c] transition disabled:opacity-50"
+                    className="px-2 py-0.5 border border-[#696969] rounded text-white hover:bg-[#3c3c3c] transition disabled:opacity-50"
                     title="Somar outra NF do mesmo cliente a esta importação"
                   >
                     {unindo ? 'Lendo NF...' : '+ Unir NF'}
@@ -858,7 +858,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
         {/* Tabela compacta */}
         <div className="flex-1 overflow-y-auto">
           {/* Cabeçalho fixo */}
-          <div className="sticky top-0 z-10 flex items-center gap-2 px-4 py-1 bg-[#353535] border-b border-[#4c4c4c] text-[10px] font-semibold text-[#b3b3b3] uppercase tracking-wider">
+          <div className="sticky top-0 z-10 flex items-center gap-2 px-4 py-1 bg-[#353535] border-b border-[#616161] text-[10px] font-semibold text-[#b3b3b3] uppercase tracking-wider">
             <div className="w-4 flex-shrink-0" />
             <div className="w-[58px] flex-shrink-0">Emissão</div>
             <div className="w-[90px] flex-shrink-0">Número</div>
@@ -885,7 +885,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
                   key={rowId}
                   onClick={() => openDetailPopup(itemIdx, recordIdx)}
                   title={incompleto ? `Não será importado — falta: ${faltasSacado.join(', ')}. Clique para editar.` : undefined}
-                  className={`flex items-center gap-2 px-4 py-px border-b border-[#484848] cursor-pointer hover:bg-[#353535] transition text-xs ${incompleto ? 'bg-red-950/30 border-l-2 border-l-red-600' : isSelected ? 'bg-[#313131]' : ''}`}
+                  className={`flex items-center gap-2 px-4 py-px border-b border-[#5e5e5e] cursor-pointer hover:bg-[#353535] transition text-xs ${incompleto ? 'bg-red-950/30 border-l-2 border-l-red-600' : isSelected ? 'bg-[#313131]' : ''}`}
                 >
                   {/* Checkbox */}
                   <input
@@ -969,7 +969,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
         </div>
 
         {/* Footer */}
-        <div className="border-t border-[#4c4c4c] px-5 py-3 flex gap-3 justify-between items-center">
+        <div className="border-t border-[#616161] px-5 py-3 flex gap-3 justify-between items-center">
           <label className="flex items-center gap-2 cursor-pointer">
             <input
               type="checkbox"
@@ -989,7 +989,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
               </button>
             )}
             <button onClick={onCancel} disabled={isImporting}
-              className="px-6 py-2 bg-transparent text-white text-sm font-medium border border-[#555555] rounded hover:bg-[#353535] transition disabled:opacity-50">
+              className="px-6 py-2 bg-transparent text-white text-sm font-medium border border-[#696969] rounded hover:bg-[#353535] transition disabled:opacity-50">
               Cancelar
             </button>
             <button onClick={handleImport} disabled={isImporting || checkingDedup || selecionadosValidos === 0 || datasInexistentes.length > 0}
@@ -1005,10 +1005,10 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
       {detailPopup && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[60] p-4" onClick={() => setDetailPopup(null)}>
           <div
-            className="bg-[#353535] border border-[#555555] rounded-lg w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl"
+            className="bg-[#353535] border border-[#696969] rounded-lg w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-3 border-b border-[#555555] flex items-center justify-between">
+            <div className="px-5 py-3 border-b border-[#696969] flex items-center justify-between">
               <h3 className="text-sm font-semibold text-white">Editar Registro</h3>
               <button onClick={() => setDetailPopup(null)} className="text-[#b3b3b3] hover:text-white transition text-lg">✕</button>
             </div>
@@ -1016,7 +1016,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {/* Dados da Parcela */}
               <div>
-                <p className="text-[10px] text-[#a2a2a2] uppercase font-semibold mb-2 border-b border-[#4c4c4c] pb-1">Título</p>
+                <p className="text-[10px] text-[#a2a2a2] uppercase font-semibold mb-2 border-b border-[#616161] pb-1">Título</p>
                 <div className="grid grid-cols-2 gap-3">
                   <DetailField label="Emissão" field="EMISSAO" isDate currentValue={detailEditData.EMISSAO} onSave={saveDetailField} />
                   <DetailField label="Número" field="NUM_TITULO" currentValue={detailEditData.NUM_TITULO} onSave={saveDetailField} />
@@ -1028,7 +1028,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
 
               {/* Dados do Sacado */}
               <div>
-                <p className="text-[10px] text-[#a2a2a2] uppercase font-semibold mb-2 border-b border-[#4c4c4c] pb-1">Sacado</p>
+                <p className="text-[10px] text-[#a2a2a2] uppercase font-semibold mb-2 border-b border-[#616161] pb-1">Sacado</p>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="col-span-2"><DetailField label="Nome" field="SACADO_NOME" currentValue={detailEditData.SACADO_NOME} onSave={saveDetailField} /></div>
                   <DetailField label="CPF/CNPJ" field="SACADO_CIC" currentValue={detailEditData.SACADO_CIC} onSave={saveDetailField} />
@@ -1050,7 +1050,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
 
               {/* Avalista */}
               <div>
-                <div className="flex items-center justify-between mb-2 border-b border-[#4c4c4c] pb-1">
+                <div className="flex items-center justify-between mb-2 border-b border-[#616161] pb-1">
                   <p className="text-[10px] text-[#a2a2a2] uppercase font-semibold">Avalista</p>
                   {emitentePopup && (
                     <label className="flex items-center gap-1.5 cursor-pointer text-[11px] text-[#d1d1d1]" title={`Usar o emissor da NF como avalista: ${nomeAvalistaEmitente(emitentePopup)}`}>
@@ -1073,7 +1073,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
               {/* Anexos (se houver) */}
               {arquivosAnexados[detailPopup.itemIdx]?.length > 0 && (
                 <div>
-                  <p className="text-[10px] text-[#a2a2a2] uppercase font-semibold mb-2 border-b border-[#4c4c4c] pb-1">Arquivos Anexados</p>
+                  <p className="text-[10px] text-[#a2a2a2] uppercase font-semibold mb-2 border-b border-[#616161] pb-1">Arquivos Anexados</p>
                   <div className="flex flex-wrap gap-1">
                     {arquivosAnexados[detailPopup.itemIdx].map((file, fileIdx) => (
                       <div key={fileIdx} className="inline-flex items-center gap-1 px-2 py-1 bg-[#1a7f1a] text-white rounded text-xs">
@@ -1086,9 +1086,9 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
               )}
             </div>
 
-            <div className="px-5 py-3 border-t border-[#555555] flex gap-3 justify-end">
+            <div className="px-5 py-3 border-t border-[#696969] flex gap-3 justify-end">
               <button onClick={() => setDetailPopup(null)}
-                className="px-5 py-2 text-sm text-white border border-[#555555] rounded hover:bg-[#3c3c3c] transition">
+                className="px-5 py-2 text-sm text-white border border-[#696969] rounded hover:bg-[#3c3c3c] transition">
                 Cancelar
               </button>
               <button onClick={saveDetailPopup}
@@ -1107,7 +1107,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
         const opcao = (item, regra) => (
           <button
             onClick={() => aplicarUniao(uniaoPendente.alvoIdx, novo, regra)}
-            className="w-full text-left px-4 py-3 border border-[#555555] rounded hover:bg-[#3c3c3c] hover:border-white transition"
+            className="w-full text-left px-4 py-3 border border-[#696969] rounded hover:bg-[#3c3c3c] hover:border-white transition"
           >
             <span className="block text-sm font-semibold text-white">NF {numeroNF(item)} — {item._records.length} parcela{item._records.length > 1 ? 's' : ''}</span>
             <span className="block text-xs text-[#d1d1d1] font-mono mt-0.5">{resumoParcelas(item)}</span>
@@ -1115,8 +1115,8 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
         )
         return (
           <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[70] p-4">
-            <div className="bg-[#353535] border border-[#555555] rounded-lg w-full max-w-md shadow-2xl">
-              <div className="px-5 py-3 border-b border-[#555555]">
+            <div className="bg-[#353535] border border-[#696969] rounded-lg w-full max-w-md shadow-2xl">
+              <div className="px-5 py-3 border-b border-[#696969]">
                 <h3 className="text-sm font-semibold text-white">Unir NF {numeroNF(novo)} à NF {numeroNF(alvo)}</h3>
               </div>
               <div className="p-5 space-y-3 text-sm">
@@ -1125,7 +1125,7 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
                 {opcao(novo, 'novo')}
                 <p className="text-[11px] text-[#b3b3b3]">O valor da outra NF é somado às parcelas escolhidas (dividido igualmente).</p>
                 <div className="flex justify-end pt-1">
-                  <button onClick={() => setUniaoPendente(null)} className="px-4 py-1.5 text-xs text-white border border-[#555555] rounded hover:bg-[#3c3c3c] transition">
+                  <button onClick={() => setUniaoPendente(null)} className="px-4 py-1.5 text-xs text-white border border-[#696969] rounded hover:bg-[#3c3c3c] transition">
                     Cancelar
                   </button>
                 </div>
@@ -1138,8 +1138,8 @@ export default function ImportPreview({ previewData, userId, onImportComplete, o
       {/* Data inexistente no calendário: escolher a data válida a adotar */}
       {dataPendente && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-[70] p-4">
-          <div className="bg-[#353535] border border-[#555555] rounded-lg w-full max-w-md shadow-2xl">
-            <div className="px-5 py-3 border-b border-[#555555]">
+          <div className="bg-[#353535] border border-[#696969] rounded-lg w-full max-w-md shadow-2xl">
+            <div className="px-5 py-3 border-b border-[#696969]">
               <h3 className="text-sm font-semibold text-white">Data inexistente</h3>
             </div>
             <div className="p-5 space-y-3 text-sm">
