@@ -18,9 +18,11 @@ const nomeDe = (c) => (c ? (c.RAZAO_SOCIAL || c.NOME_FANTASIA || '') : '')
 
 const corDC = (dc) => (dc === 'D' ? 'text-[#ff8080]' : 'text-[#7ee2a8]')
 
-export default function RelatorioContaCorrentePage() {
+// cedenteFixo: { codCedente, nome } — modo "Conta Corrente" do menu principal: o cedente
+// é o do perfil ativo (sem escolher) e o extrato abre já carregado.
+export default function RelatorioContaCorrentePage({ cedenteFixo = null }) {
   const [cedentes, setCedentes] = useState([])
-  const [codCedente, setCodCedente] = useState('')
+  const [codCedente, setCodCedente] = useState(cedenteFixo?.codCedente ? String(cedenteFixo.codCedente) : '')
   const [dtIni, setDtIni] = useState('') // vazio = desde a última vez que o saldo zerou
   const [extrato, setExtrato] = useState(null)
   const [aplicado, setAplicado] = useState(null) // { codCedente, dtIni, nomeCedente }
@@ -29,10 +31,27 @@ export default function RelatorioContaCorrentePage() {
   const [acoesAberto, setAcoesAberto] = useState(false)
   const [pdfUrl, setPdfUrl] = useState(null)
   const acoesRef = useRef(null)
+  const tabelaRef = useRef(null)
 
   useEffect(() => {
+    if (cedenteFixo) return
     getCedentesRelatorio().then(({ data }) => setCedentes(data))
-  }, [])
+  }, [cedenteFixo])
+
+  // Perfil ativo (modo fixo): carrega o extrato ao abrir e quando o perfil muda.
+  useEffect(() => {
+    if (!cedenteFixo?.codCedente) return
+    const cod = String(cedenteFixo.codCedente)
+    setCodCedente(cod)
+    carregar(cod, dtIni)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cedenteFixo?.codCedente])
+
+  // O mais recente fica embaixo: após carregar, a rolagem já começa no fim.
+  useEffect(() => {
+    const el = tabelaRef.current
+    if (el) el.scrollTop = el.scrollHeight
+  }, [extrato])
 
   useEffect(() => () => { if (pdfUrl) URL.revokeObjectURL(pdfUrl) }, [pdfUrl])
 
@@ -44,14 +63,18 @@ export default function RelatorioContaCorrentePage() {
 
   async function gerar(e) {
     e.preventDefault()
-    setErro('')
     if (!codCedente) { setErro('Selecione o cedente.'); return }
+    await carregar(codCedente, dtIni)
+  }
+
+  async function carregar(codCedente, dtIni) {
+    setErro('')
     setCarregando(true)
     setPdfUrl(null)
     try {
       const { data, error } = await getExtratoContaCorrente(codCedente, dtIni)
       if (error) throw error
-      const nomeCedente = nomeDe(cedentes.find((c) => String(c.COD_CEDENTE) === String(codCedente)))
+      const nomeCedente = cedenteFixo?.nome || nomeDe(cedentes.find((c) => String(c.COD_CEDENTE) === String(codCedente)))
       setExtrato(data)
       setAplicado({ codCedente, dtIni: data.dtIni, desdeZerado: data.desdeZerado, nomeCedente })
     } catch (err) {
@@ -89,7 +112,13 @@ export default function RelatorioContaCorrentePage() {
         <div className="flex flex-wrap items-end gap-4">
           <div className="flex flex-col gap-1.5 flex-1 min-w-[260px]">
             <span className={labelCls}>Cedente</span>
-            <CedenteCombo cedentes={cedentes} value={codCedente} onChange={setCodCedente} permitirTodos={false} />
+            {cedenteFixo ? (
+              <p className={`${inputCls} truncate`} title="Cedente do perfil ativo">
+                {cedenteFixo.codCedente ? `${cedenteFixo.codCedente} - ${cedenteFixo.nome || ''}` : 'Perfil ativo sem cedente vinculado'}
+              </p>
+            ) : (
+              <CedenteCombo cedentes={cedentes} value={codCedente} onChange={setCodCedente} permitirTodos={false} />
+            )}
           </div>
           <div className="flex flex-col gap-1.5 w-48">
             <span className={labelCls}>A partir de</span>
@@ -103,7 +132,7 @@ export default function RelatorioContaCorrentePage() {
           </div>
           <div className="flex items-center gap-2">
             <button type="submit" disabled={carregando} className="px-4 py-2 bg-white text-black text-sm font-medium rounded hover:opacity-90 transition disabled:opacity-50">
-              {carregando ? 'Gerando...' : 'Gerar'}
+              {carregando ? (cedenteFixo ? 'Atualizando...' : 'Gerando...') : (cedenteFixo ? 'Atualizar' : 'Gerar')}
             </button>
             <div ref={acoesRef} className="relative">
               <button type="button" onClick={() => setAcoesAberto((v) => !v)} className="px-4 py-2 bg-[#1a1a1a] border border-[#2a2a2a] text-white text-sm font-medium rounded hover:bg-[#222] transition flex items-center gap-2">
@@ -123,6 +152,8 @@ export default function RelatorioContaCorrentePage() {
         {erro && <p className="text-xs text-[#ff8080]">{erro}</p>}
       </form>
 
+      {carregando && !extrato && <p className="text-sm text-[#a3a3a3]">Carregando extrato...</p>}
+
       {/* Extrato */}
       {extrato && (
         <div className={`${cardCls} p-5 flex flex-col gap-3 flex-1 min-h-[300px]`}>
@@ -133,7 +164,7 @@ export default function RelatorioContaCorrentePage() {
               <span className={corDC(dcSaldo(extrato.saldoFinal))}>{fmtValor(extrato.saldoFinal)} {dcSaldo(extrato.saldoFinal)}</span>
             </p>
           </div>
-          <div className="overflow-auto flex-1 min-h-0 border border-[#1f1f1f] rounded">
+          <div ref={tabelaRef} className="overflow-auto flex-1 min-h-0 border border-[#1f1f1f] rounded">
             <table className="w-full text-xs">
               <thead className="sticky top-0 bg-[#0f0f0f] z-10">
                 <tr className="text-[#888] uppercase tracking-wider border-b border-[#1f1f1f]">
@@ -146,8 +177,16 @@ export default function RelatorioContaCorrentePage() {
                 </tr>
               </thead>
               <tbody>
-                {/* Do mais novo para o mais antigo; o saldo anterior fica no fim */}
-                {[...extrato.lancamentos].reverse().map((l) => (
+                {/* Do mais antigo (saldo anterior, no topo) ao mais recente, que fica embaixo */}
+                <tr className="border-b border-[#161616] text-[#a3a3a3]">
+                  <td className="py-1.5 px-2 whitespace-nowrap">{fmtData(extrato.dtSaldoAnterior)}</td>
+                  <td />
+                  <td />
+                  <td className="py-1.5 px-2 italic">Saldo anterior</td>
+                  <td className="py-1.5 px-2 text-right whitespace-nowrap">{fmtValor(extrato.saldoAnterior)}</td>
+                  <td className={`py-1.5 px-1 text-center ${corDC(dcSaldo(extrato.saldoAnterior))}`}>{dcSaldo(extrato.saldoAnterior)}</td>
+                </tr>
+                {extrato.lancamentos.map((l) => (
                   <tr key={l.ID} className="border-b border-[#161616] text-[#d4d4d4] hover:bg-[#111111]">
                     <td className="py-1.5 px-2 whitespace-nowrap">{fmtData(l.DATA)}</td>
                     <td className="py-1.5 px-2 text-right whitespace-nowrap">{fmtValor(l.VALOR)}</td>
@@ -160,14 +199,6 @@ export default function RelatorioContaCorrentePage() {
                 {extrato.lancamentos.length === 0 && (
                   <tr><td colSpan={6} className="py-6 text-center text-[#666666]">Nenhum lançamento a partir desta data.</td></tr>
                 )}
-                <tr className="border-b border-[#161616] text-[#a3a3a3]">
-                  <td className="py-1.5 px-2 whitespace-nowrap">{fmtData(extrato.dtSaldoAnterior)}</td>
-                  <td />
-                  <td />
-                  <td className="py-1.5 px-2 italic">Saldo anterior</td>
-                  <td className="py-1.5 px-2 text-right whitespace-nowrap">{fmtValor(extrato.saldoAnterior)}</td>
-                  <td className={`py-1.5 px-1 text-center ${corDC(dcSaldo(extrato.saldoAnterior))}`}>{dcSaldo(extrato.saldoAnterior)}</td>
-                </tr>
               </tbody>
             </table>
           </div>

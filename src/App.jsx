@@ -20,6 +20,7 @@ import WhatsAppPage from './pages/WhatsAppPage'
 import RelatorioBorderosPage from './pages/RelatorioBorderosPage'
 import RelatorioInadimplenciaPage from './pages/RelatorioInadimplenciaPage'
 import RelatorioContaCorrentePage from './pages/RelatorioContaCorrentePage'
+import ContaCorrentePage from './pages/ContaCorrentePage'
 import ConsultaCpfPage from './pages/ConsultaCpfPage'
 import MainLayout from './components/Layout/MainLayout'
 
@@ -81,6 +82,7 @@ export default function App() {
     <MainLayout currentPage={currentPage} setCurrentPage={setCurrentPage}>
       {currentPage === 'dashboard' && <DashboardPage />}
       {currentPage === 'boletos' && <BoletosPage />}
+      {currentPage === 'conta-corrente' && <ContaCorrentePage />}
       {currentPage === 'extrato' && isMaster && <ExtratoPage />}
       {currentPage === 'contabil' && isMaster && <ContabilPage />}
       {currentPage === 'conta-capt' && isMaster && <ContaCaptPage />}
