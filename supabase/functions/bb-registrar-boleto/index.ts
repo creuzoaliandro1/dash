@@ -59,11 +59,14 @@
 //   { acao: "excluir", ids }                      -> apaga as solicitações
 //   { acao: "confirmar", ids }                    -> confere o que falta e registra no BB;
 //        com sucesso a linha vira 'registrado' (bola verde); recusada, segue pendente com o erro
+//   { acao: "contar" }                            -> { solicitados, prorrogacoes } (alerta do cabeçalho)
+//   { acao: "prorrogar", ids }                    -> prorrogação na OPEITE de título já registrado:
+//        altera o vencimento no BB (PATCH /boletos/{id}) e atualiza código de barras/linha
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts"
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2"
 import {
-  codigoBarrasDaRequisicao, isoDeDataBB, montarRequisicao, numeroTituloCliente, textoBB,
+  codigoBarrasComVencimento, codigoBarrasDaRequisicao, isoDeDataBB, montarRequisicao, numeroTituloCliente, textoBB,
   validarBoleto, validarRequisicao, type Convenio,
 } from "./payload.ts"
 
@@ -787,6 +790,101 @@ async function registrarLinhaSolicitada(l: Record<string, any>, ctx: CtxBB) {
   }
 }
 
+// ------------------------------------------------------------- Prorrogações (OPEITE)
+// Título registrado no BB cujo vencimento em vigor na OPEITE (DT_VENCI_NOVO, senão
+// DT_VENCI) ficou diferente do registrado: o vencimento tem de ser alterado no BB
+// (PATCH /boletos/{id}). Detectado pela função SQL bb_prorrogacoes_pendentes().
+async function prorrogacoesPendentes(ambiente: string) {
+  const { data, error } = await db.rpc("bb_prorrogacoes_pendentes")
+  if (error) throw new Error("bb_prorrogacoes_pendentes: " + error.message)
+  // Só as do ambiente em uso (a alteração vai para a API desse ambiente).
+  // deno-lint-ignore no-explicit-any
+  return (data ?? []).filter((p: any) => p.ambiente === ambiente)
+}
+
+// deno-lint-ignore no-explicit-any
+async function comNomeCedente(linhas: any[]) {
+  const ceds = [...new Set(linhas.map((l) => l.cod_cedente).filter((v) => v != null))]
+  const { data: contas } = ceds.length
+    ? await db.from("CONTAS").select("cod_cedente, nome_correntista").in("cod_cedente", ceds)
+    : { data: [] }
+  const nome = new Map((contas ?? []).map((c) => [Number(c.cod_cedente), c.nome_correntista]))
+  return linhas.map((l) => ({ ...l, cedente_nome: l.cod_cedente != null ? nome.get(Number(l.cod_cedente)) ?? null : null }))
+}
+
+// Vencimento em vigor do lançamento lido no Firebird (fonte da verdade); se ele não
+// responder, fica o da réplica.
+// deno-lint-ignore no-explicit-any
+async function vencimentoOpeite(p: any): Promise<string> {
+  try {
+    // deno-lint-ignore no-explicit-any
+    const d: any = await firebird("GET", "OPEITE", `${p.cod_cedente}~${p.cod_operacao}~${p.num_lancamento}`)
+    const row = d?.row ?? d
+    const v = isoDeDataBB(row?.DT_VENCI_NOVO) || isoDeDataBB(row?.DT_VENCI)
+    if (v) return v
+  } catch (e) {
+    console.warn("[bb-registrar-boleto] OPEITE no Firebird", p.num_lancamento, (e as Error).message)
+  }
+  return isoDeDataBB(p.venc_opeite)
+}
+
+async function prorrogar(ids: number[], ctx: CtxBB, conv: Convenio, userId: string) {
+  const pend = await prorrogacoesPendentes(ctx.ambiente)
+  // deno-lint-ignore no-explicit-any
+  const porId = new Map(pend.map((p: any) => [Number(p.bb_id), p]))
+  const resultados = []
+  for (const id of ids) {
+    // deno-lint-ignore no-explicit-any
+    const p: any = porId.get(Number(id))
+    if (!p) { resultados.push({ id, ok: false, erro: "Prorrogação não está mais pendente" }); continue }
+    const novo = await vencimentoOpeite(p)
+    const atual = isoDeDataBB(p.venc_bb)
+    if (!novo) { resultados.push({ id, ok: false, erro: "OPEITE sem vencimento" }); continue }
+    if (novo === atual) { resultados.push({ id, ok: true, semMudanca: true }); continue }
+    const novaBB = `${novo.slice(8, 10)}.${novo.slice(5, 7)}.${novo.slice(0, 4)}`
+    try {
+      if (!ctx.token) ctx.token = await obterToken(ctx.urls.oauth)
+      const res = await fetchBB(`${ctx.urls.api}/boletos/${encodeURIComponent(p.numero_titulo_cliente)}?gw-dev-app-key=${encodeURIComponent(ctx.appKey)}`, {
+        method: "PATCH",
+        headers: { Authorization: `Bearer ${ctx.token}`, "Content-Type": "application/json" },
+        body: JSON.stringify({
+          numeroConvenio: conv.numeroConvenio,
+          indicadorNovaDataVencimento: "S",
+          alteracaoData: { novaDataVencimento: novaBB },
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        const erro = mensagemErroBB(data, res.status)
+        console.error("[bb-registrar-boleto] BB recusou prorrogação", id, res.status, erro)
+        await db.from("capt_boletos_bb").update({ prorrog_erro: { status: res.status, mensagem: erro, em: new Date().toISOString() } }).eq("id", id)
+        resultados.push({ id, ok: false, erro })
+        continue
+      }
+      // Registro local acompanha o BB: vencimento, código de barras e linha digitável.
+      const { data: linha } = await db.from("capt_boletos_bb").select("requisicao, codigo_barras, alteracoes, boleto_id").eq("id", id).single()
+      const cb = linha?.codigo_barras ? codigoBarrasComVencimento(linha.codigo_barras, novo) : null
+      const requisicao = linha?.requisicao ? { ...linha.requisicao, dataVencimento: novaBB } : linha?.requisicao ?? null
+      const alteracoes = [...(Array.isArray(linha?.alteracoes) ? linha.alteracoes : []), {
+        tipo: "vencimento", de: atual, para: novo, em: new Date().toISOString(), por: userId, resposta: data,
+      }]
+      await db.from("capt_boletos_bb").update({
+        requisicao, alteracoes, prorrog_erro: null,
+        ...(cb ? { codigo_barras: cb.codigoBarras, linha_digitavel: cb.linhaDigitavel } : {}),
+      }).eq("id", id)
+      if (linha?.boleto_id) {
+        await db.from("capt_boletos").update({ data_vencimento: novo, updated_at: new Date().toISOString() }).eq("id", linha.boleto_id)
+      }
+      resultados.push({ id, ok: true, de: atual, para: novo, linhaDigitavel: cb?.linhaDigitavel })
+    } catch (e) {
+      const erro = (e as Error).message
+      await db.from("capt_boletos_bb").update({ prorrog_erro: { mensagem: erro, em: new Date().toISOString() } }).eq("id", id)
+      resultados.push({ id, ok: false, erro })
+    }
+  }
+  return { ok: true, ambiente: ctx.ambiente, resultados }
+}
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders })
   if (req.method !== "POST") return json({ ok: false, error: "Método não permitido" }, 405)
@@ -833,7 +931,14 @@ serve(async (req) => {
     if (acao === "listar") return json(await listarBoletosBB(urls, ambiente, body))
 
     // Pendências (solicitações de registro feitas por usuários).
-    if (acao === "pendentes") return json(await listarPendentes())
+    if (acao === "pendentes") {
+      return json({ ...(await listarPendentes()), prorrogacoes: await comNomeCedente(await prorrogacoesPendentes(ambiente)) })
+    }
+    if (acao === "contar") {
+      const { count, error } = await db.from("capt_boletos_bb").select("id", { count: "exact", head: true }).eq("status", "solicitado")
+      if (error) throw new Error("capt_boletos_bb: " + error.message)
+      return json({ ok: true, solicitados: count || 0, prorrogacoes: (await prorrogacoesPendentes(ambiente)).length })
+    }
     if (acao === "editar") return json(await editarPendente(Number(body?.id), String(body?.campo || ""), body?.valor))
     if (acao === "excluir") {
       const ids = (body?.ids ?? []).map(Number).filter((n: number) => Number.isFinite(n))
@@ -863,6 +968,12 @@ serve(async (req) => {
       if (!linhaIds.length) return json({ ok: false, error: "Informe ids" }, 400)
       if (linhaIds.length > MAX_POR_CHAMADA) return json({ ok: false, error: `Máximo de ${MAX_POR_CHAMADA} por chamada` }, 400)
       return json(await confirmarPendentes(linhaIds, ctx))
+    }
+    if (acao === "prorrogar") {
+      const linhaIds = (body?.ids ?? []).map(Number).filter((n: number) => Number.isFinite(n))
+      if (!linhaIds.length) return json({ ok: false, error: "Informe ids" }, 400)
+      if (linhaIds.length > MAX_POR_CHAMADA) return json({ ok: false, error: `Máximo de ${MAX_POR_CHAMADA} por chamada` }, 400)
+      return json(await prorrogar(linhaIds, ctx, conv, userId))
     }
 
     // Registro direto (Master, Ações → Registrar).

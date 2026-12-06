@@ -8,7 +8,7 @@ export default function Header({ showUserMenu, setShowUserMenu, onLogout, allCon
   const isTipoM = user.tipo === 'M'
 
   // Administrador (Master): alerta de registros no BB solicitados pelos usuários.
-  const [pendentesBB, setPendentesBB] = useState(0)
+  const [pendentesBB, setPendentesBB] = useState({ solicitados: 0, prorrogacoes: 0, total: 0 })
   const [showPendencias, setShowPendencias] = useState(false)
   useEffect(() => {
     if (!isTipoM) return
@@ -70,13 +70,18 @@ export default function Header({ showUserMenu, setShowUserMenu, onLogout, allCon
       <img src={logoCapt} alt="Capt Digital" className="h-11 w-auto select-none" draggable={false} />
 
       <div className="flex items-center gap-3">
-        {isTipoM && pendentesBB > 0 && (
+        {isTipoM && pendentesBB.total > 0 && (
           <button
             onClick={() => setShowPendencias(true)}
             className="bg-white text-black text-xs font-medium px-3 py-1.5 rounded shadow hover:bg-[#e5e5e5] transition"
-            title="Registros no Banco do Brasil solicitados pelos usuários"
+            title={`Banco do Brasil — registros solicitados: ${pendentesBB.solicitados} · prorrogações na OPEITE a alterar: ${pendentesBB.prorrogacoes}`}
           >
-            ⚠ Existem transações pendentes ({pendentesBB})
+            ⚠ Existem transações pendentes ({pendentesBB.total})
+            {pendentesBB.prorrogacoes > 0 && (
+              <span className="ml-1 font-normal">
+                · {pendentesBB.prorrogacoes} prorrogação{pendentesBB.prorrogacoes > 1 ? 'ões' : ''}
+              </span>
+            )}
           </button>
         )}
         <button

@@ -180,11 +180,24 @@ export const codigoBarrasDaRequisicao = (req: BoletoCapt) => {
   const livre = "000000" + nn17 + carteira
   const semDv = "0019" + fator + String(valor).padStart(10, "0") + livre
   const cb = semDv.slice(0, 4) + modulo11Barras(semDv) + semDv.slice(4)
+  return { codigoBarras: cb, linhaDigitavel: linhaDoCodigoBarras(cb) }
+}
+
+// Linha digitável (47) de um código de barras (44).
+export const linhaDoCodigoBarras = (cb: string) => {
   const c1 = cb.slice(0, 4) + cb.slice(19, 24)
   const c2 = cb.slice(24, 34)
   const c3 = cb.slice(34, 44)
-  const linha = c1 + modulo10(c1) + c2 + modulo10(c2) + c3 + modulo10(c3) + cb[4] + cb.slice(5, 19)
-  return { codigoBarras: cb, linhaDigitavel: linha }
+  return c1 + modulo10(c1) + c2 + modulo10(c2) + c3 + modulo10(c3) + cb[4] + cb.slice(5, 19)
+}
+
+// Código de barras com outro vencimento (prorrogação): troca o fator e refaz o DV.
+export const codigoBarrasComVencimento = (cb: string, iso: string) => {
+  const d = digitos(cb)
+  if (d.length !== 44 || !isoDeDataBB(iso)) return null
+  const semDv = d.slice(0, 4) + String(fatorVencimento(isoDeDataBB(iso))).padStart(4, "0") + d.slice(9)
+  const novo = semDv.slice(0, 4) + modulo11Barras(semDv) + semDv.slice(4)
+  return { codigoBarras: novo, linhaDigitavel: linhaDoCodigoBarras(novo) }
 }
 
 // Confere a requisição pronta (inclusive depois de editada na tela de pendências)

@@ -80,8 +80,30 @@ export const solicitarRegistroBB = async (boletoIds) => {
   return { ambiente, resultados }
 }
 
-// Master: solicitações pendentes, com o que falta para registrar (faltando[]).
-export const listarPendentesBB = async () => (await chamar({ acao: 'pendentes' })).pendentes || []
+// Master: solicitações pendentes (com o que falta para registrar, faltando[]) e
+// prorrogações na OPEITE de títulos já registrados (vencimento a alterar no BB).
+export const listarPendentesBB = async () => {
+  const data = await chamar({ acao: 'pendentes' })
+  return { pendentes: data.pendentes || [], prorrogacoes: data.prorrogacoes || [] }
+}
+
+// Master: altera no BB o vencimento dos títulos prorrogados na OPEITE.
+// Retorna { ambiente, resultados: [{ id, ok, de?, para?, erro? }] }
+export const prorrogarBB = async (ids) => {
+  const resultados = []
+  let ambiente = null
+  for (let i = 0; i < ids.length; i += LOTE) {
+    const lote = ids.slice(i, i + LOTE)
+    try {
+      const data = await chamar({ acao: 'prorrogar', ids: lote })
+      ambiente = data.ambiente
+      resultados.push(...(data.resultados || []))
+    } catch (e) {
+      lote.forEach((id) => resultados.push({ id, ok: false, erro: e.message }))
+    }
+  }
+  return { ambiente, resultados }
+}
 
 // Master: altera um campo da requisição ("pagador.nome", "valorOriginal"...).
 // Retorna { linha, avisos }.
@@ -109,14 +131,11 @@ export const confirmarPendentesBB = async (ids) => {
   return { ambiente, resultados }
 }
 
-// Quantas solicitações estão pendentes (alerta do cabeçalho).
+// Pendências do alerta do cabeçalho (Master): { solicitados, prorrogacoes, total }.
 export const contarPendentesBB = async () => {
-  const { count, error } = await supabase
-    .from('capt_boletos_bb')
-    .select('id', { count: 'exact', head: true })
-    .eq('status', 'solicitado')
-  if (error) throw new Error(error.message)
-  return count || 0
+  const data = await chamar({ acao: 'contar' })
+  const solicitados = data.solicitados || 0, prorrogacoes = data.prorrogacoes || 0
+  return { solicitados, prorrogacoes, total: solicitados + prorrogacoes }
 }
 
 // Avisa (callback) quando capt_boletos_bb muda — solicitação criada, editada,
