@@ -16,17 +16,24 @@ export const BB_BENEFICIARIO = {
 export class BoletoNaoRegistradoBBError extends Error {
   constructor(boleto) {
     const doc = boleto?.numero_documento ? `O boleto ${boleto.numero_documento}` : 'O boleto'
-    super(`${doc} ainda não foi registrado no Banco do Brasil. Use Ações → Registrar antes de gerar o PDF.`)
+    super(`${doc} ainda não foi registrado no Banco do Brasil. Use Ações → Registrar (ou Solicitar registro) antes de gerar o PDF.`)
     this.name = 'BoletoNaoRegistradoBBError'
   }
 }
 
 // Escolhe o registro que vale: o de PRODUÇÃO tem prioridade sobre os de teste
 // (homologação/sandbox); entre os do mesmo tipo, o mais recente (a lista vem desc).
-const melhorRegistro = (atual, novo) =>
-  !atual || (novo.ambiente === 'producao' && atual.ambiente !== 'producao') ? novo : atual
+// Registro de fato ('registrado') vale mais que a solicitação ('solicitado', ainda
+// aguardando um Master confirmar), que já traz código de barras e linha digitável.
+const melhorRegistro = (atual, novo) => {
+  if (!atual) return novo
+  const reg = (r) => r.status !== 'solicitado'
+  if (reg(novo) !== reg(atual)) return reg(novo) ? novo : atual
+  return novo.ambiente === 'producao' && atual.ambiente !== 'producao' ? novo : atual
+}
 
-// Registros BB (status 'registrado') dos boletos: o de produção, senão o mais recente.
+// Registros BB dos boletos ('registrado' ou 'solicitado'): o registrado de produção,
+// senão o mais recente. Solicitação pendente fica com status 'solicitado'.
 // Retorna Map<boletoId, registro>.
 export const getRegistrosBB = async (boletoIds) => {
   const ids = [...new Set((boletoIds || []).map(String).filter(id => /^[0-9a-f-]{36}$/i.test(id)))]
@@ -34,10 +41,10 @@ export const getRegistrosBB = async (boletoIds) => {
   for (let i = 0; i < ids.length; i += 200) {
     const { data, error } = await supabase
       .from('capt_boletos_bb')
-      .select('boleto_id, ambiente, numero_carteira, numero_variacao, numero_titulo_cliente, linha_digitavel, codigo_barras, beneficiario, requisicao, registrado_em')
-      .eq('status', 'registrado')
+      .select('boleto_id, ambiente, numero_carteira, numero_variacao, numero_titulo_cliente, linha_digitavel, codigo_barras, beneficiario, requisicao, registrado_em, status, solicitado_em')
+      .in('status', ['registrado', 'solicitado'])
       .in('boleto_id', ids.slice(i, i + 200))
-      .order('registrado_em', { ascending: false })
+      .order('created_at', { ascending: false })
     if (error) throw new Error('Erro ao buscar registro no Banco do Brasil: ' + error.message)
     for (const r of data || []) mapa.set(String(r.boleto_id), melhorRegistro(mapa.get(String(r.boleto_id)), r))
   }
@@ -51,10 +58,10 @@ export const getRegistrosBBPorLancamento = async (lancamentos) => {
   for (let i = 0; i < lancs.length; i += 200) {
     const { data, error } = await supabase
       .from('capt_boletos_bb')
-      .select('boleto_id, num_lancamento, ambiente, numero_carteira, numero_variacao, numero_titulo_cliente, linha_digitavel, codigo_barras, beneficiario, requisicao, registrado_em')
-      .eq('status', 'registrado')
+      .select('boleto_id, num_lancamento, ambiente, numero_carteira, numero_variacao, numero_titulo_cliente, linha_digitavel, codigo_barras, beneficiario, requisicao, registrado_em, status, solicitado_em')
+      .in('status', ['registrado', 'solicitado'])
       .in('num_lancamento', lancs.slice(i, i + 200))
-      .order('registrado_em', { ascending: false })
+      .order('created_at', { ascending: false })
     if (error) throw new Error('Erro ao buscar registro no Banco do Brasil: ' + error.message)
     for (const r of data || []) mapa.set(String(r.num_lancamento), melhorRegistro(mapa.get(String(r.num_lancamento)), r))
   }
@@ -206,7 +213,7 @@ export const renderFichaCompensacaoBB = async (doc, boleto, reg, startY) => {
   label('Nº do documento', c[1], y); valor(req.numeroTituloBeneficiario || boleto.numero_documento || '', c[1], y)
   label('Espécie doc.', c[2], y); valor('DM', c[2], y)
   label('Aceite', c[3], y); valor(req.codigoAceite || 'N', c[3], y)
-  label('Data processamento', c[4], y); valor(formatData(reg.registrado_em), c[4], y)
+  label('Data processamento', c[4], y); valor(formatData(reg.registrado_em || reg.solicitado_em), c[4], y)
   label('Nosso número', RX, y); valor(nossoNumeroImpresso(reg.numero_titulo_cliente), M + CW, y, { right: true })
   for (const x of c.slice(1)) doc.line(x, y, x, y + ROW)
   y += ROW; hLinha(y)

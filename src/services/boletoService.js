@@ -2477,11 +2477,13 @@ export const getBoletosImportadosUnificados = async (contaData) => {
       // Registro (Importados): verde SOMENTE se registrado no Banco do Brasil
       // (capt_boletos_bb). Estar em capt_registrado/retornos (ContaCapt) não conta —
       // o título pode e deve ser registrado no BB mesmo assim.
-      const regBB = (C && registrosBB.get(String(C.id)))
-        || (O && O.num_lancamento != null && registrosBBLanc.get(String(O.num_lancamento)))
-        || null
+      const regC = (C && registrosBB.get(String(C.id))) || null
+      const regO = (O && O.num_lancamento != null && registrosBBLanc.get(String(O.num_lancamento))) || null
+      // Registro de fato vale mais que solicitação pendente.
+      const regBB = [regC, regO].find((r) => r && r.status !== 'solicitado') || regC || regO || null
       merged._registroBB = regBB || null
-      merged._contaLabel = regBB ? 'BB' : 'Não'
+      // Solicitação de registro (usuário pediu, aguardando Master confirmar): amarelo.
+      merged._contaLabel = regBB ? (regBB.status === 'solicitado' ? 'Solicitado' : 'BB') : 'Não'
 
       // Antecipado: verde se aparece em OPEITE (confirmado), amarelo se solicitado mas
       // ainda não está em OPEITE, vermelho se não solicitado.

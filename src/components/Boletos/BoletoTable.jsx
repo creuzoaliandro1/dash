@@ -66,6 +66,7 @@ export const getContaStatus = (boleto) => {
     const amb = boleto._registroBB?.ambiente
     return { color: 'green', title: 'Registrado no Banco do Brasil' + (amb && amb !== 'producao' ? ` (${amb})` : '') }
   }
+  if (label === 'solicitado') return { color: 'yellow', title: 'Registro solicitado ao Banco do Brasil — aguardando confirmação do administrador' }
   if (label === 'sim' || label === 'registrado') return { color: 'green', title: 'Registrado no módulo de Retornos' }
   if (label === 'remessa') return { color: 'yellow', title: 'CNAB400 enviado — aguardando registro BTG' }
   return { color: 'red', title: 'Não registrado' }

@@ -975,8 +975,10 @@ const lancamentoDe = (boleto) => boleto?.num_lancamento ?? boleto?._opeLancament
 const buscarRegistroBB = async (boleto) => {
     const porId = (await getRegistrosBB([boleto?.id])).get(String(boleto?.id))
     const lanc = lancamentoDe(boleto)
-    if (porId || lanc == null) return porId || null
-    return (await getRegistrosBBPorLancamento([lanc])).get(String(lanc)) || null
+    // Registro de fato no id vale; se só há solicitação, confere o lançamento da OPEITE.
+    if ((porId && porId.status !== 'solicitado') || lanc == null) return porId || null
+    const porLanc = (await getRegistrosBBPorLancamento([lanc])).get(String(lanc)) || null
+    return (porLanc && porLanc.status !== 'solicitado') ? porLanc : (porId || porLanc)
 }
 
 export const renderFichaCompensacao = async (doc, boleto, contaData, startY) => {

@@ -123,3 +123,102 @@ export const montarRequisicao = (b: BoletoCapt, conv: Convenio, nossoNumero: str
   }
   return req
 }
+
+export { textoBB }
+
+// ------------------------------------------------------------ código de barras local
+// Para o boleto SOLICITADO (ainda não registrado) já ter PDF: o BB monta o código de
+// barras do convênio de 7 dígitos de forma determinística, então dá para calcular
+// aqui o mesmo que ele devolve no registro:
+//   001 9 DV fator(4) valor(10) | campo livre: 000000 + Nosso Número (17) + carteira (2)
+
+// Fator de vencimento FEBRABAN: dias desde 07/10/1997; ao passar de 9999 recomeça em
+// 1000 (22/02/2025 = 1000).
+export const fatorVencimento = (iso: string) => {
+  const m = String(iso ?? "").match(/^(\d{4})-(\d{2})-(\d{2})/)
+  if (!m) return 0
+  const dias = Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(1997, 9, 7)) / 86400000)
+  return dias < 1000 ? dias : ((dias - 1000) % 9000) + 1000
+}
+
+const modulo10 = (s: string) => {
+  let soma = 0, peso = 2
+  for (let i = s.length - 1; i >= 0; i--) {
+    const p = Number(s[i]) * peso
+    soma += p > 9 ? p - 9 : p
+    peso = peso === 2 ? 1 : 2
+  }
+  return (10 - (soma % 10)) % 10
+}
+
+const modulo11Barras = (s: string) => {
+  let soma = 0, peso = 2
+  for (let i = s.length - 1; i >= 0; i--) {
+    soma += Number(s[i]) * peso
+    peso = peso === 9 ? 2 : peso + 1
+  }
+  const dv = 11 - (soma % 11)
+  return dv === 0 || dv === 10 || dv === 11 ? 1 : dv
+}
+
+// "08.03.2027" (formato BB) ou ISO -> ISO
+export const isoDeDataBB = (v: unknown) => {
+  const s = String(v ?? "")
+  const m = s.match(/^(\d{2})\.(\d{2})\.(\d{4})$/)
+  if (m) return `${m[3]}-${m[2]}-${m[1]}`
+  return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : ""
+}
+
+// Código de barras (44) e linha digitável (47) a partir da requisição montada.
+export const codigoBarrasDaRequisicao = (req: BoletoCapt) => {
+  const nn17 = digitos(req?.numeroTituloCliente).slice(-17)
+  const venc = isoDeDataBB(req?.dataVencimento)
+  const valor = Math.round(num(req?.valorOriginal) * 100)
+  const carteira = String(req?.numeroCarteira ?? "").padStart(2, "0").slice(-2)
+  if (nn17.length !== 17 || !venc || !(valor > 0) || valor > 9999999999) return null
+  const fator = String(fatorVencimento(venc)).padStart(4, "0")
+  const livre = "000000" + nn17 + carteira
+  const semDv = "0019" + fator + String(valor).padStart(10, "0") + livre
+  const cb = semDv.slice(0, 4) + modulo11Barras(semDv) + semDv.slice(4)
+  const c1 = cb.slice(0, 4) + cb.slice(19, 24)
+  const c2 = cb.slice(24, 34)
+  const c3 = cb.slice(34, 44)
+  const linha = c1 + modulo10(c1) + c2 + modulo10(c2) + c3 + modulo10(c3) + cb[4] + cb.slice(5, 19)
+  return { codigoBarras: cb, linhaDigitavel: linha }
+}
+
+// Confere a requisição pronta (inclusive depois de editada na tela de pendências)
+// antes de enviar ao BB. Devolve a lista do que falta ou está errado (vazia = ok).
+export const validarRequisicao = (r: BoletoCapt): string[] => {
+  const erros: string[] = []
+  const p = r?.pagador || {}
+  const data = (v: unknown) => /^\d{2}\.\d{2}\.\d{4}$/.test(String(v ?? ""))
+  if (!r?.numeroConvenio) erros.push("convênio")
+  if (!r?.numeroCarteira) erros.push("carteira")
+  if (r?.numeroVariacaoCarteira == null || r?.numeroVariacaoCarteira === "") erros.push("variação da carteira")
+  if (digitos(r?.numeroTituloCliente).length !== 20) erros.push("Nosso Número")
+  if (!String(r?.numeroTituloBeneficiario ?? "").trim()) erros.push("número do documento (seu número)")
+  if (!(num(r?.valorOriginal) > 0)) erros.push("valor")
+  if (!data(r?.dataVencimento)) erros.push("data de vencimento")
+  if (!data(r?.dataEmissao)) erros.push("data de emissão")
+  if (data(r?.dataVencimento) && data(r?.dataEmissao) &&
+      isoDeDataBB(r.dataVencimento) < isoDeDataBB(r.dataEmissao)) erros.push("vencimento antes da emissão")
+  const cic = digitos(p.numeroInscricao)
+  if (!cic || ![1, 2].includes(Number(p.tipoInscricao))) erros.push("CPF/CNPJ do pagador")
+  if (!String(p.nome ?? "").trim()) erros.push("nome do pagador")
+  if (!String(p.endereco ?? "").trim()) erros.push("endereço do pagador")
+  if (String(digitos(p.cep)).length !== 8) erros.push("CEP do pagador")
+  if (!String(p.cidade ?? "").trim()) erros.push("cidade do pagador")
+  if (!String(p.bairro ?? "").trim()) erros.push("bairro do pagador")
+  if (!/^[A-Z]{2}$/.test(String(p.uf ?? "").toUpperCase())) erros.push("UF do pagador")
+  const bf = r?.beneficiarioFinal
+  if (bf && (bf.nome || bf.numeroInscricao)) {
+    const n = digitos(bf.numeroInscricao).length
+    if (!String(bf.nome ?? "").trim()) erros.push("nome do sacador avalista")
+    if (!n || ![1, 2].includes(Number(bf.tipoInscricao))) erros.push("CPF/CNPJ do sacador avalista")
+  }
+  if (Number(r?.multa?.tipo) > 0 && (!data(r?.multa?.data) || !(num(r?.multa?.valor ?? r?.multa?.porcentagem) > 0))) erros.push("multa (data e valor)")
+  if (Number(r?.desconto?.tipo) > 0 && (!data(r?.desconto?.dataExpiracao) || !(num(r?.desconto?.valor ?? r?.desconto?.porcentagem) > 0))) erros.push("desconto (data e valor)")
+  if (Number(r?.jurosMora?.tipo) > 0 && !(num(r?.jurosMora?.valor ?? r?.jurosMora?.porcentagem) > 0)) erros.push("juros (valor)")
+  return erros
+}

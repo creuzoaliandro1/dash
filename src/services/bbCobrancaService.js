@@ -45,3 +45,86 @@ export const listarBoletosBB = async (filtros = {}) => {
   }
   return data
 }
+
+// ------------------------------------------------------------ solicitações de registro
+// Chama uma ação da Edge Function e devolve data (lança Error com a mensagem do servidor).
+const chamar = async (body) => {
+  const { data, error } = await supabase.functions.invoke('bb-registrar-boleto', { body })
+  if (error || !data?.ok) {
+    let msg = data?.error || error?.message || 'Falha ao chamar o Banco do Brasil'
+    try {
+      const ctx = error?.context
+      if (ctx && typeof ctx.json === 'function') msg = (await ctx.json())?.error || msg
+    } catch (_e) { /* mantém msg */ }
+    throw new Error(msg)
+  }
+  return data
+}
+
+// Usuário pede o registro: o título fica amarelo (solicitado) até um Master confirmar.
+// Retorna { ambiente, resultados: [{ boletoId, ok, solicitado?, jaSolicitado?, jaRegistrado?, erro? }] }
+export const solicitarRegistroBB = async (boletoIds) => {
+  const ids = [...new Set((boletoIds || []).map(String).filter(Boolean))]
+  const resultados = []
+  let ambiente = null
+  for (let i = 0; i < ids.length; i += LOTE) {
+    const lote = ids.slice(i, i + LOTE)
+    try {
+      const data = await chamar({ acao: 'solicitar', boletoIds: lote })
+      ambiente = data.ambiente
+      resultados.push(...(data.resultados || []))
+    } catch (e) {
+      lote.forEach((id) => resultados.push({ boletoId: id, ok: false, erro: e.message }))
+    }
+  }
+  return { ambiente, resultados }
+}
+
+// Master: solicitações pendentes, com o que falta para registrar (faltando[]).
+export const listarPendentesBB = async () => (await chamar({ acao: 'pendentes' })).pendentes || []
+
+// Master: altera um campo da requisição ("pagador.nome", "valorOriginal"...).
+// Retorna { linha, avisos }.
+export const editarPendenteBB = async (id, campo, valor) => {
+  const data = await chamar({ acao: 'editar', id, campo, valor })
+  return { linha: data.linha, avisos: data.avisos || [] }
+}
+
+export const excluirPendentesBB = async (ids) => chamar({ acao: 'excluir', ids })
+
+// Master: registra no BB as solicitações. Retorna { ambiente, resultados: [{ id, ok, erro? }] }
+export const confirmarPendentesBB = async (ids) => {
+  const resultados = []
+  let ambiente = null
+  for (let i = 0; i < ids.length; i += LOTE) {
+    const lote = ids.slice(i, i + LOTE)
+    try {
+      const data = await chamar({ acao: 'confirmar', ids: lote })
+      ambiente = data.ambiente
+      resultados.push(...(data.resultados || []))
+    } catch (e) {
+      lote.forEach((id) => resultados.push({ id, ok: false, erro: e.message }))
+    }
+  }
+  return { ambiente, resultados }
+}
+
+// Quantas solicitações estão pendentes (alerta do cabeçalho).
+export const contarPendentesBB = async () => {
+  const { count, error } = await supabase
+    .from('capt_boletos_bb')
+    .select('id', { count: 'exact', head: true })
+    .eq('status', 'solicitado')
+  if (error) throw new Error(error.message)
+  return count || 0
+}
+
+// Avisa (callback) quando capt_boletos_bb muda — solicitação criada, editada,
+// confirmada ou excluída. Devolve a função que cancela a assinatura.
+export const assinarMudancasBB = (callback) => {
+  const canal = supabase
+    .channel(`capt_boletos_bb_${Math.random().toString(36).slice(2)}`)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'capt_boletos_bb' }, (p) => callback(p))
+    .subscribe()
+  return () => { supabase.removeChannel(canal) }
+}
